@@ -59,7 +59,7 @@ const operatorProfileSchema = z.object({
 });
 
 const listingSchema = z.object({
-  listingType: z.enum(['experience', 'accommodation', 'transport']),
+  listingType: z.enum(['experience', 'accommodation', 'transport', 'package']),
   name: z.string().min(3).max(140),
   shortDescription: z.string().min(10).max(320),
   overview: z.string().min(20).max(2000),
@@ -76,6 +76,24 @@ const listingSchema = z.object({
     .optional(),
   categorySlug: z.string().max(80).optional(),
   destinationSlug: z.string().max(80).optional(),
+  pricingType: z.enum(['fixed', 'starting']).default('fixed'),
+  startingPriceMinor: z.number().int().min(0).max(100_000_000).nullable().optional(),
+  priceBasis: z.enum(['per_person', 'per_couple', 'per_group', 'per_booking', 'per_night', 'per_room', 'per_vehicle', 'per_trip', 'per_activity']).default('per_person'),
+  pricingConditions: z.string().max(2000).optional().default(''),
+  optionalExtras: z.array(z.object({
+    id: z.string().min(1).max(80),
+    name: z.string().min(2).max(120),
+    priceMinor: z.number().int().min(0).max(100_000_000),
+    currencyCode: z.enum(['USD', 'ZWG']).default('USD'),
+  })).max(30).optional().default([]),
+  inclusions: z.array(z.string().min(1).max(300)).max(50).optional().default([]),
+  exclusions: z.array(z.string().min(1).max(300)).max(50).optional().default([]),
+  seasonalPricing: z.array(z.object({
+    label: z.string().min(2).max(120),
+    startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    priceMinor: z.number().int().min(0).max(100_000_000),
+  })).max(24).optional().default([]),
 });
 
 const availabilitySchema = z.object({
@@ -304,7 +322,7 @@ suppliersRouter.get('/me', requireAuth, async (req: AuthRequest, res) => {
       return;
     }
 
-    const [docs, history, accounts, arrangements, agreements, experiences, accommodations, transport, slots, profile, destinations, categories, enquiries] =
+    const [docs, history, accounts, arrangements, agreements, experiences, accommodations, transport, packages, slots, profile, destinations, categories, enquiries] =
       await Promise.all([
         supabase.from('supplier_documents').select('*').eq('supplier_id', supplier.id).order('created_at', { ascending: false }),
         supabase
@@ -318,6 +336,7 @@ suppliersRouter.get('/me', requireAuth, async (req: AuthRequest, res) => {
         supabase.from('experiences').select('*').eq('supplier_id', supplier.id).order('created_at', { ascending: false }),
         supabase.from('accommodation').select('*').eq('supplier_id', supplier.id).order('created_at', { ascending: false }),
         supabase.from('transport_services').select('*').eq('supplier_id', supplier.id).order('created_at', { ascending: false }),
+        supabase.from('travel_packages').select('*').eq('supplier_id', supplier.id).order('created_at', { ascending: false }),
         supabase
           .from('availability_slots')
           .select('*')
@@ -349,6 +368,7 @@ suppliersRouter.get('/me', requireAuth, async (req: AuthRequest, res) => {
         experiences: experiences.data ?? [],
         accommodations: accommodations.data ?? [],
         transport: transport.data ?? [],
+        packages: packages.data ?? [],
       },
       availabilitySlots: slots.data ?? [],
       operatorProfile: profile.data ?? null,
@@ -545,7 +565,12 @@ suppliersRouter.post('/me/listings', requireAuth, async (req: AuthRequest, res) 
           overview: sanitizePlainText(input.overview, 2000),
           duration_label: sanitizePlainText(input.durationLabel, 80),
           price_minor: input.priceMinor,
+          starting_price_minor: input.pricingType === 'starting' ? input.startingPriceMinor : null,
           currency_code: input.currencyCode,
+          pricing_type: input.pricingType,
+          price_basis: input.priceBasis,
+          optional_extras: input.optionalExtras,
+          pricing_conditions: input.pricingConditions,
           max_capacity: input.maxCapacity,
           publication_status: 'pending_review',
         })
@@ -554,6 +579,61 @@ suppliersRouter.post('/me/listings', requireAuth, async (req: AuthRequest, res) 
 
       if (error) throw error;
       res.status(201).json({ listing: data, listingType: 'experience' });
+      return;
+    }
+
+    if (input.listingType === 'package') {
+      const { data: dest } = await supabase.from('destinations').select('id').limit(1).maybeSingle();
+      if (!dest?.id) {
+        res.status(400).json({ error: 'Seed a destination record before adding a package.' });
+        return;
+      }
+      if (input.pricingType === 'starting' && !input.startingPriceMinor) {
+        res.status(400).json({ error: 'Starting price is required for variable package pricing.' });
+        return;
+      }
+      if (input.pricingType === 'fixed' && input.priceMinor <= 0) {
+        res.status(400).json({ error: 'Fixed package price must be greater than zero.' });
+        return;
+      }
+
+      const optionalExtras = input.optionalExtras.map((extra) => ({
+        id: extra.id,
+        name: extra.name,
+        price_minor: extra.priceMinor,
+        currency_code: extra.currencyCode,
+      }));
+
+      const { data, error } = await supabase
+        .from('travel_packages')
+        .insert({
+          supplier_id: supplier.id,
+          destination_id: dest.id,
+          slug,
+          name: sanitizePlainText(input.name, 140),
+          category: sanitizePlainText(input.categorySlug || 'Custom Itineraries', 80),
+          duration_label: sanitizePlainText(input.durationLabel, 80),
+          overview: sanitizePlainText(input.overview, 2000),
+          editorial_intro: sanitizePlainText(input.overview, 2000),
+          price_minor: input.priceMinor,
+          starting_price_minor: input.pricingType === 'starting' ? input.startingPriceMinor : null,
+          currency_code: input.currencyCode,
+          pricing_type: input.pricingType,
+          price_basis: input.priceBasis,
+          optional_extras: optionalExtras,
+          pricing_conditions: sanitizePlainText(input.pricingConditions, 2000),
+          inclusions: input.inclusions,
+          exclusions: input.exclusions,
+          seasonal_pricing: input.seasonalPricing,
+          image_url: '/assets/images/luxury_lodge_zambezi_1795523623678.jpg',
+          image_alt: sanitizePlainText(input.name, 140),
+          publication_status: 'pending_review',
+        })
+        .select('*')
+        .single();
+
+      if (error) throw error;
+      res.status(201).json({ listing: data, listingType: 'package' });
       return;
     }
 
@@ -575,7 +655,12 @@ suppliersRouter.post('/me/listings', requireAuth, async (req: AuthRequest, res) 
           description: sanitizePlainText(input.shortDescription, 320),
           editorial_overview: sanitizePlainText(input.overview, 2000),
           nightly_rate_minor: input.priceMinor,
+          starting_rate_minor: input.pricingType === 'starting' ? input.startingPriceMinor : null,
           currency_code: input.currencyCode,
+          pricing_type: input.pricingType,
+          rate_basis: input.priceBasis === 'per_room' ? 'per_room' : input.priceBasis === 'per_couple' ? 'per_couple' : 'per_night',
+          optional_extras: input.optionalExtras,
+          pricing_conditions: input.pricingConditions,
           max_guests_per_unit: input.maxCapacity,
           cancellation_policy: 'Standard operator cancellation notice applies.',
           publication_status: 'pending_review',
@@ -597,7 +682,12 @@ suppliersRouter.post('/me/listings', requireAuth, async (req: AuthRequest, res) 
         summary: sanitizePlainText(input.shortDescription, 320),
         details: sanitizePlainText(input.overview, 2000),
         price_minor: input.priceMinor,
+        starting_price_minor: input.pricingType === 'starting' ? input.startingPriceMinor : null,
         currency_code: input.currencyCode,
+        pricing_type: input.pricingType,
+        price_basis: input.priceBasis,
+        optional_extras: input.optionalExtras,
+        pricing_conditions: input.pricingConditions,
         max_passengers: input.maxCapacity,
         image_url: '/assets/images/transport_luxury_transfer_1795523625914.jpg',
         image_alt: sanitizePlainText(input.name, 140),
@@ -607,6 +697,135 @@ suppliersRouter.post('/me/listings', requireAuth, async (req: AuthRequest, res) 
       .single();
     if (error) throw error;
     res.status(201).json({ listing: data, listingType: 'transport' });
+  } catch (err) {
+    handleRouteError(err, res);
+  }
+});
+
+suppliersRouter.patch('/me/listings/:serviceType/:serviceId/pricing', requireAuth, async (req: AuthRequest, res) => {
+  const serviceType = String(req.params.serviceType);
+  const serviceId = String(req.params.serviceId);
+  if (!['experience', 'accommodation', 'transport', 'package'].includes(serviceType) || !z.string().uuid().safeParse(serviceId).success) {
+    res.status(400).json({ error: 'Invalid listing price update.' });
+    return;
+  }
+
+  const parsed = z.object({
+    priceMinor: z.number().int().min(0).max(100_000_000),
+    startingPriceMinor: z.number().int().min(0).max(100_000_000).nullable().optional(),
+    pricingType: z.enum(['fixed', 'starting']),
+    priceBasis: z.enum(['per_person', 'per_couple', 'per_group', 'per_booking', 'per_night', 'per_room', 'per_vehicle', 'per_trip', 'per_activity']),
+    currencyCode: z.enum(['USD', 'ZWG']),
+    pricingConditions: z.string().max(2000).optional().default(''),
+    optionalExtras: z.array(z.object({
+      id: z.string().min(1).max(80),
+      name: z.string().min(2).max(120),
+      priceMinor: z.number().int().min(0).max(100_000_000),
+      currencyCode: z.enum(['USD', 'ZWG']),
+    })).max(30).optional().default([]),
+  }).safeParse(req.body);
+
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Invalid package or service pricing payload', issues: parsed.error.issues });
+    return;
+  }
+
+  try {
+    const supabase = requireSupabaseAdmin();
+    const { data: supplier } = await supabase
+      .from('suppliers')
+      .select('id')
+      .eq('owner_user_id', req.authUser!.id)
+      .maybeSingle();
+    if (!supplier) {
+      res.status(404).json({ error: 'Supplier profile not found.' });
+      return;
+    }
+
+    const input = parsed.data;
+    if (input.pricingType === 'starting' && input.startingPriceMinor == null) {
+      res.status(400).json({ error: 'Starting price is required for starting-price listings.' });
+      return;
+    }
+
+    const table = serviceType === 'experience'
+      ? 'experiences'
+      : serviceType === 'accommodation'
+        ? 'accommodation'
+        : serviceType === 'transport'
+          ? 'transport_services'
+          : 'travel_packages';
+
+    const { data: owned } = await supabase
+      .from(table)
+      .select('id, supplier_id')
+      .eq('id', serviceId)
+      .maybeSingle();
+    if (!owned || owned.supplier_id !== supplier.id) {
+      res.status(403).json({ error: 'You may only update pricing for your own listings.' });
+      return;
+    }
+
+    const extras = input.optionalExtras.map((extra) => ({
+      id: extra.id,
+      name: extra.name,
+      price_minor: extra.priceMinor,
+      currency_code: extra.currencyCode,
+    }));
+
+    let update: Record<string, unknown>;
+    if (serviceType === 'experience') {
+      update = {
+        price_minor: input.priceMinor,
+        starting_price_minor: input.pricingType === 'starting' ? input.startingPriceMinor : null,
+        pricing_type: input.pricingType,
+        price_basis: input.priceBasis,
+        currency_code: input.currencyCode,
+        pricing_conditions: input.pricingConditions,
+        optional_extras: extras,
+      };
+    } else if (serviceType === 'accommodation') {
+      update = {
+        nightly_rate_minor: input.priceMinor,
+        starting_rate_minor: input.pricingType === 'starting' ? input.startingPriceMinor : null,
+        pricing_type: input.pricingType,
+        rate_basis: input.priceBasis === 'per_room' ? 'per_room' : input.priceBasis === 'per_couple' ? 'per_couple' : 'per_night',
+        currency_code: input.currencyCode,
+        pricing_conditions: input.pricingConditions,
+        optional_extras: extras,
+      };
+    } else if (serviceType === 'transport') {
+      update = {
+        price_minor: input.priceMinor,
+        starting_price_minor: input.pricingType === 'starting' ? input.startingPriceMinor : null,
+        pricing_type: input.pricingType,
+        price_basis: input.priceBasis,
+        currency_code: input.currencyCode,
+        pricing_conditions: input.pricingConditions,
+        optional_extras: extras,
+      };
+    } else {
+      update = {
+        price_minor: input.pricingType === 'fixed' ? input.priceMinor : 0,
+        starting_price_minor: input.pricingType === 'starting' ? input.startingPriceMinor : null,
+        pricing_type: input.pricingType,
+        price_basis: input.priceBasis,
+        currency_code: input.currencyCode,
+        pricing_conditions: input.pricingConditions,
+        optional_extras: extras,
+      };
+    }
+
+    const { data, error } = await supabase
+      .from(table)
+      .update(update)
+      .eq('id', serviceId)
+      .eq('supplier_id', supplier.id)
+      .select('*')
+      .single();
+    if (error) throw error;
+
+    res.json({ listing: data, listingType: serviceType });
   } catch (err) {
     handleRouteError(err, res);
   }

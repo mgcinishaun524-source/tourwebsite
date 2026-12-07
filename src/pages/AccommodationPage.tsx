@@ -16,10 +16,13 @@ import { SegmentedFilterTabs } from '../components/SegmentedFilterTabs';
 import { MaskRevealImage } from '../components/motion/MaskRevealImage';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
 import { useFlipFilter } from '../hooks/useFlipFilter';
+import { useLiveCatalog } from '../hooks/useLiveCatalog';
+import { formatLiveOfferingPrice } from '../lib/money';
 
 export function AccommodationPage() {
   const [selectedType, setSelectedType] = useState<'All' | AccommodationCategory>('All');
   const { containerRef, captureFlipState } = useFlipFilter(selectedType);
+  const { accommodationsBySlug } = useLiveCatalog();
 
   const handleTypeChange = (val: string) => {
     captureFlipState();
@@ -148,7 +151,15 @@ export function AccommodationPage() {
                       </ul>
 
                       <div className="pt-4 border-t border-[#E7E4DA] flex flex-wrap items-center justify-between gap-4">
-                        <span className="text-xs text-[#26342D]">{item.pricePlaceholder}</span>
+                        {(() => {
+                        const live = accommodationsBySlug.get(item.slug);
+                        const price = live ? formatLiveOfferingPrice(live) : null;
+                        return (
+                          <span className="font-serif text-lg text-[#102D25]">
+                            {price || 'Request a Quote'}
+                          </span>
+                        );
+                      })()}
                         <GlassButton to={`/accommodation/${item.slug}`} variant="forest" className="px-5 py-2.5 text-xs">
                           <span>View Stay</span>
                           <ArrowRight className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />

@@ -4,6 +4,8 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { WhatsAppButton } from '../components/WhatsAppButton';
+import { useLiveCatalog } from '../hooks/useLiveCatalog';
+import { formatLiveOfferingPrice } from '../lib/money';
 import { MaskRevealImage } from '../components/motion/MaskRevealImage';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
 
@@ -14,6 +16,7 @@ const CORRIDOR_AIRFIELDS = [
 ];
 
 export function TransportPage() {
+  const { transportBySlug } = useLiveCatalog();
   return (
     <div>
       {/* Precision Ground Logistics Opening with Airfield Corridor Strip */}
@@ -98,6 +101,15 @@ export function TransportPage() {
                   <p className="text-base text-[#26342D] leading-relaxed max-w-2xl">
                     {service.summary}
                   </p>
+                  {(() => {
+                    const live = transportBySlug.get(service.id);
+                    const price = live ? formatLiveOfferingPrice(live) : null;
+                    return (
+                      <p className="font-serif text-2xl text-[#102D25] leading-tight">
+                        {price || 'Request a Quote'}
+                      </p>
+                    );
+                  })()}
                   <p className="text-sm text-[#788078] leading-relaxed max-w-2xl">
                     {service.details}
                   </p>

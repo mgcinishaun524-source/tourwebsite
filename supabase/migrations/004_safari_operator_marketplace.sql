@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS public.operator_profiles (
   price_min_per_person_per_day_minor BIGINT,
   price_max_per_person_per_day_minor BIGINT,
   currency_code CHAR(3) NOT NULL DEFAULT 'USD',
-  price_tier TEXT NOT NULL DEFAULT 'custom'
+  price_tier TEXT NOT NULL DEFAULT 'custom',
   is_featured BOOLEAN NOT NULL DEFAULT FALSE,
   directory_status TEXT NOT NULL DEFAULT 'draft'
     CHECK (directory_status IN ('draft', 'submitted', 'published', 'suspended')),
@@ -75,14 +75,25 @@ ALTER TABLE public.operator_destinations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.operator_tour_categories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.operator_enquiries ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "operator_profiles_public_read" ON public.operator_profiles;
+DROP POLICY IF EXISTS "operator_profiles_owner_manage" ON public.operator_profiles;
+DROP POLICY IF EXISTS "operator_destinations_public_read" ON public.operator_destinations;
+DROP POLICY IF EXISTS "operator_destinations_owner_manage" ON public.operator_destinations;
+DROP POLICY IF EXISTS "operator_categories_public_read" ON public.operator_tour_categories;
+DROP POLICY IF EXISTS "operator_categories_owner_manage" ON public.operator_tour_categories;
+DROP POLICY IF EXISTS "operator_enquiries_isolated" ON public.operator_enquiries;
+
 CREATE POLICY "operator_profiles_public_read" ON public.operator_profiles FOR SELECT
   USING (
-    directory_status = 'published'
-    AND EXISTS (
-      SELECT 1 FROM public.suppliers s
-      WHERE s.id = supplier_id
-        AND s.verification_status = 'approved'
-        AND s.can_accept_paid_bookings = TRUE
+    (
+      directory_status = 'published'
+      AND EXISTS (
+        SELECT 1
+        FROM public.suppliers s
+        WHERE s.id = supplier_id
+          AND s.verification_status = 'approved'
+          AND s.can_accept_paid_bookings = TRUE
+      )
     )
     OR public.is_supplier_owner(supplier_id)
     OR public.has_role(ARRAY['admin', 'super_admin', 'operations', 'content_manager'])

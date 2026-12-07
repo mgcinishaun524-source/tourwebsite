@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { PACKAGES } from '../data/siteData';
@@ -9,10 +10,39 @@ import { RelatedContent } from '../components/RelatedContent';
 import { ResilientImage } from '../components/ResilientImage';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
+import { apiFetch } from '../lib/apiClient';
+import { formatMinorCurrency, formatPackagePrice } from '../lib/money';
+
+interface LivePackage {
+  slug: string;
+  price_minor: number;
+  starting_price_minor: number | null;
+  currency_code: string;
+  pricing_type: 'fixed' | 'starting';
+  price_basis: 'per_person' | 'per_couple' | 'per_group' | 'per_booking';
+  pricing_conditions: string;
+  optional_extras: Array<{ id: string; name: string; price_minor: number; currency_code: string }>;
+  inclusions: string[];
+  exclusions: string[];
+  duration_label: string;
+}
 
 export function PackageDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const pkg = PACKAGES.find((item) => item.slug === slug);
+  const staticPkg = PACKAGES.find((item) => item.slug === slug);
+  const [livePackages, setLivePackages] = useState<LivePackage[]>([]);
+
+  useEffect(() => {
+    void apiFetch<{ packages?: LivePackage[] }>('/api/catalog')
+      .then((catalog) => setLivePackages(catalog.packages ?? []))
+      .catch(() => setLivePackages([]));
+  }, []);
+
+  const live = livePackages.find((item) => item.slug === slug);
+  const pkg = staticPkg ? {
+    ...staticPkg,
+    duration: live?.duration_label || staticPkg.duration,
+  } : undefined;
 
   if (!pkg) {
     return (
@@ -71,12 +101,30 @@ export function PackageDetailPage() {
             </div>
 
             <div className="pt-6 border-t border-[#FFFFFF]/14 space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
-                <span className="uppercase tracking-[0.16em] text-[#D9C397]">
-                  Indicative Seasonal Guidance
-                </span>
-                <span className="text-[#F6F4ED]">{pkg.pricePlaceholder}</span>
-              </div>
+              {(() => {
+                const amount = live?.pricing_type === 'starting'
+                  ? live.starting_price_minor
+                  : live?.price_minor;
+                if (!live || !amount || amount <= 0) {
+                  return (
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                      <span className="text-xs uppercase tracking-[0.16em] text-[#D9C397]">Package Price</span>
+                      <span className="font-serif text-2xl text-[#F6F4ED]">Request a Quote</span>
+                    </div>
+                  );
+                }
+                return (
+                  <div className="space-y-2">
+                    <span className="block text-xs uppercase tracking-[0.16em] text-[#D9C397]">Package Price</span>
+                    <p className="font-serif text-3xl sm:text-4xl text-[#F6F4ED] leading-tight">
+                      {formatPackagePrice(amount, live.currency_code, live.price_basis, live.pricing_type === 'starting')}
+                    </p>
+                    {live.pricing_conditions && (
+                      <p className="text-xs text-[#F6F4ED]/75 leading-relaxed">{live.pricing_conditions}</p>
+                    )}
+                  </div>
+                );
+              })()}
               <div className="flex flex-wrap items-center gap-3">
                 <GlassButton
                   to={`/book?interest=${encodeURIComponent(pkg.name)}`}
@@ -141,10 +189,10 @@ export function PackageDetailPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#E7E4DA] border-y border-[#E7E4DA] bg-[#FFFFFF] px-6 sm:px-8">
               <div className="py-7 sm:pr-7 space-y-4">
                 <h3 className="font-serif text-xl text-[#102D25]">
-                  Indicative Inclusions (Placeholder)
+                  What's Included
                 </h3>
                 <ul className="space-y-2.5 text-sm text-[#26342D]">
-                  {pkg.inclusionsPlaceholder.map((inc, i) => (
+                  {(live?.inclusions?.length ? live.inclusions : pkg.inclusionsPlaceholder).map((inc, i) => (
                     <li key={i} className="flex items-start gap-2.5 leading-relaxed">
                       <span className="text-[#244B3A]" aria-hidden="true">
                         +
@@ -157,10 +205,10 @@ export function PackageDetailPage() {
 
               <div className="py-7 sm:pl-7 space-y-4">
                 <h3 className="font-serif text-xl text-[#102D25]">
-                  Typical Exclusions (Placeholder)
+                  What's Excluded
                 </h3>
                 <ul className="space-y-2.5 text-sm text-[#788078]">
-                  {pkg.exclusionsPlaceholder.map((exc, i) => (
+                  {(live?.exclusions?.length ? live.exclusions : pkg.exclusionsPlaceholder).map((exc, i) => (
                     <li key={i} className="flex items-start gap-2.5 leading-relaxed">
                       <span className="text-[#788078]" aria-hidden="true">
                         —
@@ -171,6 +219,22 @@ export function PackageDetailPage() {
                 </ul>
               </div>
             </div>
+
+            {live?.optional_extras && live.optional_extras.length > 0 && (
+              <div className="border-y border-[#E7E4DA] py-7 space-y-4">
+                <h3 className="font-serif text-xl text-[#102D25]">Optional Extras</h3>
+                <ul className="divide-y divide-[#E7E4DA]">
+                  {live.optional_extras.map((extra) => (
+                    <li key={extra.id} className="py-3 flex items-center justify-between gap-4 text-sm">
+                      <span className="text-[#26342D]">{extra.name}</span>
+                      <span className="font-serif text-lg text-[#102D25] shrink-0">
+                        {formatMinorCurrency(extra.price_minor, extra.currency_code)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
 
           <aside className="lg:col-span-4 lg:sticky lg:top-28 bg-[#FFFFFF] border border-[#E7E4DA] p-7 space-y-6">
@@ -198,7 +262,7 @@ export function PackageDetailPage() {
               <ArrowRight className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
             </GlassButton>
             <p className="text-[11px] text-[#788078] leading-relaxed">
-              Confirmed pricing depends on exact travel dates, chosen lodge partner, and seasonal park tariffs.
+              {live?.pricing_conditions || pkg.pricePlaceholder}
             </p>
           </aside>
         </div>

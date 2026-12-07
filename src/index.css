@@ -14,9 +14,9 @@
   --color-background: #F6F4ED;
   --color-foreground: #102D25;
 
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Garamond, Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-logo: "UnifrakturMaguntia", "Old English Text MT", Georgia, serif;
+  --font-logo: "Cormorant Garamond", Garamond, Georgia, serif;
   --font-script: "Caveat", "Playfair Display", cursive;
 
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);

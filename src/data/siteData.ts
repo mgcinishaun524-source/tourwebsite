@@ -48,6 +48,17 @@ export interface PackageItem {
   inclusionsPlaceholder: string[];
   exclusionsPlaceholder: string[];
   pricePlaceholder: string;
+  livePrice?: {
+    priceMinor: number;
+    startingPriceMinor: number | null;
+    currencyCode: string;
+    pricingType: 'fixed' | 'starting';
+    priceBasis: 'per_person' | 'per_couple' | 'per_group' | 'per_booking';
+    pricingConditions: string;
+    optionalExtras: Array<{ id: string; name: string; price_minor: number; currency_code: string }>;
+    inclusions: string[];
+    exclusions: string[];
+  };
   itineraryOutline: { day: string; title: string; summary: string }[];
   featured?: boolean;
 }

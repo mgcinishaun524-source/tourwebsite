@@ -1,0 +1,1018 @@
+# TRANSCED TOURS (PRIVATE) LIMITED
+# MASTER WEBSITE, MARKETPLACE BACKEND, PAYMENT AND SECURITY IMPLEMENTATION SPECIFICATION
+
+**Project:** TRANSCED TOURS Tourism & Travel Marketplace  
+**Registered company:** TRANSCED TOURS (PRIVATE) LIMITED  
+**Public-facing brand:** TRANSCED TOURS  
+**Project type:** Multi-vendor tourism, travel, booking and payment marketplace  
+**Implementation mode:** Upgrade the existing project  
+**Priority:** Production-oriented architecture, security, reliability and excellent user experience.
+
+---
+
+# 1. YOUR ROLE AND PRIMARY OBJECTIVE
+
+You are acting as a senior full-stack engineering team consisting of:
+
+- Software architects.
+- Senior frontend engineers.
+- Backend engineers.
+- Database engineers.
+- Payment integration specialists.
+- Cybersecurity engineers.
+- UI/UX designers.
+- QA and automation engineers.
+
+Your responsibility is to transform the existing TRANSCED TOURS website into a functional, secure, multi-vendor online tourism marketplace.
+
+This is an implementation task, not a brainstorming exercise.
+
+You must inspect the existing repository, understand its architecture, preserve working functionality and implement the required systems directly in the project.
+
+Do not simply return a development plan.
+
+Do not replace the existing website with a generic template.
+
+Do not sacrifice the existing visual quality to make room for backend functionality.
+
+# 2. COMPANY IDENTITY AND BRANDING
+
+Use the following exact company identity throughout the project:
+
+**Registered legal name:** TRANSCED TOURS (PRIVATE) LIMITED
+
+**Public-facing brand:** TRANSCED TOURS
+
+The platform must consistently use TRANSCED TOURS as its public brand.
+
+Use the full registered legal name in appropriate legal, merchant onboarding and formal business documentation.
+
+Do not invent:
+- Company registration numbers.
+- Physical addresses.
+- Telephone numbers.
+- Email addresses.
+- Directors or employees.
+- Licences or certifications.
+- Supplier partnerships.
+- Business registrations.
+- Awards or testimonials.
+
+Where real company information is required but unavailable, create clearly identified configuration fields and leave them unconfigured.
+
+# 3. EXISTING WEBSITE — PRESERVE AND IMPROVE
+
+First, conduct a complete audit of the existing project.
+
+Inspect:
+- Framework and dependencies.
+- Existing page structure and routes.
+- Navigation.
+- Homepage sections.
+- Existing animations and transitions.
+- Responsive behaviour.
+- Design system.
+- Existing forms and interactions.
+- Existing assets.
+- Current application entry points.
+
+Preserve the established visual identity.
+
+The website uses a premium editorial luxury travel aesthetic.
+
+Existing design direction:
+- Forest Green: #102D25
+- Deep Jungle: #18392F
+- Secondary Green: #244B3A
+- Champagne Gold: #D9C397
+- Warm Ivory: #F6F4ED
+- White: #FFFFFF
+- Soft Border: #E7E4DA
+- Charcoal: #26342D
+- Muted Grey: #788078
+
+Typography:
+- Plus Jakarta Sans or DM Sans for interface text.
+- Playfair Display or an equivalent editorial serif for major headings.
+
+Maintain:
+- Premium photography-led layouts.
+- Selective heavy glassmorphism.
+- Sophisticated translucent navigation and booking interfaces.
+- Distinctive compositions for individual website sections.
+- Cinematic transitions and deliberate motion.
+- Responsive mobile-first behaviour.
+- Consistent visual identity.
+
+Avoid generic SaaS dashboards, repetitive card layouts, unnecessary gradients, excessive icons and template-like sections.
+
+The customer-facing website must continue feeling like a premium travel brand.
+
+# 4. BUSINESS MODEL
+
+TRANSCED TOURS operates a multi-vendor tourism marketplace.
+
+The platform connects travellers with tourism and hospitality providers.
+
+The marketplace may offer:
+
+- Guided tours.
+- Safari experiences.
+- Accommodation.
+- Adventure activities.
+- Cultural experiences.
+- Cruises and river experiences.
+- Airport transfers.
+- Passenger transport.
+- Chauffeur services.
+- Vehicle rentals.
+- Travel packages.
+- Excursions.
+- Other approved tourism services.
+
+The platform acts as the marketplace operator and payment collection platform.
+
+Independent providers list their services and receive bookings through the marketplace.
+
+The business earns commission from transactions.
+
+## Selected payment model
+
+MARKETPLACE COMMISSION MODEL.
+
+The platform collects customer payments through its approved payment provider.
+
+The payment provider automatically splits each eligible transaction between:
+
+1. TRANSCED TOURS — marketplace commission.
+2. The relevant approved supplier — supplier earnings.
+
+## Selected supplier settlement policy
+
+AUTOMATIC SPLIT SETTLEMENT AFTER SUCCESSFUL PAYMENT.
+
+Do not build a manual administrator-controlled supplier payout release process as the normal settlement workflow.
+
+The payment provider manages the split and merchant settlement according to its approved merchant agreement.
+
+The application must still maintain complete financial records and reconcile settlements.
+
+# 5. TECHNICAL ARCHITECTURE
+
+Prefer the following architecture, adapting to the existing project where appropriate.
+
+Frontend:
+- Existing React application.
+- Existing Vite configuration.
+- Existing TypeScript setup, if present.
+- Existing styling and animation libraries.
+
+Backend:
+- Supabase.
+- PostgreSQL.
+- Supabase Auth.
+- Supabase Edge Functions.
+- Supabase Storage.
+
+Hosting:
+- Existing hosting arrangement, where appropriate.
+- Vercel for frontend deployment if compatible.
+
+Payment:
+- Provider-independent payment integration.
+- Pesepay Marketplace Split Payments as the first integration candidate.
+- Alternative provider support through a clean adapter architecture.
+
+Sensitive operations must execute on the server.
+
+Never place private API credentials or service-role keys inside frontend code.
+
+Do not introduce unnecessary infrastructure or dependencies.
+
+# 6. DATABASE DESIGN
+
+Create a properly normalized PostgreSQL database.
+
+At minimum, implement the following modules and tables.
+
+IDENTITY AND ACCESS:
+- profiles
+- roles
+- permissions
+- user_roles
+- sessions or relevant authentication records
+
+SUPPLIERS:
+- suppliers
+- supplier_documents
+- supplier_verification_records
+- supplier_payment_accounts
+- supplier_beneficiary_arrangements
+- supplier_agreements
+
+MARKETPLACE CATALOGUE:
+- destinations
+- experiences
+- experience_categories
+- experience_images
+- accommodation
+- accommodation_images
+- transport_services
+- travel_packages
+- package_items
+
+AVAILABILITY:
+- availability_slots
+- inventory_reservations
+- supplier_availability
+
+BOOKINGS:
+- bookings
+- booking_items
+- booking_guests
+- booking_status_history
+- cancellation_requests
+
+COMMISSIONS:
+- commission_rules
+- supplier_commission_agreements
+- booking_commission_snapshots
+
+PAYMENTS:
+- payment_providers
+- payments
+- payment_attempts
+- payment_events
+- provider_transactions
+- provider_split_records
+
+REFUNDS:
+- refunds
+- refund_events
+
+FINANCIAL RECORDS:
+- ledger_accounts
+- ledger_journals
+- ledger_entries
+- gateway_settlement_records
+- supplier_settlement_records
+- reconciliation_runs
+- reconciliation_discrepancies
+
+CUSTOMER EXPERIENCE:
+- reviews
+- notifications
+- customer_support_requests
+- saved_experiences
+
+SECURITY AND AUDITING:
+- audit_logs
+- security_events
+- administrative_actions
+
+Implement:
+- Proper foreign keys.
+- Unique constraints.
+- Appropriate indexes.
+- Referential integrity.
+- Database transactions.
+- Timestamps.
+- Appropriate status constraints.
+- Data retention considerations.
+- Secure access policies.
+
+Use UUIDs where appropriate.
+
+Store money as integer minor currency units.
+
+Do not use floating-point numbers for financial calculations.
+
+Keep different currencies in separate accounts and transactions.
+
+Never silently convert between currencies.
+
+# 7. AUTHENTICATION AND USER ROLES
+
+Implement secure authentication using Supabase Auth.
+
+Support the following user categories:
+
+1. Customers.
+2. Suppliers.
+3. Administrators.
+4. Finance personnel.
+5. Booking and operations personnel.
+6. Content management personnel.
+
+Implement role-based access control.
+
+A customer must only access their own account, profile and bookings.
+
+A supplier must only access their own business, experiences, assigned bookings and financial information.
+
+Finance personnel must have appropriate financial permissions without automatically receiving unrestricted administrative privileges.
+
+Administrators must have controlled access to platform management.
+
+Require MFA for privileged accounts wherever supported.
+
+Implement secure session handling, password reset, email verification and account recovery.
+
+Do not build a fake authentication simulator as the production authentication system.
+
+# 8. SUPPLIER ONBOARDING AND MANAGEMENT
+
+Build a dedicated supplier registration portal.
+
+Suppliers should be able to:
+
+- Register an account.
+- Submit their business information.
+- Provide business contact information.
+- Upload required verification documents.
+- Submit their payment-provider merchant information.
+- Complete payment-provider beneficiary onboarding.
+- Accept supplier agreements.
+- Submit experiences and services for approval.
+- Manage prices and availability.
+
+Supplier verification statuses:
+
+- Draft.
+- Submitted.
+- Under review.
+- Additional information required.
+- Approved.
+- Rejected.
+- Suspended.
+
+A supplier cannot accept paid bookings until the business and payment-provider beneficiary arrangements have been approved.
+
+Never fabricate verification status.
+
+Protect supplier documents using private storage and signed access URLs where appropriate.
+
+# 9. EXPERIENCES AND INVENTORY MANAGEMENT
+
+Implement a complete marketplace catalogue.
+
+Suppliers should manage their own approved services.
+
+Each experience should support:
+
+- Name.
+- Description.
+- Category.
+- Destination.
+- Photography.
+- Duration.
+- Pricing.
+- Currency.
+- Availability.
+- Maximum capacity.
+- Minimum booking requirements.
+- Booking conditions.
+- Cancellation policy.
+- Supplier identity.
+- Publication status.
+
+Support accommodation, transport and packages through appropriate service-specific structures.
+
+Implement real availability management.
+
+Prevent overbooking using database transactions, locking or another reliable concurrency-control approach.
+
+Use temporary inventory reservations during checkout.
+
+Automatically expire unpaid reservations after a configurable checkout window.
+
+Do not rely on frontend availability calculations.
+
+# 10. COMMISSION ENGINE
+
+Build a configurable commission engine.
+
+Commission may vary according to:
+
+- Supplier.
+- Service category.
+- Individual experience.
+- Commercial agreement.
+- Applicable promotions.
+
+The platform administrator must be able to configure commission rules.
+
+Example rates for development testing only:
+
+- Safari experiences: 10%.
+- Accommodation: 12%.
+- Airport transfers: 8%.
+- Adventure activities: 15%.
+- Guided tours: 10%.
+
+These are not approved commercial rates. Do not present them as final business policy.
+
+For every booking, preserve a financial snapshot containing:
+
+- Original service price.
+- Quantity.
+- Gross amount.
+- Discount.
+- Applicable taxes.
+- Commission rate.
+- Commission amount.
+- Supplier share.
+- Payment fees, where known.
+- Currency.
+- Applicable commission agreement.
+
+All commission calculations must happen server-side.
+
+Never trust prices or commission values submitted by the browser.
+
+Never change the financial snapshot of a historical booking when a commission rule is updated.
+
+For Pesepay, respect the provider's documented convention for the master merchant's percentage.
+
+Validate all amounts before initiating a transaction.
+
+# 11. PAYMENT PROVIDER INTEGRATION
+
+Implement a provider-independent payment adapter.
+
+The internal interface should support:
+
+- Merchant configuration.
+- Supplier beneficiary configuration.
+- Payment initiation.
+- Hosted checkout.
+- Transaction verification.
+- Payment notifications.
+- Split transaction references.
+- Refund operations, where supported.
+- Settlement reports.
+- Transaction reconciliation.
+
+## First integration candidate: Pesepay
+
+Evaluate Pesepay Marketplace Split Payments first.
+
+Official technical reference:
+
+https://developers.pesepay.com/payments/split-payments/
+
+Merchant onboarding reference:
+
+https://developers.pesepay.com/getting-started/onboarding/
+
+Important implementation constraints:
+
+- The platform is the master merchant.
+- Suppliers are approved beneficiary merchants.
+- Commission is allocated to the master merchant.
+- Supplier earnings are allocated to the beneficiary.
+- The documented split arrangement supports one beneficiary per transaction.
+- Separate merchant settlement arrangements apply.
+- Split details must be obtained through the appropriate provider settlement and reporting mechanisms.
+- Supplier eligibility and supported payout currencies must be verified.
+
+Do not claim that one Pesepay transaction can automatically split money between multiple suppliers.
+
+If a customer purchases from multiple suppliers, design checkout to create separately tracked supplier payment transactions.
+
+Do not silently charge multiple payments without clearly informing the customer.
+
+Keep production credentials disabled until merchant onboarding, sandbox testing and provider approval are complete.
+
+## Alternative provider
+
+Keep the payment architecture adaptable to Payonify Relay.
+
+Documentation:
+
+https://docs.payonify.com/relay
+
+Do not assume that Payonify Relay and Pesepay have identical settlement or refund behaviour.
+
+Compare their actual APIs, merchant eligibility, supported currencies, fees, payout facilities and marketplace functionality before production selection.
+
+Never invent API endpoints or credentials.
+
+Use the provider's actual documentation.
+
+# 12. BOOKING AND CHECKOUT ENGINE
+
+Implement the full booking lifecycle.
+
+1. Customer selects an experience.
+2. Backend retrieves current availability.
+3. Customer enters traveller and booking details.
+4. Backend validates the request.
+5. Backend temporarily reserves inventory.
+6. Backend calculates the booking amount.
+7. Backend calculates marketplace commission.
+8. Backend calculates the supplier share.
+9. Backend saves the financial snapshot.
+10. Backend creates a pending payment transaction.
+11. Backend initiates provider checkout.
+12. Customer completes payment through the hosted checkout page.
+13. Provider sends its payment notification.
+14. Backend authenticates the notification.
+15. Backend independently verifies transaction status.
+16. Backend validates booking reference, amount and currency.
+17. Backend verifies the expected split arrangement.
+18. Backend records the financial ledger entries.
+19. Backend confirms the booking.
+20. Customer and supplier receive notifications.
+
+A browser redirect must never be treated as proof of payment.
+
+A booking is not paid until the backend verifies the successful provider transaction.
+
+Handle failed, abandoned, expired and duplicate payment attempts.
+
+Implement idempotency to prevent duplicate bookings and financial entries.
+
+Where a provider's settlement confirmation arrives later than payment confirmation, keep payment confirmation and settlement reconciliation as separate statuses.
+
+# 13. DOUBLE-ENTRY FINANCIAL LEDGER
+
+Implement an auditable double-entry accounting subsystem.
+
+Accounts should include:
+
+- Gateway clearing.
+- Marketplace commission revenue.
+- Supplier settlement clearing.
+- Payment processing expenses.
+- Refund and reversal accounts.
+- Applicable tax liabilities.
+
+The ledger must distinguish between:
+- Customer payment success.
+- Provider split allocation.
+- Marketplace settlement.
+- Supplier settlement.
+- Refund processing.
+- Reconciliation completion.
+
+Every financial journal must balance.
+
+Use immutable posted financial entries.
+
+Never delete historical ledger records.
+
+Use reversing entries to correct transactions.
+
+Store provider transaction identifiers and settlement references.
+
+Provide downloadable reconciliation reports for finance personnel.
+
+Do not treat supplier settlement clearing as money held by the platform unless the actual provider arrangement supports that accounting treatment.
+
+# 14. AUTOMATIC SUPPLIER SETTLEMENT
+
+The normal supplier settlement process is provider-managed.
+
+After a successful split transaction:
+
+- The platform's commission is allocated to the master merchant.
+- The supplier's share is allocated to the beneficiary merchant.
+- The provider handles settlement according to its applicable schedule and merchant agreements.
+
+The platform must record:
+- Original payment.
+- Expected commission.
+- Expected supplier share.
+- Split transaction reference.
+- Supplier beneficiary.
+- Provider settlement reference.
+- Settlement amount.
+- Settlement currency.
+- Settlement date.
+- Reconciliation status.
+
+Do not build an artificial manual payout system that pretends to transfer supplier money.
+
+If the provider reports that a split failed or a beneficiary is unavailable, flag the transaction for investigation.
+
+Do not independently transfer money to suppliers as an automatic fallback unless a separately approved payment arrangement exists.
+
+# 15. REFUNDS AND CANCELLATIONS
+
+Implement a complete refund workflow.
+
+Support:
+- Full refunds.
+- Partial refunds.
+- Cancellation requests.
+- Refund eligibility.
+- Supplier cancellation conditions.
+- Customer cancellation conditions.
+- Refund approval permissions.
+- Refund processing.
+- Refund notifications.
+- Financial ledger reversals.
+
+Refund lifecycle:
+
+REQUESTED
+UNDER_REVIEW
+APPROVED
+PROCESSING
+SUCCEEDED
+
+Also support:
+- REJECTED
+- FAILED
+- CANCELLED
+
+Important:
+
+Do not assume that the payment provider automatically reverses both sides of a split transaction.
+
+Before enabling live split refunds, confirm with the provider:
+
+- Whether both merchant allocations can be reversed.
+- Whether partial refunds are supported.
+- Whether settled supplier funds can be recovered.
+- Whether supplier authorization is required.
+- Whether processing fees are refunded.
+- How failed reversals are handled.
+
+If this functionality is not verified, keep live split refunds disabled and clearly flag the limitation.
+
+Never mark a refund successful until the provider confirms it.
+
+# 16. CUSTOMER PORTAL
+
+Build a dedicated customer account experience.
+
+Customers should be able to:
+
+- Register and sign in.
+- Manage personal information.
+- Browse destinations and experiences.
+- Save favourites.
+- Check availability.
+- Book experiences.
+- Complete online payments.
+- View booking confirmations.
+- Download receipts.
+- View booking history.
+- Request cancellations.
+- Request refunds.
+- Contact support.
+
+Maintain the existing luxury visual design.
+
+# 17. SUPPLIER PORTAL
+
+Build a separate supplier dashboard.
+
+Suppliers should be able to:
+
+- Manage business profiles.
+- Track verification.
+- Manage experiences.
+- Manage accommodation and transport listings.
+- Update availability.
+- View bookings.
+- View customer booking details relevant to fulfilment.
+- View gross booking values.
+- View commission deductions.
+- View net supplier earnings.
+- View settlement status.
+- View payment-provider references.
+- Review cancellation and refund activity.
+
+Do not expose another supplier's records.
+
+Do not show estimated balances as settled funds.
+
+Clearly distinguish expected settlement, confirmed settlement and reconciled settlement.
+
+# 18. ADMINISTRATION AND OPERATIONS DASHBOARD
+
+Build a separate administration portal.
+
+Include:
+
+- Platform overview.
+- Customer management.
+- Supplier management.
+- Supplier verification.
+- Experience moderation.
+- Destination management.
+- Booking management.
+- Commission configuration.
+- Payment monitoring.
+- Refund management.
+- Settlement reconciliation.
+- Financial reporting.
+- Security monitoring.
+- Audit logs.
+- Content management.
+- System configuration.
+
+Implement permissions for:
+- Super administrator.
+- Administrator.
+- Finance.
+- Operations.
+- Content management.
+
+High-risk financial actions must require appropriate authorization and be recorded in audit logs.
+
+# 19. SECURITY HARDENING
+
+Security must be implemented throughout the application.
+
+Use OWASP application security guidance as a baseline.
+
+Implement:
+
+DATABASE SECURITY:
+- Row Level Security on exposed tables.
+- Least-privilege database access.
+- Secure database functions.
+- Restricted service-role credentials.
+- Strict supplier and customer data isolation.
+
+AUTHENTICATION:
+- Secure password handling through the authentication provider.
+- MFA for privileged users.
+- Email verification.
+- Session security.
+- Password recovery.
+- Login rate limiting.
+- Suspicious login monitoring.
+
+API SECURITY:
+- Server-side validation.
+- Strict authorization checks.
+- Rate limiting.
+- Input sanitization.
+- Safe error handling.
+- Strict CORS configuration.
+- Protection against SQL injection.
+- Protection against XSS.
+- CSRF protection where applicable.
+- Protection against IDOR and broken access control.
+
+PAYMENT SECURITY:
+- Server-only payment credentials.
+- Authenticated provider callbacks.
+- Independent transaction verification.
+- Idempotency.
+- Amount and currency verification.
+- Duplicate payment protection.
+- Secure transaction references.
+- No storage of card numbers or CVVs.
+
+INFRASTRUCTURE:
+- HTTPS.
+- Secure HTTP headers.
+- WAF and bot protection where available.
+- Environment-based secret management.
+- Dependency vulnerability scanning.
+- Automated backups.
+- Tested restoration procedures.
+- Security monitoring.
+
+ADMINISTRATIVE SECURITY:
+- Restricted permissions.
+- MFA.
+- Financial action logging.
+- Supplier bank-detail change verification.
+- Commission change approval.
+- Suspicious activity alerts.
+
+Never expose private credentials in JavaScript bundles, Git repositories, browser requests or public logs.
+
+# 20. MONITORING AND INCIDENT RESPONSE
+
+Implement structured application logging.
+
+Monitor:
+- Authentication failures.
+- Suspicious login attempts.
+- Repeated payment failures.
+- Invalid provider callbacks.
+- Duplicate transactions.
+- Amount mismatches.
+- Failed split allocations.
+- Supplier beneficiary changes.
+- Unauthorized access attempts.
+- Refund failures.
+- Reconciliation discrepancies.
+
+Implement alerts for critical payment and security events.
+
+Create an incident response procedure covering:
+- Account compromise.
+- Payment fraud.
+- Data exposure.
+- Unauthorized administrative activity.
+- Provider outages.
+- Database recovery.
+
+# 21. TESTING AND QUALITY ASSURANCE
+
+Implement automated tests.
+
+Test at minimum:
+
+AUTHENTICATION:
+- Registration.
+- Login.
+- Password recovery.
+- MFA.
+- Session expiration.
+- Unauthorized access.
+
+AUTHORIZATION:
+- Customer isolation.
+- Supplier isolation.
+- Administrative permissions.
+- Finance permissions.
+- Cross-supplier access attempts.
+
+BOOKINGS:
+- Valid bookings.
+- Invalid availability.
+- Concurrent bookings.
+- Expired reservations.
+- Duplicate submissions.
+
+COMMISSIONS:
+- Correct percentage calculations.
+- Different supplier rates.
+- Currency handling.
+- Commission snapshots.
+- Invalid commission rules.
+
+PAYMENTS:
+- Successful payments.
+- Failed payments.
+- Abandoned checkout.
+- Duplicate callbacks.
+- Invalid callback signatures.
+- Incorrect amounts.
+- Incorrect currencies.
+- Incorrect references.
+- Failed split allocations.
+
+REFUNDS:
+- Full refunds.
+- Partial refunds.
+- Failed refunds.
+- Duplicate refund requests.
+- Ledger reversals.
+
+FINANCIAL RECORDS:
+- Balanced journals.
+- Correct commission allocation.
+- Supplier settlement reconciliation.
+- Gateway fee accounting.
+- Duplicate event protection.
+
+SECURITY:
+- SQL injection testing.
+- XSS testing.
+- CSRF testing.
+- IDOR testing.
+- Rate-limit testing.
+- Secret exposure checks.
+- Dependency vulnerability checks.
+
+Fix discovered issues before declaring the implementation complete.
+
+Do not claim that a penetration test has passed unless an actual authorized test was performed.
+
+# 22. DEPLOYMENT AND ENVIRONMENT MANAGEMENT
+
+Separate development, staging and production environments.
+
+Use:
+- Development sandbox credentials.
+- Staging payment testing.
+- Production credentials only after provider approval.
+
+Create:
+- Environment variable documentation.
+- Database migration files.
+- Deployment instructions.
+- Backup and restoration documentation.
+- Integration documentation.
+- Security configuration documentation.
+
+Never commit secrets to the repository.
+
+Do not deploy a live payment integration using test credentials.
+
+Do not enable real transactions before the merchant onboarding and compliance requirements have been completed.
+
+# 23. IMPLEMENTATION EXECUTION ORDER
+
+Work in this sequence:
+
+PHASE 1 — PROJECT AUDIT
+Inspect the existing codebase and document its architecture.
+
+PHASE 2 — DATABASE AND AUTHENTICATION
+Create database migrations, authentication, roles and security policies.
+
+PHASE 3 — SUPPLIER SYSTEM
+Implement onboarding, verification, supplier accounts and beneficiary records.
+
+PHASE 4 — MARKETPLACE CATALOGUE
+Implement services, experiences, availability and inventory.
+
+PHASE 5 — BOOKING ENGINE
+Implement reservations, checkout preparation and booking management.
+
+PHASE 6 — COMMISSION AND LEDGER
+Implement commission calculations, immutable financial journals and reconciliation structures.
+
+PHASE 7 — PAYMENT INTEGRATION
+Implement the payment-provider abstraction and Pesepay sandbox integration using verified documentation.
+
+PHASE 8 — REFUNDS
+Implement the refund workflow and provider capability checks.
+
+PHASE 9 — PORTALS
+Integrate customer, supplier and administration experiences.
+
+PHASE 10 — SECURITY HARDENING
+Run authorization, security, dependency and payment-integrity tests.
+
+PHASE 11 — FINAL QA
+Build, test, fix and document the application.
+
+# 24. STRICT IMPLEMENTATION RULES
+
+1. Modify the actual existing project.
+2. Do not rebuild the website from scratch unless a genuine architectural blocker requires it.
+3. Do not remove working pages or functionality.
+4. Do not downgrade the existing visual design.
+5. Do not fabricate company information or supplier data.
+6. Do not invent payment API endpoints.
+7. Do not fake successful transactions.
+8. Do not fake supplier settlements.
+9. Do not expose secrets.
+10. Do not create an insecure demo authentication system as the production system.
+11. Do not claim production readiness without actual verification.
+12. Do not silently bypass failed security checks.
+13. Do not implement unsupported provider features.
+14. Keep all financial calculations server-side.
+15. Document unresolved provider and compliance requirements honestly.
+
+If an implementation depends on merchant credentials or external approval, build the integration structure and clearly document the remaining dependency.
+
+If you finish a phase, continue to the next phase without stopping at a plan.
+
+If context or execution limits interrupt implementation, preserve progress and continue from the last completed phase.
+
+# 25. FINAL DELIVERABLES
+
+At completion, provide:
+
+1. Updated existing website.
+2. Functional backend implementation.
+3. Database migrations.
+4. Authentication and authorization.
+5. Supplier onboarding.
+6. Experience and availability management.
+7. Booking engine.
+8. Commission engine.
+9. Double-entry financial ledger.
+10. Payment-provider adapter.
+11. Pesepay sandbox integration, where credentials and documentation permit.
+12. Refund workflow.
+13. Customer portal.
+14. Supplier portal.
+15. Admin dashboard.
+16. Security policies.
+17. Automated tests.
+18. Deployment instructions.
+19. Environment configuration guide.
+20. Technical architecture documentation.
+21. Database documentation.
+22. Payment integration documentation.
+23. Security and QA report.
+24. Outstanding production-readiness checklist.
+
+# FINAL OBJECTIVE
+
+Deliver a cohesive, secure, high-quality digital tourism marketplace for TRANSCED TOURS (PRIVATE) LIMITED.
+
+The customer-facing website must remain a sophisticated luxury travel experience.
+
+Behind it must be a properly engineered marketplace capable of managing customers, independent tourism suppliers, experiences, availability, bookings, online payments, automatic commission splitting, refunds, financial records and secure administration.
+
+The application must be built around real integrations, verifiable financial transactions and enforceable access controls.
+
+Do not merely make the website look functional.
+
+Build the actual system.

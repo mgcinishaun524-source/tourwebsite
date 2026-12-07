@@ -26,6 +26,11 @@ interface CatalogListing {
   name: string;
   price_minor?: number;
   nightly_rate_minor?: number;
+  starting_price_minor?: number | null;
+  starting_rate_minor?: number | null;
+  pricing_type?: 'fixed' | 'starting';
+  price_basis?: 'per_person' | 'per_couple' | 'per_group' | 'per_booking';
+  optional_extras?: Array<{ id: string; name: string; price_minor: number; currency_code: string }>;
   currency_code: string;
   suppliers?: {
     trading_name: string;
@@ -39,6 +44,8 @@ interface CatalogResponse {
   message?: string;
   experiences: CatalogListing[];
   accommodations: CatalogListing[];
+  packages: CatalogListing[];
+  transport: CatalogListing[];
   availabilitySlots: AvailabilitySlot[];
 }
 
@@ -88,6 +95,7 @@ export function CheckoutPage() {
 
   const [catalog, setCatalog] = useState<CatalogResponse | null>(null);
   const [cartQuantities, setCartQuantities] = useState<Record<string, number>>({});
+  const [selectedExtras, setSelectedExtras] = useState<Record<string, string[]>>({});
   const [prepared, setPrepared] = useState<PrepareResponse | null>(null);
   const [reservedBookings, setReservedBookings] = useState<ReservedBooking[]>([]);
 
@@ -134,6 +142,8 @@ export function CheckoutPage() {
     const map = new Map<string, CatalogListing>();
     for (const exp of catalog?.experiences ?? []) map.set(exp.id, exp);
     for (const acc of catalog?.accommodations ?? []) map.set(acc.id, acc);
+    for (const pkg of catalog?.packages ?? []) map.set(pkg.id, pkg);
+    for (const transport of catalog?.transport ?? []) map.set(transport.id, transport);
     return map;
   }, [catalog]);
 
@@ -141,8 +151,8 @@ export function CheckoutPage() {
     () =>
       Object.entries(cartQuantities)
         .filter(([, qty]) => qty > 0)
-        .map(([slotId, quantity]) => ({ slotId, quantity })),
-    [cartQuantities],
+        .map(([slotId, quantity]) => ({ slotId, quantity, extraIds: selectedExtras[slotId] ?? [] })),
+    [cartQuantities, selectedExtras],
   );
 
   async function handlePrepareCheckout() {
@@ -341,9 +351,9 @@ export function CheckoutPage() {
                       slot.total_capacity - slot.reserved_capacity - slot.confirmed_capacity;
                     const unitPriceMinor =
                       slot.price_override_minor ??
-                      listing?.price_minor ??
-                      listing?.nightly_rate_minor ??
-                      0;
+                      (listing?.pricing_type === 'starting'
+                        ? listing.starting_price_minor ?? listing.starting_rate_minor ?? 0
+                        : listing?.price_minor ?? listing?.nightly_rate_minor ?? 0);
                     const qty = cartQuantities[slot.id] ?? 0;
 
                     return (
@@ -362,6 +372,36 @@ export function CheckoutPage() {
                             Date: {slot.slot_date} {slot.start_time ? `· ${slot.start_time}` : ''} ·{' '}
                             {remaining} remaining
                           </p>
+                          {listing?.optional_extras?.length ? (
+                            <div className="pt-2 space-y-2">
+                              <span className="text-[10px] uppercase tracking-[0.14em] text-[#788078]">Optional Extras</span>
+                              {listing.optional_extras.map((extra) => {
+                                const checked = (selectedExtras[slot.id] ?? []).includes(extra.id);
+                                return (
+                                  <label key={extra.id} className="flex items-center gap-2 text-xs text-[#26342D] cursor-pointer">
+                                    <input
+                                      type="checkbox"
+                                      checked={checked}
+                                      onChange={(e) => setSelectedExtras((prev) => {
+                                        const current = prev[slot.id] ?? [];
+                                        return {
+                                          ...prev,
+                                          [slot.id]: e.target.checked
+                                            ? [...current, extra.id]
+                                            : current.filter((id) => id !== extra.id),
+                                        };
+                                      })}
+                                      className="accent-[#244B3A]"
+                                    />
+                                    <span>{extra.name}</span>
+                                    <span className="ml-auto font-serif text-[#102D25]">
+                                      {formatMinorCurrency(extra.price_minor, extra.currency_code)}
+                                    </span>
+                                  </label>
+                                );
+                              })}
+                            </div>
+                          ) : null}
                         </div>
 
                         <div className="flex items-center gap-4">

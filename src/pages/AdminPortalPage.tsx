@@ -59,6 +59,17 @@ interface AdminOverviewResponse {
     string,
     { commissionRevenueMinor: number; supplierClearingMinor: number; gatewayClearingMinor: number }
   >;
+  packages: Array<{
+    id: string;
+    name: string;
+    price_minor: number;
+    starting_price_minor: number | null;
+    currency_code: string;
+    pricing_type: 'fixed' | 'starting';
+    price_basis: 'per_person' | 'per_couple' | 'per_group' | 'per_booking';
+    publication_status: string;
+    suppliers?: { trading_name: string } | null;
+  }>;
   securityEvents: Array<{
     id: string;
     severity: string;
@@ -121,6 +132,31 @@ export function AdminPortalPage() {
       await loadData();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to update supplier status.');
+    }
+  }
+
+  async function publishPackage(packageId: string, publicationStatus: 'published' | 'suspended') {
+    if (!accessToken) return;
+    try {
+      const pkg = overview?.packages.find((item) => item.id === packageId);
+      if (!pkg) return;
+      await apiFetch(`/api/admin/packages/${packageId}/pricing`, {
+        method: 'PATCH',
+        accessToken,
+        body: {
+          pricingType: pkg.pricing_type,
+          priceMinor: pkg.pricing_type === 'fixed' ? pkg.price_minor : null,
+          startingPriceMinor: pkg.pricing_type === 'starting' ? pkg.starting_price_minor : null,
+          currencyCode: pkg.currency_code,
+          priceBasis: pkg.price_basis,
+          pricingConditions: '',
+          publicationStatus,
+        },
+      });
+      setNotice(`Package ${publicationStatus === 'published' ? 'published' : 'suspended'} successfully.`);
+      await loadData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to update package status.');
     }
   }
 
@@ -364,6 +400,52 @@ export function AdminPortalPage() {
                   </div>
                 ))}
               </div>
+            </section>
+
+            {/* Package Pricing & Publication Queue */}
+            <section className="bg-[#FFFFFF] border border-[#E7E4DA] p-7 space-y-4">
+              <h2 className="font-serif text-2xl text-[#102D25]">Package Pricing &amp; Publication</h2>
+              {overview.packages.length === 0 ? (
+                <p className="text-sm text-[#788078]">No supplier packages have been submitted.</p>
+              ) : (
+                <div className="divide-y divide-[#E7E4DA]">
+                  {overview.packages.map((pkg) => {
+                    const amount = pkg.pricing_type === 'starting' ? pkg.starting_price_minor : pkg.price_minor;
+                    return (
+                      <div key={pkg.id} className="py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                          <p className="font-semibold text-[#102D25]">{pkg.name}</p>
+                          <p className="text-xs text-[#788078]">
+                            {pkg.suppliers?.trading_name || 'Supplier'} · {pkg.pricing_type} · {pkg.price_basis.replace('_', ' ')} ·{' '}
+                            {amount && amount > 0 ? formatMinorCurrency(amount, pkg.currency_code) : 'Request a Quote'} ·{' '}
+                            <strong className="uppercase">{pkg.publication_status}</strong>
+                          </p>
+                        </div>
+                        <div className="flex gap-2">
+                          {pkg.publication_status !== 'published' && (
+                            <button
+                              type="button"
+                              onClick={() => void publishPackage(pkg.id, 'published')}
+                              className="px-3 py-1.5 bg-[#102D25] text-[#F6F4ED] text-xs uppercase tracking-[0.12em] cursor-pointer"
+                            >
+                              Publish
+                            </button>
+                          )}
+                          {pkg.publication_status === 'published' && (
+                            <button
+                              type="button"
+                              onClick={() => void publishPackage(pkg.id, 'suspended')}
+                              className="px-3 py-1.5 border border-red-700 text-red-900 text-xs uppercase tracking-[0.12em] cursor-pointer"
+                            >
+                              Suspend
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </section>
 
             {/* Commission Rules & Refund Queue */}

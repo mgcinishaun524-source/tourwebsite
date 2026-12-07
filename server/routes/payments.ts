@@ -6,7 +6,7 @@ import { recordAuditLog, recordSecurityEvent } from '../lib/security.ts';
 import { ConfigurationRequiredError, requireSupabaseAdmin } from '../lib/supabase.ts';
 import { requireAuth, type AuthRequest } from '../middleware/auth.ts';
 import { pesepayAdapter } from '../payments/pesepayAdapter.ts';
-import { buildPaymentCaptureJournalLines } from '../services/ledger.ts';
+import { buildPaymentCaptureJournalLines, validateLedgerPostingContract } from '../services/ledger.ts';
 
 export const paymentsRouter = Router();
 
@@ -122,12 +122,14 @@ async function finalizeVerifiedPayment(params: {
 
   const { data: booking } = await supabase
     .from('bookings')
-    .select('id, supplier_id, customer_user_id, booking_reference, status, booking_items(*), booking_commission_snapshots(*)')
+    .select('id, supplier_id, customer_user_id, booking_reference, currency_code, status, booking_items(*), booking_commission_snapshots(*)')
     .eq('id', paymentRow.booking_id)
     .single();
 
   if (!booking) throw new Error('Associated booking missing during settlement.');
-
+  if (String(booking.currency_code) !== String(paymentRow.currency_code)) {
+    throw new Error('Booking and payment currencies do not match.');
+  }
   // Record verified provider transaction
   await supabase.from('provider_transactions').upsert(
     {
@@ -190,6 +192,22 @@ async function finalizeVerifiedPayment(params: {
     taxMinor,
     currencyCode: paymentRow.currency_code,
     supplierId: booking.supplier_id,
+  });
+
+  validateLedgerPostingContract({
+    journalType: 'payment_capture',
+    currencyCode: paymentRow.currency_code,
+    bookingCurrencyCode: String(booking.currency_code),
+    paymentCurrencyCode: paymentRow.currency_code,
+    refundCurrencyCode: null,
+    paymentBookingId: paymentRow.booking_id,
+    refundBookingId: null,
+    refundPaymentId: null,
+    bookingId: booking.id,
+    paymentId: paymentRow.id,
+    refundId: null,
+    postedByRole: null,
+    trustedServiceRole: true,
   });
 
   const rpcLines = journalLines.map((line) => ({

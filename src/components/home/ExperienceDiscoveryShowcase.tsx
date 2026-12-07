@@ -49,7 +49,6 @@ export function ExperienceDiscoveryShowcase() {
   const portalFrameRef = useRef<HTMLDivElement>(null);
   const portalImgRef = useRef<HTMLDivElement>(null);
   const portalCaptionRef = useRef<HTMLDivElement>(null);
-  const forestCurtainRef = useRef<HTMLDivElement>(null);
   const helixProgressRef = useRef(0);
   const helixStRef = useRef<ScrollTrigger | null>(null);
 
@@ -103,7 +102,6 @@ export function ExperienceDiscoveryShowcase() {
       const portalFrame = portalFrameRef.current;
       const portalImg = portalImgRef.current;
       const portalCaption = portalCaptionRef.current;
-      const forestCurtain = forestCurtainRef.current;
 
       if (portalFrame) {
         gsap.set(portalFrame, {
@@ -117,12 +115,6 @@ export function ExperienceDiscoveryShowcase() {
       if (portalCaption) {
         gsap.set(portalCaption, { opacity: 0, y: 18 });
       }
-      if (forestCurtain) {
-        gsap.set(forestCurtain, {
-          clipPath: 'inset(100% 0% 0% 0%)',
-        });
-      }
-
       const masterTl = gsap.timeline({
         scrollTrigger: {
           trigger: stagePin,
@@ -209,19 +201,6 @@ export function ExperienceDiscoveryShowcase() {
           portalCaption,
           { opacity: 0, y: -10, ease: 'power2.in', duration: 0.05 },
           0.91,
-        );
-      }
-
-      // 0.89 -> 1.00: Deep #102D25 emerald veil rises cleanly to meet Chapter 06 head-on
-      if (forestCurtain) {
-        masterTl.to(
-          forestCurtain,
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            ease: 'power3.inOut',
-            duration: 0.11,
-          },
-          0.89,
         );
       }
 
@@ -352,12 +331,6 @@ export function ExperienceDiscoveryShowcase() {
                 </p>
               </div>
             </div>
-
-            <div
-              ref={forestCurtainRef}
-              aria-hidden="true"
-              className="hidden lg:block pointer-events-none absolute inset-0 z-30 bg-[#102D25] will-change-[clip-path]"
-            />
           </>
         )}
       </div>

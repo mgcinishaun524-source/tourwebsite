@@ -823,11 +823,19 @@ CREATE INDEX IF NOT EXISTS idx_ledger_entries_supplier ON public.ledger_entries(
 CREATE INDEX IF NOT EXISTS idx_security_events_created ON public.security_events(created_at DESC, severity);
 CREATE INDEX IF NOT EXISTS idx_audit_logs_created ON public.audit_logs(created_at DESC);
 
+DROP TRIGGER IF EXISTS trg_profiles_updated_at ON public.profiles;
 CREATE TRIGGER trg_profiles_updated_at BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+DROP TRIGGER IF EXISTS trg_suppliers_updated_at ON public.suppliers;
 CREATE TRIGGER trg_suppliers_updated_at BEFORE UPDATE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+DROP TRIGGER IF EXISTS trg_supplier_pay_accounts_updated_at ON public.supplier_payment_accounts;
 CREATE TRIGGER trg_supplier_pay_accounts_updated_at BEFORE UPDATE ON public.supplier_payment_accounts FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+DROP TRIGGER IF EXISTS trg_supplier_beneficiaries_updated_at ON public.supplier_beneficiary_arrangements;
 CREATE TRIGGER trg_supplier_beneficiaries_updated_at BEFORE UPDATE ON public.supplier_beneficiary_arrangements FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+DROP TRIGGER IF EXISTS trg_experiences_updated_at ON public.experiences;
 CREATE TRIGGER trg_experiences_updated_at BEFORE UPDATE ON public.experiences FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+DROP TRIGGER IF EXISTS trg_accommodation_updated_at ON public.accommodation;
 CREATE TRIGGER trg_accommodation_updated_at BEFORE UPDATE ON public.accommodation FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+DROP TRIGGER IF EXISTS trg_bookings_updated_at ON public.bookings;
 CREATE TRIGGER trg_bookings_updated_at BEFORE UPDATE ON public.bookings FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+DROP TRIGGER IF EXISTS trg_refunds_updated_at ON public.refunds;
 CREATE TRIGGER trg_refunds_updated_at BEFORE UPDATE ON public.refunds FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();

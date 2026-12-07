@@ -13,11 +13,12 @@ interface MobileNavigationProps {
 
 const MOBILE_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Safari Tour Operators', to: '/operators' },
   { label: 'Experiences', to: '/experiences' },
-  { label: 'Travel Packages', to: '/packages' },
+  { label: 'Packages', to: '/packages' },
   { label: 'Destinations', to: '/destinations' },
   { label: 'Accommodation', to: '/accommodation' },
+  { label: 'Journal', to: '/journal' },
+  { label: 'Contact', to: '/contact' },
   { label: 'Transport & Transfers', to: '/transport' },
   { label: 'Live Checkout', to: '/checkout' },
   { label: 'Traveller Portal', to: '/portal/customer' },

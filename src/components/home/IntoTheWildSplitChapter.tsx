@@ -8,6 +8,8 @@ import { GlassButton } from '../GlassButton';
 import { ResilientImage } from '../ResilientImage';
 import { MaskRevealImage } from '../motion/MaskRevealImage';
 import { SplitTextReveal } from '../motion/SplitTextReveal';
+import { useLiveCatalog } from '../../hooks/useLiveCatalog';
+import { formatLiveOfferingPrice } from '../../lib/money';
 
 const ITINERARY_CARDS = [
   {
@@ -66,6 +68,7 @@ export function IntoTheWildSplitChapter() {
   const leftPanelRef = useRef<HTMLDivElement>(null);
   const rightPanelRef = useRef<HTMLDivElement>(null);
   const rightClipRef = useRef<HTMLDivElement>(null);
+  const { packagesBySlug } = useLiveCatalog();
 
   const reducedMotion = prefersReducedMotion();
 
@@ -316,6 +319,11 @@ export function IntoTheWildSplitChapter() {
                       <p className="mt-2 text-xs sm:text-[13px] text-[#FFFFFF]/88 leading-relaxed max-w-[260px] line-clamp-2">
                         {card.description}
                       </p>
+                      {(() => {
+                        const live = packagesBySlug.get(pkg.slug);
+                        const price = live ? formatLiveOfferingPrice(live) : null;
+                        return <p className="mt-3 font-serif text-xl text-[#FFFFFF]">{price || 'Request a Quote'}</p>;
+                      })()}
 
                       <span className="mt-5 inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full bg-[#D9C397] group-hover:bg-[#FFFFFF] text-[#102D25] text-xs font-semibold tracking-wide shadow-md transition-all duration-200 group-hover:-translate-y-0.5">
                         <span>{card.ctaLabel}</span>

@@ -10,10 +10,13 @@ import { RelatedContent } from '../components/RelatedContent';
 import { ResilientImage } from '../components/ResilientImage';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
+import { useLiveCatalog } from '../hooks/useLiveCatalog';
+import { formatLiveOfferingPrice } from '../lib/money';
 
 export function AccommodationDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const item = ACCOMMODATIONS.find((a) => a.slug === slug);
+  const { accommodationsBySlug } = useLiveCatalog();
 
   if (!item) {
     return (
@@ -143,9 +146,11 @@ export function AccommodationDetailPage() {
                 <dt className="text-[#788078]">Location</dt>
                 <dd className="text-[#102D25] font-medium">{item.location}</dd>
               </div>
-              <div className="py-3.5 flex flex-col gap-1">
-                <dt className="text-[#788078]">Rate Guidance</dt>
-                <dd className="text-[#102D25] font-medium">{item.pricePlaceholder}</dd>
+              <div className="py-3.5 flex flex-col gap-2">
+                <dt className="text-[#788078]">Stay Price</dt>
+                <dd className="font-serif text-2xl text-[#102D25] leading-tight">
+                  {formatLiveOfferingPrice(accommodationsBySlug.get(item.slug) ?? { slug: item.slug, id: '', name: item.name, currency_code: 'USD' }) || 'Request a Quote'}
+                </dd>
               </div>
             </dl>
 

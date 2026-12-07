@@ -3,6 +3,8 @@ import { ArrowRight } from 'lucide-react';
 import { PackageItem } from '../data/siteData';
 import { ResilientImage } from './ResilientImage';
 import { GlassButton } from './GlassButton';
+import { useLiveCatalog } from '../hooks/useLiveCatalog';
+import { formatLiveOfferingPrice } from '../lib/money';
 
 interface PackageCardProps {
   pkg: PackageItem;
@@ -10,6 +12,7 @@ interface PackageCardProps {
 }
 
 export function PackageCard({ pkg, featured = false }: PackageCardProps) {
+  const { packagesBySlug } = useLiveCatalog();
   return (
     <article
       className={`group flex flex-col bg-[#FFFFFF] border border-[#E7E4DA] rounded-2xl overflow-hidden shadow-[0_14px_34px_-22px_rgba(16,45,37,0.14)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#D9C397] hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-22px_rgba(16,45,37,0.2)] ${
@@ -72,7 +75,9 @@ export function PackageCard({ pkg, featured = false }: PackageCardProps) {
             <span className="block text-[11px] uppercase tracking-[0.14em] text-[#244B3A]">
               Indicative Rate
             </span>
-            <span className="text-[#102D25] font-medium">{pkg.pricePlaceholder}</span>
+            <span className="font-serif text-lg text-[#102D25]">
+              {formatLiveOfferingPrice(packagesBySlug.get(pkg.slug) ?? { id: '', slug: pkg.slug, name: pkg.name, currency_code: 'USD' }) || 'Request a Quote'}
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <GlassButton

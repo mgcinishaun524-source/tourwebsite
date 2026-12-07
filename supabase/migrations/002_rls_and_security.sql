@@ -34,6 +34,11 @@ AS $$
   );
 $$;
 
+REVOKE ALL ON FUNCTION public.has_role(TEXT[]) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.has_role(TEXT[]) TO authenticated, service_role;
+REVOKE ALL ON FUNCTION public.is_supplier_owner(UUID) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.is_supplier_owner(UUID) TO authenticated, service_role;
+
 -- Enable RLS across all public tables
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.roles ENABLE ROW LEVEL SECURITY;
@@ -90,6 +95,37 @@ ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.security_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.administrative_actions ENABLE ROW LEVEL SECURITY;
 
+-- Drop only these migration-owned policies so rerunning migration 002 is safe.
+DROP POLICY IF EXISTS "profiles_self_select" ON public.profiles;
+DROP POLICY IF EXISTS "profiles_self_update" ON public.profiles;
+DROP POLICY IF EXISTS "user_roles_self_select" ON public.user_roles;
+DROP POLICY IF EXISTS "suppliers_select" ON public.suppliers;
+DROP POLICY IF EXISTS "suppliers_owner_insert" ON public.suppliers;
+DROP POLICY IF EXISTS "suppliers_owner_update" ON public.suppliers;
+DROP POLICY IF EXISTS "supplier_docs_isolated" ON public.supplier_documents;
+DROP POLICY IF EXISTS "supplier_payment_accounts_isolated" ON public.supplier_payment_accounts;
+DROP POLICY IF EXISTS "supplier_beneficiary_isolated" ON public.supplier_beneficiary_arrangements;
+DROP POLICY IF EXISTS "destinations_public_read" ON public.destinations;
+DROP POLICY IF EXISTS "categories_public_read" ON public.experience_categories;
+DROP POLICY IF EXISTS "experiences_read" ON public.experiences;
+DROP POLICY IF EXISTS "accommodation_read" ON public.accommodation;
+DROP POLICY IF EXISTS "transport_read" ON public.transport_services;
+DROP POLICY IF EXISTS "packages_read" ON public.travel_packages;
+DROP POLICY IF EXISTS "slots_read" ON public.availability_slots;
+DROP POLICY IF EXISTS "bookings_isolated_read" ON public.bookings;
+DROP POLICY IF EXISTS "booking_items_isolated_read" ON public.booking_items;
+DROP POLICY IF EXISTS "commission_snapshots_isolated" ON public.booking_commission_snapshots;
+DROP POLICY IF EXISTS "payments_isolated_read" ON public.payments;
+DROP POLICY IF EXISTS "refunds_isolated_read" ON public.refunds;
+DROP POLICY IF EXISTS "supplier_settlements_isolated_read" ON public.supplier_settlement_records;
+DROP POLICY IF EXISTS "ledger_finance_read" ON public.ledger_journals;
+DROP POLICY IF EXISTS "ledger_entries_finance_read" ON public.ledger_entries;
+DROP POLICY IF EXISTS "audit_logs_privileged_read" ON public.audit_logs;
+DROP POLICY IF EXISTS "security_events_admin_read" ON public.security_events;
+DROP POLICY IF EXISTS "saved_experiences_self" ON public.saved_experiences;
+DROP POLICY IF EXISTS "notifications_self" ON public.notifications;
+DROP POLICY IF EXISTS "support_requests_self" ON public.customer_support_requests;
+
 -- Profiles: own profile or admin/operations read
 CREATE POLICY "profiles_self_select" ON public.profiles FOR SELECT
   USING (id = auth.uid() OR public.has_role(ARRAY['admin', 'super_admin', 'operations', 'finance']));
@@ -132,7 +168,11 @@ CREATE POLICY "accommodation_read" ON public.accommodation FOR SELECT
 CREATE POLICY "transport_read" ON public.transport_services FOR SELECT
   USING (publication_status = 'published' OR public.is_supplier_owner(supplier_id) OR public.has_role(ARRAY['admin', 'super_admin', 'content_manager', 'operations']));
 CREATE POLICY "packages_read" ON public.travel_packages FOR SELECT
-  USING (publication_status = 'published' OR public.has_role(ARRAY['admin', 'super_admin', 'content_manager', 'operations']));
+  USING (
+    publication_status = 'published'
+    OR public.is_supplier_owner(supplier_id)
+    OR public.has_role(ARRAY['admin', 'super_admin', 'content_manager', 'operations'])
+  );
 CREATE POLICY "slots_read" ON public.availability_slots FOR SELECT
   USING (status = 'open' OR public.is_supplier_owner(supplier_id) OR public.has_role(ARRAY['admin', 'super_admin', 'operations']));
 

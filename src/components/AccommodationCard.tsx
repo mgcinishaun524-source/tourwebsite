@@ -3,12 +3,15 @@ import { ArrowRight } from 'lucide-react';
 import { AccommodationItem } from '../data/siteData';
 import { ResilientImage } from './ResilientImage';
 import { GlassButton } from './GlassButton';
+import { useLiveCatalog } from '../hooks/useLiveCatalog';
+import { formatLiveOfferingPrice } from '../lib/money';
 
 interface AccommodationCardProps {
   accommodation: AccommodationItem;
 }
 
 export function AccommodationCard({ accommodation }: AccommodationCardProps) {
+  const { accommodationsBySlug } = useLiveCatalog();
   return (
     <article className="group flex flex-col bg-[#FFFFFF] border border-[#E7E4DA] rounded-2xl overflow-hidden shadow-[0_14px_34px_-22px_rgba(16,45,37,0.14)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#D9C397] hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-22px_rgba(16,45,37,0.2)]">
       <Link
@@ -44,7 +47,9 @@ export function AccommodationCard({ accommodation }: AccommodationCardProps) {
         </p>
 
         <div className="pt-4 border-t border-[#E7E4DA] flex items-center justify-between gap-3">
-          <span className="text-xs text-[#26342D]">{accommodation.pricePlaceholder}</span>
+          <span className="font-serif text-lg text-[#102D25]">
+            {formatLiveOfferingPrice(accommodationsBySlug.get(accommodation.slug) ?? { id: '', slug: accommodation.slug, name: accommodation.name, currency_code: 'USD' }) || 'Request a Quote'}
+          </span>
           <GlassButton
             to={`/accommodation/${accommodation.slug}`}
             variant="forest"

@@ -6,6 +6,8 @@ import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
 import { EmptyState } from '../components/EmptyState';
 import { GlassButton } from '../components/GlassButton';
 import { ResilientImage } from '../components/ResilientImage';
+import { useLiveCatalog } from '../hooks/useLiveCatalog';
+import { formatLiveOfferingPrice } from '../lib/money';
 import { CinematicHeroMedia } from '../components/motion/CinematicHeroMedia';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
 
@@ -26,6 +28,7 @@ export function DestinationDetailPage() {
     );
   }
 
+  const { experiencesBySlug } = useLiveCatalog();
   const relatedExperiences = EXPERIENCES.filter((exp) =>
     destination.relatedExperienceSlugs.includes(exp.slug)
   );
@@ -181,7 +184,12 @@ export function DestinationDetailPage() {
                     </h3>
                     <p className="text-sm text-[#788078] line-clamp-2">{exp.shortDescription}</p>
                   </div>
-                  <div className="md:col-span-2 flex md:justify-end">
+                  <div className="md:col-span-2 flex flex-col items-end gap-2">
+                    {(() => {
+                      const live = experiencesBySlug.get(exp.slug);
+                      const price = live ? formatLiveOfferingPrice(live) : null;
+                      return <span className="font-serif text-lg text-[#102D25] text-right">{price || 'Request a Quote'}</span>;
+                    })()}
                     <Link
                       to={`/experiences/${exp.slug}`}
                       className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-[#102D25]"

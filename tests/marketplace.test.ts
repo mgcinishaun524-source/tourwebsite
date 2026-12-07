@@ -7,6 +7,8 @@ import {
   buildPaymentCaptureJournalLines,
   buildRefundReversalJournalLines,
   validateBalancedJournalLines,
+  validateLedgerPostingContract,
+  validateIdempotentLedgerPost,
 } from '../server/services/ledger.ts';
 import { PesepayAdapter } from '../server/payments/pesepayAdapter.ts';
 import { sanitizePlainText, isValidHttpUrl } from '../server/lib/security.ts';
@@ -90,6 +92,117 @@ describe('Transend Tours Marketplace Core Financial & Security Invariants', () =
         'USD',
       ),
     ).toThrow(/Unbalanced double-entry journal/);
+  });
+
+  it('allows a null ledger actor only for trusted service-role payment callbacks', () => {
+    expect(() => validateLedgerPostingContract({
+      journalType: 'payment_capture',
+      currencyCode: 'USD',
+      bookingCurrencyCode: 'USD',
+      paymentCurrencyCode: 'USD',
+      refundCurrencyCode: null,
+      paymentBookingId: 'booking-1',
+      refundBookingId: null,
+      refundPaymentId: null,
+      bookingId: 'booking-1',
+      paymentId: 'payment-1',
+      refundId: null,
+      postedByRole: null,
+      trustedServiceRole: true,
+    })).not.toThrow();
+
+    expect(() => validateLedgerPostingContract({
+      journalType: 'payment_capture',
+      currencyCode: 'USD',
+      bookingCurrencyCode: 'USD',
+      paymentCurrencyCode: 'USD',
+      refundCurrencyCode: null,
+      paymentBookingId: 'booking-1',
+      refundBookingId: null,
+      refundPaymentId: null,
+      bookingId: 'booking-1',
+      paymentId: 'payment-1',
+      refundId: null,
+      postedByRole: null,
+      trustedServiceRole: false,
+    })).toThrow(/trusted service role|authorised actor/i);
+  });
+
+  it('rejects unauthorised and mismatched ledger actors, relationships and currencies', () => {
+    expect(() => validateLedgerPostingContract({
+      journalType: 'refund_reversal',
+      currencyCode: 'USD',
+      bookingCurrencyCode: 'USD',
+      paymentCurrencyCode: 'USD',
+      refundCurrencyCode: 'USD',
+      paymentBookingId: 'booking-1',
+      refundBookingId: 'booking-1',
+      refundPaymentId: 'payment-1',
+      bookingId: 'booking-1',
+      paymentId: 'payment-1',
+      refundId: 'refund-1',
+      postedByRole: 'customer',
+      trustedServiceRole: true,
+    })).toThrow(/Unauthorised ledger actor role/i);
+
+    expect(() => validateLedgerPostingContract({
+      journalType: 'payment_capture',
+      currencyCode: 'USD',
+      bookingCurrencyCode: 'USD',
+      paymentCurrencyCode: 'USD',
+      refundCurrencyCode: null,
+      paymentBookingId: 'booking-other',
+      refundBookingId: null,
+      refundPaymentId: null,
+      bookingId: 'booking-1',
+      paymentId: 'payment-1',
+      refundId: null,
+      postedByRole: 'finance',
+      trustedServiceRole: true,
+    })).toThrow(/does not belong/i);
+
+    expect(() => validateLedgerPostingContract({
+      journalType: 'payment_capture',
+      currencyCode: 'USD',
+      bookingCurrencyCode: 'ZWG',
+      paymentCurrencyCode: 'USD',
+      refundCurrencyCode: null,
+      paymentBookingId: 'booking-1',
+      refundBookingId: null,
+      refundPaymentId: null,
+      bookingId: 'booking-1',
+      paymentId: 'payment-1',
+      refundId: null,
+      postedByRole: null,
+      trustedServiceRole: true,
+    })).toThrow(/currencies do not match/i);
+  });
+
+  it('allows matching duplicate callbacks and rejects conflicting duplicate parameters', () => {
+    const existing = {
+      journalType: 'payment_capture',
+      currencyCode: 'USD',
+      bookingId: 'booking-1',
+      paymentId: 'payment-1',
+      refundId: null,
+    };
+    expect(() => validateIdempotentLedgerPost({
+      existing,
+      journalType: 'payment_capture',
+      currencyCode: 'USD',
+      bookingId: 'booking-1',
+      paymentId: 'payment-1',
+      refundId: null,
+    })).not.toThrow();
+
+    expect(() => validateIdempotentLedgerPost({
+      existing,
+      journalType: 'payment_capture',
+      currencyCode: 'USD',
+      bookingId: 'booking-2',
+      paymentId: 'payment-1',
+      refundId: null,
+    })).toThrow(/Duplicate journal reference/i);
   });
 
   it('builds balanced pro-rata refund reversal lines', () => {

@@ -15,6 +15,7 @@ export const bookingsRouter = Router();
 const cartItemSchema = z.object({
   slotId: z.string().uuid(),
   quantity: z.number().int().min(1).max(30),
+  extraIds: z.array(z.string().min(1).max(80)).max(30).optional().default([]),
 });
 
 const reserveSchema = z.object({
@@ -40,12 +41,14 @@ interface ResolvedCheckoutItem {
   categoryId: string | null;
   slotDate: string;
   quantity: number;
+  requestedQuantity: number;
   unitPriceMinor: number;
   currencyCode: string;
   remainingCapacity: number;
+  extrasSubtotalMinor: number;
 }
 
-async function resolveCheckoutItems(items: Array<{ slotId: string; quantity: number }>) {
+async function resolveCheckoutItems(items: Array<{ slotId: string; quantity: number; extraIds?: string[] }>) {
   const supabase = requireSupabaseAdmin();
   const slotIds = items.map((i) => i.slotId);
 
@@ -109,44 +112,134 @@ async function resolveCheckoutItems(items: Array<{ slotId: string; quantity: num
     let basePriceMinor = Number(slot.price_override_minor ?? 0);
     let categoryId: string | null = null;
     let serviceCurrency = String(slot.currency_code);
+    let extrasSubtotalMinor = 0;
 
     if (slot.service_type === 'experience') {
       const { data: exp } = await supabase
         .from('experiences')
-        .select('name, price_minor, currency_code, category_id, publication_status')
+        .select('name, price_minor, starting_price_minor, currency_code, pricing_type, price_basis, optional_extras, pricing_conditions, category_id, publication_status')
         .eq('id', slot.service_id)
         .single();
       if (!exp || exp.publication_status !== 'published') {
         throw new Error('Selected experience is unavailable for booking.');
       }
       serviceTitle = exp.name;
-      if (slot.price_override_minor === null) basePriceMinor = Number(exp.price_minor);
+      if (slot.price_override_minor === null) {
+        basePriceMinor = exp.pricing_type === 'starting'
+          ? Number(exp.starting_price_minor ?? 0)
+          : Number(exp.price_minor);
+      }
       categoryId = exp.category_id;
       serviceCurrency = exp.currency_code;
+      const extras = Array.isArray(exp.optional_extras) ? exp.optional_extras as Array<{ id: string; name: string; price_minor: number; currency_code: string }> : [];
+      for (const extraId of item.extraIds ?? []) {
+        const extra = extras.find((candidate) => candidate.id === extraId);
+        if (!extra || String(extra.currency_code) !== serviceCurrency) {
+          throw new Error(`Selected extra for experience "${exp.name}" is invalid.`);
+        }
+        extrasSubtotalMinor += Number(extra.price_minor);
+      }
     } else if (slot.service_type === 'accommodation') {
       const { data: acc } = await supabase
         .from('accommodation')
-        .select('name, nightly_rate_minor, currency_code, publication_status')
+        .select('name, nightly_rate_minor, starting_rate_minor, currency_code, pricing_type, rate_basis, optional_extras, pricing_conditions, publication_status')
         .eq('id', slot.service_id)
         .single();
       if (!acc || acc.publication_status !== 'published') {
         throw new Error('Selected accommodation is unavailable for booking.');
       }
       serviceTitle = acc.name;
-      if (slot.price_override_minor === null) basePriceMinor = Number(acc.nightly_rate_minor);
+      if (slot.price_override_minor === null) {
+        basePriceMinor = acc.pricing_type === 'starting'
+          ? Number(acc.starting_rate_minor ?? 0)
+          : Number(acc.nightly_rate_minor);
+      }
       serviceCurrency = acc.currency_code;
+      const extras = Array.isArray(acc.optional_extras) ? acc.optional_extras as Array<{ id: string; name: string; price_minor: number; currency_code: string }> : [];
+      for (const extraId of item.extraIds ?? []) {
+        const extra = extras.find((candidate) => candidate.id === extraId);
+        if (!extra || String(extra.currency_code) !== serviceCurrency) {
+          throw new Error(`Selected extra for accommodation "${acc.name}" is invalid.`);
+        }
+        extrasSubtotalMinor += Number(extra.price_minor);
+      }
+    } else if (slot.service_type === 'package') {
+      const { data: pkg } = await supabase
+        .from('travel_packages')
+        .select('name, price_minor, starting_price_minor, currency_code, pricing_type, price_basis, optional_extras, publication_status')
+        .eq('id', slot.service_id)
+        .single();
+      if (!pkg || pkg.publication_status !== 'published') {
+        throw new Error('Selected package is unavailable for booking.');
+      }
+      serviceTitle = pkg.name;
+      if (slot.price_override_minor === null) {
+        basePriceMinor = pkg.pricing_type === 'starting'
+          ? Number(pkg.starting_price_minor ?? 0)
+          : Number(pkg.price_minor);
+      }
+      serviceCurrency = pkg.currency_code;
+
+      const extras = Array.isArray(pkg.optional_extras) ? pkg.optional_extras as Array<{ id: string; name: string; price_minor: number; currency_code: string }> : [];
+      const selectedExtraIds = item.extraIds ?? [];
+      let extrasSubtotalMinor = 0;
+      for (const extraId of selectedExtraIds) {
+        const extra = extras.find((candidate) => candidate.id === extraId);
+        if (!extra) throw new Error(`Selected extra for package "${pkg.name}" is invalid.`);
+        if (String(extra.currency_code) !== serviceCurrency) {
+          throw new Error(`Selected extra currency does not match package currency.`);
+        }
+        extrasSubtotalMinor += Number(extra.price_minor);
+      }
+
+      const effectiveQuantity = pkg.price_basis === 'per_couple'
+        ? Math.ceil(item.quantity / 2)
+        : pkg.price_basis === 'per_group' || pkg.price_basis === 'per_booking'
+          ? 1
+          : item.quantity;
+
+      resolved.push({
+        slotId: slot.id,
+        supplierId: supplier.id,
+        supplierName: supplier.trading_name,
+        beneficiaryEmail: beneficiary.beneficiary_email,
+        serviceType: 'package',
+        serviceId: slot.service_id,
+        serviceTitle,
+        categoryId,
+        slotDate: slot.slot_date,
+        quantity: effectiveQuantity,
+        requestedQuantity: item.quantity,
+        unitPriceMinor: basePriceMinor,
+        currencyCode: serviceCurrency,
+        remainingCapacity: remaining,
+        extrasSubtotalMinor,
+      });
+      continue;
     } else if (slot.service_type === 'transport') {
       const { data: tr } = await supabase
         .from('transport_services')
-        .select('name, price_minor, currency_code, publication_status')
+        .select('name, price_minor, starting_price_minor, currency_code, pricing_type, price_basis, optional_extras, pricing_conditions, publication_status')
         .eq('id', slot.service_id)
         .single();
       if (!tr || tr.publication_status !== 'published') {
         throw new Error('Selected transport service is unavailable for booking.');
       }
       serviceTitle = tr.name;
-      if (slot.price_override_minor === null) basePriceMinor = Number(tr.price_minor);
+      if (slot.price_override_minor === null) {
+        basePriceMinor = tr.pricing_type === 'starting'
+          ? Number(tr.starting_price_minor ?? 0)
+          : Number(tr.price_minor);
+      }
       serviceCurrency = tr.currency_code;
+      const extras = Array.isArray(tr.optional_extras) ? tr.optional_extras as Array<{ id: string; name: string; price_minor: number; currency_code: string }> : [];
+      for (const extraId of item.extraIds ?? []) {
+        const extra = extras.find((candidate) => candidate.id === extraId);
+        if (!extra || String(extra.currency_code) !== serviceCurrency) {
+          throw new Error(`Selected extra for transport "${tr.name}" is invalid.`);
+        }
+        extrasSubtotalMinor += Number(extra.price_minor);
+      }
     }
 
     if (basePriceMinor <= 0) {
@@ -164,9 +257,11 @@ async function resolveCheckoutItems(items: Array<{ slotId: string; quantity: num
       categoryId,
       slotDate: slot.slot_date,
       quantity: item.quantity,
+      requestedQuantity: item.quantity,
       unitPriceMinor: basePriceMinor,
       currencyCode: serviceCurrency,
       remainingCapacity: remaining,
+      extrasSubtotalMinor,
     });
   }
 
@@ -178,7 +273,7 @@ async function computeGroupCommissionSnapshot(groupItems: ResolvedCheckoutItem[]
   const supplierId = groupItems[0].supplierId;
   const currencyCode = groupItems[0].currencyCode;
   const subtotalMinor = groupItems.reduce(
-    (sum, item) => sum + item.unitPriceMinor * item.quantity,
+    (sum, item) => sum + item.unitPriceMinor * item.quantity + item.extrasSubtotalMinor,
     0,
   );
 
@@ -347,7 +442,7 @@ bookingsRouter.post('/reserve', requireAuth, async (req: AuthRequest, res) => {
         const { data: resRow, error: rpcErr } = await supabase.rpc('reserve_inventory_slot', {
           p_slot_id: item.slotId,
           p_customer_user_id: userId,
-          p_quantity: item.quantity,
+          p_quantity: item.requestedQuantity,
           p_ttl_minutes: 20,
           p_idempotency_key: slotIdem,
         });
@@ -391,7 +486,7 @@ bookingsRouter.post('/reserve', requireAuth, async (req: AuthRequest, res) => {
         service_date: item.slotDate,
         quantity: item.quantity,
         unit_price_minor: item.unitPriceMinor,
-        line_total_minor: item.unitPriceMinor * item.quantity,
+        line_total_minor: item.unitPriceMinor * item.quantity + item.extrasSubtotalMinor,
         currency_code: item.currencyCode,
       }));
 

@@ -5,7 +5,7 @@ import { recordAuditLog, recordSecurityEvent, sanitizePlainText } from '../lib/s
 import { ConfigurationRequiredError, requireSupabaseAdmin } from '../lib/supabase.ts';
 import { requireAuth, requireRoles, type AuthRequest } from '../middleware/auth.ts';
 import { pesepayAdapter } from '../payments/pesepayAdapter.ts';
-import { buildRefundReversalJournalLines } from '../services/ledger.ts';
+import { buildRefundReversalJournalLines, validateLedgerPostingContract } from '../services/ledger.ts';
 
 export const refundsRouter = Router();
 
@@ -179,7 +179,7 @@ refundsRouter.post(
 
       const { data: refund } = await supabase
         .from('refunds')
-        .select('*, bookings(supplier_id, booking_reference), payments(provider_reference)')
+        .select('*, bookings(id, supplier_id, booking_reference, currency_code), payments(id, booking_id, provider_reference, currency_code)')
         .eq('id', refundId)
         .maybeSingle();
 
@@ -226,8 +226,27 @@ refundsRouter.post(
       }
 
       if (targetStatus === 'SUCCEEDED') {
-        const bookingObj = refund.bookings as { supplier_id: string; booking_reference: string } | null;
-        if (!bookingObj) throw new Error('Booking missing on refund.');
+        const bookingObj = refund.bookings as { id: string; supplier_id: string; booking_reference: string; currency_code: string } | null;
+        const paymentObjForRefund = refund.payments as { id: string; booking_id: string; currency_code: string } | null;
+        if (!bookingObj || !paymentObjForRefund) throw new Error('Booking or payment missing on refund.');
+
+        validateLedgerPostingContract({
+          journalType: 'refund_reversal',
+          currencyCode: refund.currency_code,
+          bookingCurrencyCode: bookingObj.currency_code,
+          paymentCurrencyCode: paymentObjForRefund.currency_code,
+          refundCurrencyCode: refund.currency_code,
+          paymentBookingId: paymentObjForRefund.booking_id,
+          refundBookingId: refund.booking_id,
+          refundPaymentId: refund.payment_id,
+          bookingId: bookingObj.id,
+          paymentId: paymentObjForRefund.id,
+          refundId: refund.id,
+          postedByRole: (req.authUser!.roles.find((role) =>
+            role === 'finance' || role === 'admin' || role === 'super_admin'
+          ) as 'finance' | 'admin' | 'super_admin' | undefined) ?? null,
+          trustedServiceRole: true,
+        });
 
         const lines = buildRefundReversalJournalLines({
           refundAmountMinor: Number(refund.refund_amount_minor),

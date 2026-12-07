@@ -4,9 +4,12 @@ import { ArrowRight } from 'lucide-react';
 import { ACCOMMODATIONS } from '../../data/siteData';
 import { GlassButton } from '../GlassButton';
 import { ResilientImage } from '../ResilientImage';
+import { useLiveCatalog } from '../../hooks/useLiveCatalog';
+import { formatLiveOfferingPrice } from '../../lib/money';
 
 export function AccommodationLookbook() {
   const sanctuaries = ACCOMMODATIONS.slice(0, 4);
+  const { accommodationsBySlug } = useLiveCatalog();
   const [activeIdx, setActiveIdx] = useState(0);
   const active = sanctuaries[activeIdx] ?? sanctuaries[0];
 
@@ -115,7 +118,11 @@ export function AccommodationLookbook() {
             </div>
 
             <div className="pt-5 border-t border-[#FFFFFF]/12 space-y-4">
-              <p className="text-xs text-[#D9C397]">{active.pricePlaceholder}</p>
+              {(() => {
+                const live = accommodationsBySlug.get(active.slug);
+                const price = live ? formatLiveOfferingPrice(live) : null;
+                return <p className="font-serif text-2xl text-[#D9C397]">{price || 'Request a Quote'}</p>;
+              })()}
               <div className="flex flex-wrap items-center gap-3">
                 <GlassButton to={`/accommodation/${active.slug}`} variant="ivory">
                   <span>View Sanctuary</span>

@@ -12,6 +12,8 @@ import { SegmentedFilterTabs } from '../components/SegmentedFilterTabs';
 import { MaskRevealImage } from '../components/motion/MaskRevealImage';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
 import { useFlipFilter } from '../hooks/useFlipFilter';
+import { useLiveCatalog } from '../hooks/useLiveCatalog';
+import { formatLiveOfferingPrice } from '../lib/money';
 
 export function ExperiencesPage() {
   const [searchParams] = useSearchParams();
@@ -22,6 +24,7 @@ export function ExperiencesPage() {
     isValidCat ? (initialCatParam as ExperienceCategory) : 'All'
   );
   const { containerRef, captureFlipState } = useFlipFilter(selectedCategory);
+  const { experiencesBySlug } = useLiveCatalog();
 
   useEffect(() => {
     if (isValidCat && initialCatParam) {
@@ -138,6 +141,15 @@ export function ExperiencesPage() {
                         </h2>
                         <p className="text-base text-[#26342D] leading-relaxed">{exp.shortDescription}</p>
                         <p className="text-xs text-[#788078]">{exp.seasonalityPlaceholder}</p>
+                        {(() => {
+                          const live = experiencesBySlug.get(exp.slug);
+                          const price = live ? formatLiveOfferingPrice(live) : null;
+                          return (
+                            <p className="font-serif text-2xl text-[#102D25] leading-tight">
+                              {price || 'Request a Quote'}
+                            </p>
+                          );
+                        })()}
                         <div className="pt-2 flex flex-wrap items-center gap-4">
                           <GlassButton to={`/experiences/${exp.slug}`} variant="forest">
                             <span>Inspect Experience</span>
@@ -199,7 +211,18 @@ export function ExperiencesPage() {
                         {exp.overview}
                       </p>
                       <div className="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-[#E7E4DA] max-w-xl">
-                        <span className="text-xs text-[#26342D]">{exp.durationPlaceholder}</span>
+                        <div className="space-y-1">
+                          <span className="block text-xs text-[#26342D]">{exp.durationPlaceholder}</span>
+                          {(() => {
+                            const live = experiencesBySlug.get(exp.slug);
+                            const price = live ? formatLiveOfferingPrice(live) : null;
+                            return (
+                              <span className="block font-serif text-lg text-[#102D25]">
+                                {price || 'Request a Quote'}
+                              </span>
+                            );
+                          })()}
+                        </div>
                         <Link
                           to={`/experiences/${exp.slug}`}
                           className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-[#102D25] hover:text-[#244B3A]"

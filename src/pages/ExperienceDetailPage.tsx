@@ -10,10 +10,13 @@ import { RelatedContent } from '../components/RelatedContent';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { CinematicHeroMedia } from '../components/motion/CinematicHeroMedia';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
+import { useLiveCatalog } from '../hooks/useLiveCatalog';
+import { formatLiveOfferingPrice } from '../lib/money';
 
 export function ExperienceDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const experience = EXPERIENCES.find((item) => item.slug === slug);
+  const { experiencesBySlug } = useLiveCatalog();
 
   if (!experience) {
     return (
@@ -158,6 +161,12 @@ export function ExperienceDetailPage() {
             </div>
 
             <dl className="divide-y divide-[#E7E4DA] border-y border-[#E7E4DA] text-sm">
+              <div className="py-3.5 flex flex-col gap-2">
+                <dt className="text-xs uppercase tracking-[0.12em] text-[#788078]">Price</dt>
+                <dd className="font-serif text-2xl text-[#102D25] leading-tight">
+                  {formatLiveOfferingPrice(experiencesBySlug.get(experience.slug) ?? { slug: experience.slug, id: '', name: experience.name, currency_code: 'USD' }) || 'Request a Quote'}
+                </dd>
+              </div>
               <div className="py-3.5 flex flex-col gap-1">
                 <dt className="text-xs uppercase tracking-[0.12em] text-[#788078]">
                   Duration Guidance

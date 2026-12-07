@@ -20,6 +20,22 @@ const verifySupplierSchema = z.object({
   masterCommissionBps: z.number().int().min(0).max(5000).optional(),
 });
 
+const packagePricingSchema = z.object({
+  pricingType: z.enum(['fixed', 'starting']),
+  priceMinor: z.number().int().min(0).max(100_000_000).nullable().optional(),
+  startingPriceMinor: z.number().int().min(0).max(100_000_000).nullable().optional(),
+  currencyCode: z.enum(['USD', 'ZWG']),
+  priceBasis: z.enum(['per_person', 'per_couple', 'per_group', 'per_booking']),
+  pricingConditions: z.string().max(2000).optional().default(''),
+  publicationStatus: z.enum(['draft', 'pending_review', 'published', 'suspended', 'archived']).optional(),
+  optionalExtras: z.array(z.object({
+    id: z.string().min(1).max(80),
+    name: z.string().min(2).max(120),
+    price_minor: z.number().int().min(0).max(100_000_000),
+    currency_code: z.enum(['USD', 'ZWG']),
+  })).max(30).optional(),
+});
+
 const commissionRuleSchema = z.object({
   name: z.string().min(3).max(120),
   scopeType: z.enum(['global', 'category', 'supplier', 'experience', 'promotion']),
@@ -45,7 +61,7 @@ adminRouter.get(
     try {
       const supabase = requireSupabaseAdmin();
 
-      const [suppliersRes, bookingsRes, rulesRes, refundsRes, ledgerRes, securityRes, auditRes] =
+      const [suppliersRes, bookingsRes, rulesRes, refundsRes, ledgerRes, securityRes, auditRes, packagesRes] =
         await Promise.all([
           supabase
             .from('suppliers')
@@ -66,6 +82,10 @@ adminRouter.get(
             .limit(200),
           supabase.from('security_events').select('*').order('created_at', { ascending: false }).limit(50),
           supabase.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(50),
+          supabase
+            .from('travel_packages')
+            .select('*, suppliers(id, trading_name, verification_status)')
+            .order('created_at', { ascending: false }),
         ]);
 
       const ledgerTotalsByCurrency: Record<
@@ -106,6 +126,7 @@ adminRouter.get(
         ledgerTotalsByCurrency,
         securityEvents: securityRes.data ?? [],
         auditLogs: auditRes.data ?? [],
+        packages: packagesRes.data ?? [],
       });
     } catch (err) {
       if (err instanceof ConfigurationRequiredError) {
@@ -113,6 +134,75 @@ adminRouter.get(
         return;
       }
       res.status(500).json({ error: 'Unable to load administrative overview.' });
+    }
+  },
+);
+
+adminRouter.patch(
+  '/packages/:id/pricing',
+  requireAuth,
+  requireRoles(['content_manager', 'finance', 'admin', 'super_admin'], { requireMfa: true }),
+  async (req: AuthRequest, res) => {
+    const packageId = String(req.params.id);
+    if (!z.string().uuid().safeParse(packageId).success) {
+      res.status(400).json({ error: 'Invalid package ID.' });
+      return;
+    }
+
+    const parsed = packagePricingSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'Invalid package pricing payload', issues: parsed.error.issues });
+      return;
+    }
+
+    try {
+      const supabase = requireSupabaseAdmin();
+      const input = parsed.data;
+      if (input.pricingType === 'starting' && input.startingPriceMinor == null) {
+        res.status(400).json({ error: 'Starting packages require a starting price.' });
+        return;
+      }
+      if (input.pricingType === 'fixed' && input.priceMinor == null) {
+        res.status(400).json({ error: 'Fixed packages require an exact price.' });
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('travel_packages')
+        .update({
+          pricing_type: input.pricingType,
+          price_minor: input.pricingType === 'fixed' ? input.priceMinor : 0,
+          starting_price_minor: input.pricingType === 'starting' ? input.startingPriceMinor : null,
+          currency_code: input.currencyCode,
+          price_basis: input.priceBasis,
+          pricing_conditions: input.pricingConditions,
+          optional_extras: input.optionalExtras ?? undefined,
+          ...(input.publicationStatus ? { publication_status: input.publicationStatus } : {}),
+        })
+        .eq('id', packageId)
+        .select('*')
+        .single();
+
+      if (error) throw error;
+      await recordAuditLog({
+        actorUserId: req.authUser!.id,
+        action: 'package_pricing_updated',
+        resourceType: 'travel_packages',
+        resourceId: packageId,
+        afterState: {
+          pricingType: input.pricingType,
+          currencyCode: input.currencyCode,
+          priceBasis: input.priceBasis,
+          publicationStatus: input.publicationStatus ?? null,
+        },
+      });
+      res.json({ package: data });
+    } catch (err) {
+      if (err instanceof ConfigurationRequiredError) {
+        res.status(err.statusCode).json({ error: err.message, missingVars: err.missingVars });
+        return;
+      }
+      res.status(500).json({ error: 'Unable to update package pricing.' });
     }
   },
 );

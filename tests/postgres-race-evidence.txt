@@ -1,0 +1,48 @@
+﻿= SESSION A =
+CREATE TABLE
+C:\Program Files\PostgreSQL\17\bin\psql.exe : psql:C:/Users/thula/Downloads/vic
+toria-falls-ù-luxury-travel-&-safari-curators/tests/postgres-race-session.sql:2
+: NOTICE:  relation "race_barrier" already exists, skipping
+    + CategoryInfo          : NotSpecified: (psql:C:/Users/t...xists, skipping 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+DO
+SET
+BEGIN
+                  id                  
+--------------------------------------
+ 4bcfc749-c5a1-42d3-9d38-298cb133bf85
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+COMMIT
+RESET
+= SESSION B =
+CREATE TABLE
+C:\Program Files\PostgreSQL\17\bin\psql.exe : psql:C:/Users/thula/Downloads/vic
+toria-falls-ù-luxury-travel-&-safari-curators/tests/postgres-race-session.sql:2
+: NOTICE:  relation "race_barrier" already exists, skipping
+    + CategoryInfo          : NotSpecified: (psql:C:/Users/t...xists, skipping 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+DO
+SET
+BEGIN
+psql:C:/Users/thula/Downloads/victoria-falls-ù-luxury-travel-&-safari-curators/
+tests/postgres-race-session.sql:21: ERROR:  Insufficient remaining capacity
+CONTEXT:  PL/pgSQL function 
+reserve_inventory_slot(uuid,uuid,integer,integer,text) line 61 at RAISE
+psql:C:/Users/thula/Downloads/victoria-falls-ù-luxury-travel-&-safari-curators/
+tests/postgres-race-session.sql:22: ERROR:  current transaction is aborted, 
+commands ignored until end of transaction block
+ROLLBACK
+RESET
+= FINAL SLOT AND ROWS =
+1|0|1|open
+reserve-strict-a|active|1

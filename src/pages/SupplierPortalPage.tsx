@@ -27,6 +27,7 @@ interface SupplierOverview {
     experiences: Array<{ id: string; name: string; price_minor: number; currency_code: string; publication_status: string }>;
     accommodations: Array<{ id: string; name: string; nightly_rate_minor: number; currency_code: string; publication_status: string }>;
     transport: Array<{ id: string; name: string; price_minor: number; currency_code: string; publication_status: string }>;
+    packages: Array<{ id: string; name: string; price_minor: number; starting_price_minor: number | null; currency_code: string; pricing_type: string; price_basis: string; publication_status: string }>;
   };
   availabilitySlots?: Array<{
     id: string;
@@ -58,15 +59,21 @@ export function SupplierPortalPage() {
   const [pesepayEmail, setPesepayEmail] = useState('');
 
   // Listing form
-  const [listingType, setListingType] = useState<'experience' | 'accommodation' | 'transport'>('experience');
+  const [listingType, setListingType] = useState<'experience' | 'accommodation' | 'transport' | 'package'>('experience');
   const [listingName, setListingName] = useState('');
   const [listingSummary, setListingSummary] = useState('');
   const [listingOverview, setListingOverview] = useState('');
   const [listingPriceMajor, setListingPriceMajor] = useState('150.00');
   const [listingCurrency, setListingCurrency] = useState<'USD' | 'ZWG'>('USD');
+  const [listingPricingType, setListingPricingType] = useState<'fixed' | 'starting'>('fixed');
+  const [listingStartingPriceMajor, setListingStartingPriceMajor] = useState('150.00');
+  const [listingPriceBasis, setListingPriceBasis] = useState<'per_person' | 'per_couple' | 'per_group' | 'per_booking' | 'per_night' | 'per_room' | 'per_vehicle' | 'per_trip' | 'per_activity'>('per_person');
+  const [listingDuration, setListingDuration] = useState('5 Days / 4 Nights');
+  const [listingConditions, setListingConditions] = useState('');
+  const [listingExtras, setListingExtras] = useState('');
 
   // Slot form
-  const [slotServiceType, setSlotServiceType] = useState<'experience' | 'accommodation' | 'transport'>('experience');
+  const [slotServiceType, setSlotServiceType] = useState<'experience' | 'accommodation' | 'transport' | 'package'>('experience');
   const [slotServiceId, setSlotServiceId] = useState('');
   const [slotDate, setSlotDate] = useState(new Date(Date.now() + 86400_000).toISOString().slice(0, 10));
   const [slotCapacity, setSlotCapacity] = useState(8);
@@ -217,6 +224,25 @@ export function SupplierPortalPage() {
           overview: listingOverview,
           priceMinor: parseMajorToMinor(listingPriceMajor),
           currencyCode: listingCurrency,
+          pricingType: listingPricingType,
+          startingPriceMinor: listingPricingType === 'starting' ? parseMajorToMinor(listingStartingPriceMajor) : null,
+          priceBasis: listingPriceBasis,
+          durationLabel: listingType === 'package' ? listingDuration : 'Half Day',
+          pricingConditions: listingType === 'package' ? listingConditions : '',
+          optionalExtras: listingType === 'package' && listingExtras.trim()
+            ? listingExtras.split('\n').filter(Boolean).map((line, index) => {
+                const [name, amount] = line.split('|').map((part) => part.trim());
+                return {
+                  id: `extra-${index + 1}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+                  name: name || `Extra ${index + 1}`,
+                  priceMinor: parseMajorToMinor(amount || '0'),
+                  currencyCode: listingCurrency,
+                };
+              })
+            : [],
+          inclusions: [],
+          exclusions: [],
+          seasonalPricing: [],
         },
       });
       setListingName('');
@@ -226,6 +252,48 @@ export function SupplierPortalPage() {
       await loadSupplier();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to create listing.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function updateSelectedListingPrice() {
+    if (!accessToken || !slotServiceId) return;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const optionalExtras = listingExtras.trim()
+        ? listingExtras.split('\n').filter(Boolean).map((line, index) => {
+            const [name, amount] = line.split('|').map((part) => part.trim());
+            return {
+              id: `extra-${index + 1}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+              name: name || `Extra ${index + 1}`,
+              priceMinor: parseMajorToMinor(amount || '0'),
+              currencyCode: listingCurrency,
+            };
+          })
+        : [];
+
+      await apiFetch(`/api/suppliers/me/listings/${slotServiceType}/${slotServiceId}/pricing`, {
+        method: 'PATCH',
+        accessToken,
+        body: {
+          priceMinor: parseMajorToMinor(listingPriceMajor),
+          startingPriceMinor: listingPricingType === 'starting'
+            ? parseMajorToMinor(listingStartingPriceMajor)
+            : null,
+          pricingType: listingPricingType,
+          priceBasis: listingPriceBasis,
+          currencyCode: listingCurrency,
+          pricingConditions: listingConditions,
+          optionalExtras,
+        },
+      });
+      setNotice('Listing price updated. Published public pages will read the new server value on refresh.');
+      await loadSupplier();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to update listing price.');
     } finally {
       setBusy(false);
     }
@@ -262,6 +330,7 @@ export function SupplierPortalPage() {
     ...(data?.listings?.experiences ?? []).map((i) => ({ ...i, type: 'experience' as const })),
     ...(data?.listings?.accommodations ?? []).map((i) => ({ ...i, type: 'accommodation' as const })),
     ...(data?.listings?.transport ?? []).map((i) => ({ ...i, type: 'transport' as const })),
+    ...(data?.listings?.packages ?? []).map((i) => ({ ...i, type: 'package' as const })),
   ];
 
   return (
@@ -520,6 +589,7 @@ export function SupplierPortalPage() {
                     <option value="experience">Experience / Excursion</option>
                     <option value="accommodation">Accommodation Property</option>
                     <option value="transport">Transport &amp; Transfer</option>
+                    <option value="package">Multi-Day Travel Package</option>
                   </select>
                   <input
                     type="text"
@@ -547,6 +617,65 @@ export function SupplierPortalPage() {
                     onChange={(e) => setListingOverview(e.target.value)}
                     className="w-full px-3 py-2.5 border border-[#E7E4DA] bg-[#F6F4ED] text-sm"
                   />
+                  {listingType === 'package' && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <select
+                        value={listingPricingType}
+                        onChange={(e) => setListingPricingType(e.target.value as 'fixed' | 'starting')}
+                        className="px-3 py-2.5 border border-[#E7E4DA] bg-[#F6F4ED] text-sm"
+                      >
+                        <option value="fixed">Fixed package price</option>
+                        <option value="starting">Starting package price</option>
+                      </select>
+                      <select
+                        value={listingPriceBasis}
+                        onChange={(e) => setListingPriceBasis(e.target.value as typeof listingPriceBasis)}
+                        className="px-3 py-2.5 border border-[#E7E4DA] bg-[#F6F4ED] text-sm"
+                      >
+                        <option value="per_person">Per person</option>
+                        <option value="per_couple">Per couple</option>
+                        <option value="per_group">Per group</option>
+                        <option value="per_booking">Per booking</option>
+                        <option value="per_night">Per night</option>
+                        <option value="per_room">Per room</option>
+                        <option value="per_vehicle">Per vehicle</option>
+                        <option value="per_trip">Per trip</option>
+                        <option value="per_activity">Per activity</option>
+                      </select>
+                      {listingPricingType === 'starting' && (
+                        <input
+                          type="text"
+                          required
+                          placeholder="Starting price (e.g. 1200.00)"
+                          value={listingStartingPriceMajor}
+                          onChange={(e) => setListingStartingPriceMajor(e.target.value)}
+                          className="px-3 py-2.5 border border-[#E7E4DA] bg-[#F6F4ED] text-sm"
+                        />
+                      )}
+                      <input
+                        type="text"
+                        required
+                        placeholder="Duration (e.g. 5 Days / 4 Nights)"
+                        value={listingDuration}
+                        onChange={(e) => setListingDuration(e.target.value)}
+                        className="px-3 py-2.5 border border-[#E7E4DA] bg-[#F6F4ED] text-sm"
+                      />
+                      <textarea
+                        rows={2}
+                        placeholder="Pricing conditions or date/group variations"
+                        value={listingConditions}
+                        onChange={(e) => setListingConditions(e.target.value)}
+                        className="sm:col-span-2 px-3 py-2.5 border border-[#E7E4DA] bg-[#F6F4ED] text-sm"
+                      />
+                      <textarea
+                        rows={3}
+                        placeholder="Optional extras, one per line: Name | 75.00"
+                        value={listingExtras}
+                        onChange={(e) => setListingExtras(e.target.value)}
+                        className="sm:col-span-2 px-3 py-2.5 border border-[#E7E4DA] bg-[#F6F4ED] text-sm"
+                      />
+                    </div>
+                  )}
                   <div className="grid grid-cols-2 gap-3">
                     <input
                       type="text"
@@ -616,6 +745,14 @@ export function SupplierPortalPage() {
                       className="px-3 py-2.5 border border-[#E7E4DA] bg-[#F6F4ED] text-sm"
                     />
                   </div>
+                  <button
+                    type="button"
+                    disabled={busy || !slotServiceId}
+                    onClick={() => void updateSelectedListingPrice()}
+                    className="w-full px-5 py-3 border border-[#244B3A] text-xs uppercase tracking-[0.14em] font-semibold text-[#244B3A] disabled:opacity-40 cursor-pointer"
+                  >
+                    Update Selected Listing Price
+                  </button>
                   <button
                     type="submit"
                     disabled={busy || !slotServiceId}

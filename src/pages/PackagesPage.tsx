@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { IMAGE_ASSETS } from '../config/brand';
@@ -12,6 +12,22 @@ import { SegmentedFilterTabs } from '../components/SegmentedFilterTabs';
 import { MaskRevealImage } from '../components/motion/MaskRevealImage';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
 import { useFlipFilter } from '../hooks/useFlipFilter';
+import { apiFetch } from '../lib/apiClient';
+import { formatPackagePrice } from '../lib/money';
+
+interface LivePackage {
+  slug: string;
+  price_minor: number;
+  starting_price_minor: number | null;
+  currency_code: string;
+  pricing_type: 'fixed' | 'starting';
+  price_basis: 'per_person' | 'per_couple' | 'per_group' | 'per_booking';
+  pricing_conditions: string;
+  optional_extras: Array<{ id: string; name: string; price_minor: number; currency_code: string }>;
+  inclusions: string[];
+  exclusions: string[];
+  duration_label: string;
+}
 
 const PACKAGE_CATEGORIES: PackageCategory[] = [
   'Adventure',
@@ -23,6 +39,15 @@ const PACKAGE_CATEGORIES: PackageCategory[] = [
 
 export function PackagesPage() {
   const [selectedCategory, setSelectedCategory] = useState<'All' | PackageCategory>('All');
+  const [livePackages, setLivePackages] = useState<LivePackage[]>([]);
+
+  useEffect(() => {
+    void apiFetch<{ packages?: LivePackage[] }>('/api/catalog')
+      .then((catalog) => setLivePackages(catalog.packages ?? []))
+      .catch(() => setLivePackages([]));
+  }, []);
+
+  const livePackageBySlug = new Map(livePackages.map((item) => [item.slug, item]));
   const { containerRef, captureFlipState } = useFlipFilter(selectedCategory);
 
   const handleCategoryChange = (val: string) => {
@@ -154,7 +179,25 @@ export function PackagesPage() {
                       </div>
 
                       <div className="pt-5 border-t border-[#E7E4DA] space-y-4">
-                        <p className="text-xs text-[#788078]">{pkg.pricePlaceholder}</p>
+                        {(() => {
+                          const live = livePackageBySlug.get(pkg.slug);
+                          const livePriceMinor = live?.pricing_type === 'starting'
+                            ? live.starting_price_minor
+                            : live?.price_minor;
+                          if (!live || !livePriceMinor || livePriceMinor <= 0) {
+                            return <p className="text-xs text-[#788078]">Request a Quote</p>;
+                          }
+                          return (
+                            <div className="space-y-1">
+                              <p className="font-serif text-2xl text-[#102D25] leading-none">
+                                {formatPackagePrice(livePriceMinor, live.currency_code, live.price_basis, live.pricing_type === 'starting')}
+                              </p>
+                              {live.pricing_conditions && (
+                                <p className="text-[11px] text-[#788078] leading-relaxed">{live.pricing_conditions}</p>
+                              )}
+                            </div>
+                          );
+                        })()}
                         <div className="flex flex-wrap items-center gap-3">
                           <GlassButton
                             to={`/packages/${pkg.slug}`}
@@ -218,7 +261,15 @@ export function PackagesPage() {
                     </td>
                     <td className="py-4 px-5 text-[#26342D]">{pkg.category}</td>
                     <td className="py-4 px-5 text-[#788078] tabular-nums">{pkg.duration}</td>
-                    <td className="py-4 px-5 text-[#788078]">{pkg.pricePlaceholder}</td>
+                    <td className="py-4 px-5 text-[#102D25] font-serif">
+                      {(() => {
+                        const live = livePackageBySlug.get(pkg.slug);
+                        const amount = live?.pricing_type === 'starting' ? live.starting_price_minor : live?.price_minor;
+                        return live && amount && amount > 0
+                          ? formatPackagePrice(amount, live.currency_code, live.price_basis, live.pricing_type === 'starting')
+                          : 'Request a Quote';
+                      })()}
+                    </td>
                     <td className="py-4 pl-5 text-right whitespace-nowrap">
                       <Link
                         to={`/book?interest=${encodeURIComponent(pkg.name)}`}

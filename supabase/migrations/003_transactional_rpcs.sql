@@ -21,12 +21,42 @@ DECLARE
   v_slot public.availability_slots;
   v_reservation public.inventory_reservations;
 BEGIN
+  IF auth.uid() IS NOT NULL AND p_customer_user_id <> auth.uid() THEN
+    RAISE EXCEPTION 'Caller cannot reserve inventory for another customer';
+  END IF;
+
+  IF auth.uid() IS NULL AND current_user NOT IN ('service_role', 'postgres') THEN
+    RAISE EXCEPTION 'Caller is not authorized to reserve inventory';
+  END IF;
+
+  IF auth.uid() IS NOT NULL THEN
+    IF NOT EXISTS (SELECT 1 FROM public.profiles WHERE id = p_customer_user_id) THEN
+      RAISE EXCEPTION 'Customer profile does not exist';
+    END IF;
+    IF NOT public.has_role(ARRAY['customer']) THEN
+      RAISE EXCEPTION 'Caller is not authorized to create customer reservations';
+    END IF;
+  END IF;
+
+  IF p_quantity <= 0 OR p_quantity > 30 THEN
+    RAISE EXCEPTION 'Quantity must be between 1 and 30';
+  END IF;
+
+  IF p_ttl_minutes < 5 OR p_ttl_minutes > 1440 THEN
+    RAISE EXCEPTION 'Reservation TTL must be between five minutes and 24 hours';
+  END IF;
+
   -- Return existing reservation cleanly for idempotent retries
   SELECT * INTO v_existing
   FROM public.inventory_reservations
   WHERE idempotency_key = p_idempotency_key;
 
   IF FOUND THEN
+    IF v_existing.customer_user_id IS NOT NULL
+      AND auth.uid() IS NOT NULL
+      AND v_existing.customer_user_id <> auth.uid() THEN
+      RAISE EXCEPTION 'Caller cannot reuse another customer reservation';
+    END IF;
     RETURN v_existing;
   END IF;
 
@@ -86,6 +116,10 @@ DECLARE
   v_count INTEGER := 0;
   rec RECORD;
 BEGIN
+  IF current_user NOT IN ('service_role', 'postgres') THEN
+    RAISE EXCEPTION 'Only the service role may expire inventory reservations';
+  END IF;
+
   FOR rec IN
     SELECT id, availability_slot_id, quantity
     FROM public.inventory_reservations
@@ -135,12 +169,108 @@ DECLARE
   v_direction TEXT;
   v_amount BIGINT;
   v_supplier_id UUID;
+  v_gateway_debit BIGINT := 0;
+  v_refund_credit BIGINT := 0;
+  v_booking_supplier_id UUID;
 BEGIN
+  IF current_user NOT IN ('service_role', 'postgres') THEN
+    RAISE EXCEPTION 'Only the service role may post ledger journals';
+  END IF;
+
+  IF p_posted_by IS NULL THEN
+    IF current_user NOT IN ('service_role', 'postgres') THEN
+      RAISE EXCEPTION 'A null posted-by actor is permitted only for trusted service-role operations';
+    END IF;
+  ELSE
+    IF NOT EXISTS (SELECT 1 FROM public.profiles WHERE id = p_posted_by) THEN
+      RAISE EXCEPTION 'Posted-by actor does not exist';
+    END IF;
+
+    IF NOT EXISTS (
+      SELECT 1
+      FROM public.user_roles ur
+      JOIN public.roles r ON r.id = ur.role_id
+      WHERE ur.user_id = p_posted_by
+        AND r.code IN ('finance', 'admin', 'super_admin')
+    ) THEN
+      RAISE EXCEPTION 'Posted-by actor is not authorized to post ledger journals';
+    END IF;
+  END IF;
+
+  IF p_lines IS NULL OR jsonb_typeof(p_lines) <> 'array' THEN
+    RAISE EXCEPTION 'Ledger lines must be a JSON array';
+  END IF;
+
+  IF p_journal_reference IS NULL OR btrim(p_journal_reference) = '' THEN
+    RAISE EXCEPTION 'Journal reference is required';
+  END IF;
+
+  IF p_journal_type NOT IN ('payment_capture', 'refund_reversal') THEN
+    RAISE EXCEPTION 'Unsupported ledger journal type';
+  END IF;
+
+  IF p_booking_id IS NULL THEN
+    RAISE EXCEPTION 'Booking reference is required';
+  END IF;
+
+  SELECT b.supplier_id INTO v_booking_supplier_id
+  FROM public.bookings b
+  WHERE b.id = p_booking_id AND b.currency_code = p_currency_code;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Booking does not exist or currency does not match';
+  END IF;
+
+  IF p_journal_type = 'payment_capture' THEN
+    IF p_payment_id IS NULL OR p_refund_id IS NOT NULL THEN
+      RAISE EXCEPTION 'Payment capture requires a payment and no refund';
+    END IF;
+    IF NOT EXISTS (
+      SELECT 1 FROM public.payments pay
+      WHERE pay.id = p_payment_id
+        AND pay.booking_id = p_booking_id
+        AND pay.currency_code = p_currency_code
+    ) THEN
+      RAISE EXCEPTION 'Payment does not belong to booking or currency does not match';
+    END IF;
+  ELSE
+    IF p_payment_id IS NULL OR p_refund_id IS NULL THEN
+      RAISE EXCEPTION 'Refund reversal requires payment and refund references';
+    END IF;
+    IF NOT EXISTS (
+      SELECT 1
+      FROM public.refunds ref
+      JOIN public.payments pay ON pay.id = ref.payment_id
+      WHERE ref.id = p_refund_id
+        AND ref.booking_id = p_booking_id
+        AND ref.payment_id = p_payment_id
+        AND pay.booking_id = p_booking_id
+        AND ref.currency_code = p_currency_code
+        AND pay.currency_code = p_currency_code
+    ) THEN
+      RAISE EXCEPTION 'Refund, payment, booking or currency relationship is invalid';
+    END IF;
+  END IF;
+
   SELECT id INTO v_journal_id
   FROM public.ledger_journals
   WHERE journal_reference = p_journal_reference;
 
   IF FOUND THEN
+    IF EXISTS (
+      SELECT 1
+      FROM public.ledger_journals existing
+      WHERE existing.id = v_journal_id
+        AND (
+          existing.journal_type <> p_journal_type
+          OR existing.currency_code <> p_currency_code
+          OR existing.booking_id IS DISTINCT FROM p_booking_id
+          OR existing.payment_id IS DISTINCT FROM p_payment_id
+          OR existing.refund_id IS DISTINCT FROM p_refund_id
+        )
+    ) THEN
+      RAISE EXCEPTION 'Duplicate journal reference contains conflicting parameters';
+    END IF;
     RETURN v_journal_id;
   END IF;
 
@@ -168,6 +298,36 @@ BEGIN
     RAISE EXCEPTION 'Unbalanced ledger journal: debits (%) <> credits (%)', v_debits, v_credits;
   END IF;
 
+  FOR v_line IN SELECT * FROM jsonb_array_elements(p_lines)
+  LOOP
+    IF (v_line->>'account_code') = 'gateway_clearing'
+      AND v_line->>'direction' = 'debit' THEN
+      v_gateway_debit := v_gateway_debit + (v_line->>'amount_minor')::BIGINT;
+    END IF;
+    IF (v_line->>'account_code') = 'refund_reversal_clearing'
+      AND v_line->>'direction' = 'credit' THEN
+      v_refund_credit := v_refund_credit + (v_line->>'amount_minor')::BIGINT;
+    END IF;
+  END LOOP;
+
+  IF p_journal_type = 'payment_capture' THEN
+    IF NOT EXISTS (
+      SELECT 1 FROM public.payments pay
+      WHERE pay.id = p_payment_id
+        AND pay.amount_minor = v_gateway_debit
+    ) THEN
+      RAISE EXCEPTION 'Payment capture amount does not match gateway debit';
+    END IF;
+  ELSE
+    IF NOT EXISTS (
+      SELECT 1 FROM public.refunds ref
+      WHERE ref.id = p_refund_id
+        AND ref.refund_amount_minor = v_refund_credit
+    ) THEN
+      RAISE EXCEPTION 'Refund reversal amount does not match refund credit';
+    END IF;
+  END IF;
+
   INSERT INTO public.ledger_journals (
     journal_reference, journal_type, currency_code, booking_id, payment_id,
     refund_id, provider_reference, description, posted_by
@@ -190,6 +350,15 @@ BEGIN
 
     v_supplier_id := NULLIF(v_line->>'supplier_id', '')::UUID;
 
+    IF v_supplier_id IS NOT NULL THEN
+      IF NOT EXISTS (SELECT 1 FROM public.suppliers WHERE id = v_supplier_id) THEN
+        RAISE EXCEPTION 'Ledger supplier does not exist';
+      END IF;
+      IF v_supplier_id <> v_booking_supplier_id THEN
+        RAISE EXCEPTION 'Ledger supplier does not belong to booking';
+      END IF;
+    END IF;
+
     INSERT INTO public.ledger_entries (
       journal_id, account_id, supplier_id, direction, amount_minor, currency_code
     )
@@ -206,6 +375,13 @@ BEGIN
   RETURN v_journal_id;
 END;
 $$;
+
+REVOKE ALL ON FUNCTION public.reserve_inventory_slot(UUID, UUID, INTEGER, INTEGER, TEXT) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.expire_stale_reservations() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.post_balanced_ledger_journal(TEXT, TEXT, CHAR(3), UUID, UUID, UUID, TEXT, TEXT, UUID, JSONB) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.reserve_inventory_slot(UUID, UUID, INTEGER, INTEGER, TEXT) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.expire_stale_reservations() TO service_role;
+GRANT EXECUTE ON FUNCTION public.post_balanced_ledger_journal(TEXT, TEXT, CHAR(3), UUID, UUID, UUID, TEXT, TEXT, UUID, JSONB) TO service_role;
 
 -- Seed baseline RBAC roles, payment providers, and USD/ZWG ledger accounts
 INSERT INTO public.roles (code, name, description, requires_mfa) VALUES

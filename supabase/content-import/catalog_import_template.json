@@ -1,0 +1,174 @@
+{
+  "_README": [
+    "TRANSEND TOURS — supplier-approved catalogue import template.",
+    "This file is a TEMPLATE ONLY. It contains NO listings and NO prices.",
+    "Do NOT insert fictional listings or invented prices into production.",
+    "Populate 'listings' only with real, supplier-approved data, then submit each entry",
+    "through the authenticated supplier portal endpoint POST /api/suppliers/me/listings",
+    "(or PATCH /api/suppliers/me/listings/:serviceType/:serviceId/pricing to update an existing price).",
+    "New listings are created with publication_status = 'pending_review' and only appear in",
+    "/api/catalog (and therefore on catalogue cards and detail pages) after an administrator",
+    "publishes them. Updating the price of an already-published listing is reflected immediately."
+  ],
+  "_pricingRules": [
+    "All monetary values are INTEGER MINOR UNITS in the ISO-4217 currency given by currencyCode.",
+    "Example: USD 45.00 -> 4500 ; ZWG 120.00 -> 12000.",
+    "Never use 0 to mean 'no price'. Omit the listing instead; unresolved prices are refused at checkout.",
+    "pricingType 'fixed' requires priceMinor > 0.",
+    "pricingType 'starting' requires startingPriceMinor > 0 (priceMinor may be 0).",
+    "optionalExtras[].currencyCode MUST equal the listing currencyCode.",
+    "Suppliers can only create/update their OWN listings; the API returns 403 otherwise."
+  ],
+  "_pricingUnits": [
+    "per_person",
+    "per_couple",
+    "per_group",
+    "per_booking",
+    "per_night",
+    "per_room",
+    "per_vehicle",
+    "per_trip",
+    "per_activity"
+  ],
+  "_listingTemplates": {
+    "experience": {
+      "listingType": "experience",
+      "name": "<real experience name, 3-140 chars>",
+      "shortDescription": "<10-320 chars>",
+      "overview": "<20-2000 chars>",
+      "durationLabel": "<e.g. Half Day>",
+      "categorySlug": "<optional experience category slug>",
+      "destinationSlug": "<optional destination slug>",
+      "currencyCode": "USD",
+      "pricingType": "fixed",
+      "priceMinor": "<REQUIRED integer minor units when pricingType=fixed>",
+      "startingPriceMinor": null,
+      "priceBasis": "per_person",
+      "maxCapacity": 10,
+      "pricingConditions": "",
+      "optionalExtras": [
+        { "id": "extra-example", "name": "<real extra name>", "priceMinor": "<integer minor units>", "currencyCode": "USD" }
+      ]
+    },
+    "accommodation": {
+      "listingType": "accommodation",
+      "name": "<real property name, 3-140 chars>",
+      "shortDescription": "<10-320 chars>",
+      "overview": "<20-2000 chars>",
+      "propertyType": "Luxury Lodges",
+      "locationLabel": "<e.g. Transend Tours, Zimbabwe>",
+      "currencyCode": "USD",
+      "pricingType": "fixed",
+      "priceMinor": "<REQUIRED integer minor units (nightly rate) when pricingType=fixed>",
+      "startingPriceMinor": null,
+      "priceBasis": "per_night",
+      "maxCapacity": "<max guests per unit, integer>",
+      "pricingConditions": "",
+      "optionalExtras": []
+    },
+    "package": {
+      "listingType": "package",
+      "name": "<real package name, 3-140 chars>",
+      "shortDescription": "<10-320 chars>",
+      "overview": "<20-2000 chars>",
+      "categorySlug": "<optional package category label>",
+      "durationLabel": "<e.g. 5 Days / 4 Nights>",
+      "currencyCode": "USD",
+      "pricingType": "fixed",
+      "priceMinor": "<REQUIRED integer minor units when pricingType=fixed>",
+      "startingPriceMinor": null,
+      "priceBasis": "per_person",
+      "maxCapacity": "<integer>",
+      "inclusions": ["<what is included>"],
+      "exclusions": ["<what is not included>"],
+      "seasonalPricing": [
+        { "label": "<season name>", "startDate": "YYYY-MM-DD", "endDate": "YYYY-MM-DD", "priceMinor": "<integer minor units>" }
+      ],
+      "pricingConditions": "",
+      "optionalExtras": []
+    },
+    "transport": {
+      "listingType": "transport",
+      "name": "<real service name, 3-140 chars>",
+      "shortDescription": "<10-320 chars>",
+      "overview": "<20-2000 chars>",
+      "transportType": "private_4x4",
+      "locationLabel": "<pickup / corridor label>",
+      "currencyCode": "USD",
+      "pricingType": "fixed",
+      "priceMinor": "<REQUIRED integer minor units when pricingType=fixed>",
+      "startingPriceMinor": null,
+      "priceBasis": "per_trip",
+      "maxCapacity": "<max passengers, integer>",
+      "pricingConditions": "",
+      "optionalExtras": []
+    }
+  },
+  "_curatedCatalogTargets": {
+    "_why": [
+      "The public pages render the CURATED editorial catalogue (src/data/siteData.ts) and overlay live",
+      "prices from /api/catalog. Association is now a database-enforced relationship, NOT slug matching:",
+      "each curated entry is registered in public.catalog_entries and a listing is bound to it via the",
+      "nullable catalog_entry_id FK (see supabase/migrations/010_curated_catalog_associations.sql).",
+      "A partial unique index guarantees a curated entry is claimed by at most one listing.",
+      "TO ASSOCIATE A LISTING: fetch your eligible entries from",
+      "GET /api/suppliers/me/eligible-curated-listings?category=<experience|accommodation|package|transport>",
+      "then pass the chosen entry id as 'curatedEntryId' when creating (POST /api/suppliers/me/listings)",
+      "or updating a price (PATCH /api/suppliers/me/listings/:serviceType/:serviceId/pricing).",
+      "/api/catalog flattens the join into 'catalog_slug', and the frontend overlays the price onto the",
+      "matching curated card and detail page. Supplier auto-suffixed slugs are irrelevant to the overlay.",
+      "A listing becomes publicly visible only after an administrator publishes it",
+      "(PATCH /api/admin/catalog-listings/:serviceType/:serviceId/publication).",
+      "IMPORTANT: the keys below are the curated_key values seeded by migration 010. Fill only with REAL,",
+      "supplier-approved data; leave untouched any listing that has no approved supplier yet."
+    ],
+    "experience": {
+      "flight-of-angels-helicopter-expedition": "Flight of Angels Aerial Panorama",
+      "upper-zambezi-sunset-voyage": "Upper Zambezi Sunset River Voyage",
+      "zambezi-national-park-private-safari": "Zambezi National Park Private Game Drive",
+      "batoka-gorge-white-water-expedition": "Batoka Gorge White-Water Expedition",
+      "guided-rainforest-falls-walk": "Private Guided Falls & Rainforest Walk",
+      "zimbabwean-heritage-village-encounter": "Local Heritage & Craft Courtyard Visit",
+      "livingstone-island-rim-discovery": "Livingstone Island & Rim Exploration"
+    },
+    "package": {
+      "zambezi-sanctuary-signature": "The Zambezi Sanctuary Signature",
+      "thunder-and-wilderness-adventure": "Thunder & Wilderness Expedition",
+      "falls-and-savannah-family-journey": "Falls & Savannah Family Journey",
+      "grand-zambezi-safari-circuit": "Grand Zambezi & Wilderness Safari",
+      "bespoke-private-itinerary": "Bespoke Private Horizon Itinerary"
+    },
+    "accommodation": {
+      "zambezi-riverfront-sanctuary-lodge": "Riverfront Timber Sanctuary",
+      "mahogany-canopy-tented-camp": "Mahogany Canopy Tented Suites",
+      "falls-heritage-grand-hotel": "The Cataract Heritage Residence",
+      "batoka-cliffside-boutique-retreat": "Batoka Ridge Boutique Retreat",
+      "zambezi-palm-island-resort": "Zambezi Palm Resort Sanctuary"
+    },
+    "transport": {
+      "airport-transfers": "Airport Meet & Greet Transfers",
+      "private-transfers": "Private Point-to-Point Transfers",
+      "shuttle-services": "Scheduled Lodge & Town Shuttles",
+      "chauffeur-services": "Dedicated Chauffeur & Guide Disposal",
+      "vehicle-rentals": "Curated Vehicle Rental Coordination"
+    }
+  },
+  "_enumReference": {
+    "propertyType": ["Luxury Lodges", "Hotels", "Safari Camps", "Resorts", "Boutique Stays"],
+    "transportType": ["airport_transfer", "private_4x4", "chauffeur_service", "vehicle_rental", "group_shuttle"],
+    "currencyCode": ["USD", "ZWG"],
+    "pricingType": ["fixed", "starting"]
+  },
+  "_availabilityTemplate": {
+    "serviceType": "experience",
+    "serviceId": "<UUID of your own published listing>",
+    "slotDate": "YYYY-MM-DD",
+    "startTime": "HH:MM",
+    "totalCapacity": "<integer>",
+    "priceOverrideMinor": null,
+    "currencyCode": "USD",
+    "_submitTo": "POST /api/suppliers/me/availability"
+  },
+  "listings": [],
+  "availabilitySlots": []
+}

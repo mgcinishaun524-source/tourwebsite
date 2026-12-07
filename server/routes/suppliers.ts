@@ -4,8 +4,63 @@ import { z } from 'zod';
 import { recordAuditLog, sanitizePlainText } from '../lib/security.ts';
 import { ConfigurationRequiredError, requireSupabaseAdmin } from '../lib/supabase.ts';
 import { requireAuth, type AuthRequest } from '../middleware/auth.ts';
+import {
+  canSupplierManageListing,
+  CATALOG_TABLE_BY_TYPE,
+  isCatalogCategory,
+  validateCuratedAssociation,
+} from '../services/catalogAssociation.ts';
 
 export const suppliersRouter = Router();
+
+type SupabaseAdminClient = ReturnType<typeof requireSupabaseAdmin>;
+
+/**
+ * Resolve and validate the curated catalogue association for a supplier-supplied
+ * `curatedEntryId`. Enforces category match and exclusivity (a curated entry may
+ * be claimed by at most one listing). Returns the entry id to persist, or a
+ * rejection with an HTTP status.
+ */
+async function resolveCuratedAssociation(
+  supabase: SupabaseAdminClient,
+  listingType: string,
+  curatedEntryId: string | null | undefined,
+  currentListingId?: string | null,
+): Promise<{ ok: true; entryId: string | null } | { ok: false; status: number; error: string }> {
+  if (curatedEntryId === undefined || curatedEntryId === null) {
+    return { ok: true, entryId: null };
+  }
+  if (!isCatalogCategory(listingType)) {
+    return { ok: false, status: 400, error: 'Unknown listing category.' };
+  }
+
+  const { data: entry } = await supabase
+    .from('catalog_entries')
+    .select('id, category, curated_key')
+    .eq('id', curatedEntryId)
+    .maybeSingle();
+
+  let conflictingListingId: string | null = null;
+  if (entry) {
+    const { data: conflict } = await supabase
+      .from(CATALOG_TABLE_BY_TYPE[listingType])
+      .select('id')
+      .eq('catalog_entry_id', curatedEntryId)
+      .maybeSingle();
+    conflictingListingId = conflict?.id ?? null;
+  }
+
+  const check = validateCuratedAssociation({
+    listingType,
+    entry,
+    currentListingId,
+    conflictingListingId,
+  });
+  if (!check.ok) {
+    return check;
+  }
+  return { ok: true, entryId: entry!.id };
+}
 
 const onboardingSchema = z.object({
   legalName: z.string().min(2).max(160),
@@ -60,6 +115,8 @@ const operatorProfileSchema = z.object({
 
 const listingSchema = z.object({
   listingType: z.enum(['experience', 'accommodation', 'transport', 'package']),
+  /** Curated catalogue entry (from GET /me/eligible-curated-listings) to associate with. */
+  curatedEntryId: z.string().uuid().optional(),
   name: z.string().min(3).max(140),
   shortDescription: z.string().min(10).max(320),
   overview: z.string().min(20).max(2000),
@@ -381,6 +438,64 @@ suppliersRouter.get('/me', requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
+suppliersRouter.get('/me/eligible-curated-listings', requireAuth, async (req: AuthRequest, res) => {
+  const category = String(req.query.category ?? '');
+  if (!isCatalogCategory(category)) {
+    res.status(400).json({
+      error: 'Query parameter "category" must be one of experience, accommodation, package, transport.',
+    });
+    return;
+  }
+
+  try {
+    const supabase = requireSupabaseAdmin();
+    const { data: supplier } = await supabase
+      .from('suppliers')
+      .select('id')
+      .eq('owner_user_id', req.authUser!.id)
+      .maybeSingle();
+    if (!supplier) {
+      res.status(404).json({ error: 'Complete supplier onboarding first.' });
+      return;
+    }
+
+    const [entriesRes, claimedRes] = await Promise.all([
+      supabase
+        .from('catalog_entries')
+        .select('id, category, curated_key, display_name')
+        .eq('category', category)
+        .order('display_name', { ascending: true }),
+      supabase
+        .from(CATALOG_TABLE_BY_TYPE[category])
+        .select('id, catalog_entry_id, supplier_id')
+        .not('catalog_entry_id', 'is', null),
+    ]);
+    if (entriesRes.error) throw entriesRes.error;
+
+    // Public-safe claim state only: never expose the holding supplier's identity.
+    const claimByEntry = new Map(
+      (claimedRes.data ?? []).map((row) => [row.catalog_entry_id as string, row]),
+    );
+
+    res.json({
+      category,
+      entries: (entriesRes.data ?? []).map((entry) => {
+        const claim = claimByEntry.get(entry.id);
+        return {
+          id: entry.id,
+          curatedKey: entry.curated_key,
+          displayName: entry.display_name,
+          claimed: Boolean(claim),
+          claimedByMe: Boolean(claim && claim.supplier_id === supplier.id),
+          claimedByListingId: claim?.id ?? null,
+        };
+      }),
+    });
+  } catch (err) {
+    handleRouteError(err, res);
+  }
+});
+
 suppliersRouter.post('/me/documents/signed-upload', requireAuth, async (req: AuthRequest, res) => {
   const parsed = documentUploadSchema.safeParse(req.body);
   if (!parsed.success) {
@@ -516,6 +631,14 @@ suppliersRouter.post('/me/listings', requireAuth, async (req: AuthRequest, res) 
     }
 
     const input = parsed.data;
+
+    const association = await resolveCuratedAssociation(supabase, input.listingType, input.curatedEntryId);
+    if (!association.ok) {
+      res.status(association.status).json({ error: association.error });
+      return;
+    }
+    const catalogEntryId = association.entryId;
+
     const baseSlug = sanitizePlainText(input.name, 80)
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
@@ -560,6 +683,7 @@ suppliersRouter.post('/me/listings', requireAuth, async (req: AuthRequest, res) 
           destination_id: destinationId,
           category_id: cat.id,
           slug,
+          catalog_entry_id: catalogEntryId,
           name: sanitizePlainText(input.name, 140),
           short_description: sanitizePlainText(input.shortDescription, 320),
           overview: sanitizePlainText(input.overview, 2000),
@@ -610,6 +734,7 @@ suppliersRouter.post('/me/listings', requireAuth, async (req: AuthRequest, res) 
           supplier_id: supplier.id,
           destination_id: dest.id,
           slug,
+          catalog_entry_id: catalogEntryId,
           name: sanitizePlainText(input.name, 140),
           category: sanitizePlainText(input.categorySlug || 'Custom Itineraries', 80),
           duration_label: sanitizePlainText(input.durationLabel, 80),
@@ -649,6 +774,7 @@ suppliersRouter.post('/me/listings', requireAuth, async (req: AuthRequest, res) 
           supplier_id: supplier.id,
           destination_id: dest.id,
           slug,
+          catalog_entry_id: catalogEntryId,
           name: sanitizePlainText(input.name, 140),
           property_type: input.propertyType ?? 'Luxury Lodges',
           location_label: sanitizePlainText(input.locationLabel || 'Transend Tours, Zimbabwe', 120),
@@ -677,6 +803,7 @@ suppliersRouter.post('/me/listings', requireAuth, async (req: AuthRequest, res) 
       .insert({
         supplier_id: supplier.id,
         slug,
+        catalog_entry_id: catalogEntryId,
         name: sanitizePlainText(input.name, 140),
         service_type: input.transportType ?? 'private_4x4',
         summary: sanitizePlainText(input.shortDescription, 320),
@@ -723,6 +850,8 @@ suppliersRouter.patch('/me/listings/:serviceType/:serviceId/pricing', requireAut
       priceMinor: z.number().int().min(0).max(100_000_000),
       currencyCode: z.enum(['USD', 'ZWG']),
     })).max(30).optional().default([]),
+    /** Associate or detach a curated catalogue entry. Omit to leave unchanged. */
+    curatedEntryId: z.string().uuid().nullable().optional(),
   }).safeParse(req.body);
 
   if (!parsed.success) {
@@ -761,9 +890,24 @@ suppliersRouter.patch('/me/listings/:serviceType/:serviceId/pricing', requireAut
       .select('id, supplier_id')
       .eq('id', serviceId)
       .maybeSingle();
-    if (!owned || owned.supplier_id !== supplier.id) {
+    if (!owned || !canSupplierManageListing({ listingSupplierId: owned.supplier_id, supplierId: supplier.id })) {
       res.status(403).json({ error: 'You may only update pricing for your own listings.' });
       return;
+    }
+
+    let catalogEntryId: string | null | undefined;
+    if (input.curatedEntryId !== undefined) {
+      const association = await resolveCuratedAssociation(
+        supabase,
+        serviceType,
+        input.curatedEntryId,
+        serviceId,
+      );
+      if (!association.ok) {
+        res.status(association.status).json({ error: association.error });
+        return;
+      }
+      catalogEntryId = association.entryId;
     }
 
     const extras = input.optionalExtras.map((extra) => ({
@@ -816,6 +960,10 @@ suppliersRouter.patch('/me/listings/:serviceType/:serviceId/pricing', requireAut
       };
     }
 
+    if (catalogEntryId !== undefined) {
+      update.catalog_entry_id = catalogEntryId;
+    }
+
     const { data, error } = await supabase
       .from(table)
       .update(update)
@@ -866,7 +1014,7 @@ suppliersRouter.post('/me/availability', requireAuth, async (req: AuthRequest, r
       .eq('id', input.serviceId)
       .maybeSingle();
 
-    if (!serviceRow || serviceRow.supplier_id !== supplier.id) {
+    if (!serviceRow || !canSupplierManageListing({ listingSupplierId: serviceRow.supplier_id, supplierId: supplier.id })) {
       res.status(403).json({ error: 'You may only configure availability for your own listings.' });
       return;
     }

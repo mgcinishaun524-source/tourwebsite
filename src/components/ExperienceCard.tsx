@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { ExperienceItem } from '../data/siteData';
 import { ResilientImage } from './ResilientImage';
+import { useLiveCatalog } from '../hooks/useLiveCatalog';
+import { formatLiveOfferingPrice } from '../lib/money';
 
 interface ExperienceCardProps {
   experience: ExperienceItem;
@@ -9,6 +11,9 @@ interface ExperienceCardProps {
 }
 
 export function ExperienceCard({ experience, featured = false }: ExperienceCardProps) {
+  const { experiencesBySlug } = useLiveCatalog();
+  const live = experiencesBySlug.get(experience.slug);
+  const price = live ? formatLiveOfferingPrice(live) : null;
   return (
     <article
       className={`group flex flex-col bg-[#FFFFFF] border border-[#E7E4DA] rounded-2xl overflow-hidden shadow-[0_14px_34px_-22px_rgba(16,45,37,0.14)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#D9C397] hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-22px_rgba(16,45,37,0.2)] ${
@@ -60,6 +65,10 @@ export function ExperienceCard({ experience, featured = false }: ExperienceCardP
 
           <p className="text-sm sm:text-[0.94rem] text-[#788078] leading-relaxed mb-6">
             {experience.shortDescription}
+          </p>
+
+          <p className="font-serif text-lg sm:text-xl text-[#102D25] leading-tight">
+            {price || 'Request a Quote'}
           </p>
         </div>
 

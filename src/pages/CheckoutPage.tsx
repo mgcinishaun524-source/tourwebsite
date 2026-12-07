@@ -349,11 +349,13 @@ export function CheckoutPage() {
                     const listing = serviceLookup.get(slot.service_id);
                     const remaining =
                       slot.total_capacity - slot.reserved_capacity - slot.confirmed_capacity;
-                    const unitPriceMinor =
+                    const resolvedUnitPriceMinor =
                       slot.price_override_minor ??
                       (listing?.pricing_type === 'starting'
-                        ? listing.starting_price_minor ?? listing.starting_rate_minor ?? 0
-                        : listing?.price_minor ?? listing?.nightly_rate_minor ?? 0);
+                        ? listing.starting_price_minor ?? listing.starting_rate_minor ?? null
+                        : listing?.price_minor ?? listing?.nightly_rate_minor ?? null);
+                    const hasResolvedPrice =
+                      typeof resolvedUnitPriceMinor === 'number' && resolvedUnitPriceMinor > 0;
                     const qty = cartQuantities[slot.id] ?? 0;
 
                     return (
@@ -406,13 +408,16 @@ export function CheckoutPage() {
 
                         <div className="flex items-center gap-4">
                           <span className="font-serif text-lg text-[#102D25] tabular-nums">
-                            {formatMinorCurrency(unitPriceMinor, slot.currency_code)}
+                            {hasResolvedPrice
+                              ? formatMinorCurrency(resolvedUnitPriceMinor as number, slot.currency_code)
+                              : 'Contact for Pricing'}
                           </span>
                           <input
                             type="number"
                             min={0}
-                            max={remaining}
+                            max={hasResolvedPrice ? remaining : 0}
                             value={qty}
+                            disabled={!hasResolvedPrice}
                             onChange={(e) =>
                               setCartQuantities((prev) => ({
                                 ...prev,
@@ -420,7 +425,7 @@ export function CheckoutPage() {
                               }))
                             }
                             aria-label={`Quantity for ${listing?.name || slot.id}`}
-                            className="w-20 px-3 py-2 border border-[#E7E4DA] bg-[#F6F4ED] text-sm text-[#102D25]"
+                            className="w-20 px-3 py-2 border border-[#E7E4DA] bg-[#F6F4ED] text-sm text-[#102D25] disabled:opacity-40 disabled:cursor-not-allowed"
                           />
                         </div>
                       </div>

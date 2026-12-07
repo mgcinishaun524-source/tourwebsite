@@ -207,6 +207,73 @@ adminRouter.patch(
   },
 );
 
+const catalogPublicationSchema = z.object({
+  publicationStatus: z.enum(['draft', 'pending_review', 'published', 'suspended', 'archived']),
+});
+
+const adminCatalogTables = {
+  experience: 'experiences',
+  accommodation: 'accommodation',
+  transport: 'transport_services',
+  package: 'travel_packages',
+} as const;
+
+/**
+ * Approve / publish / suspend a catalogue listing across ALL four categories.
+ * Previously only packages could be published, so supplier experiences,
+ * accommodation and transport could never reach the public catalogue.
+ * Publishing is the sole gate for public price visibility (see /api/catalog).
+ */
+adminRouter.patch(
+  '/catalog-listings/:serviceType/:serviceId/publication',
+  requireAuth,
+  requireRoles(['content_manager', 'finance', 'admin', 'super_admin'], { requireMfa: true }),
+  async (req: AuthRequest, res) => {
+    const serviceType = String(req.params.serviceType);
+    const serviceId = String(req.params.serviceId);
+    if (!(serviceType in adminCatalogTables) || !z.string().uuid().safeParse(serviceId).success) {
+      res.status(400).json({ error: 'Invalid catalogue listing reference.' });
+      return;
+    }
+
+    const parsed = catalogPublicationSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'Invalid publication status payload', issues: parsed.error.issues });
+      return;
+    }
+
+    try {
+      const supabase = requireSupabaseAdmin();
+      const table = adminCatalogTables[serviceType as keyof typeof adminCatalogTables];
+
+      const { data, error } = await supabase
+        .from(table)
+        .update({ publication_status: parsed.data.publicationStatus })
+        .eq('id', serviceId)
+        .select('*')
+        .single();
+
+      if (error) throw error;
+
+      await recordAuditLog({
+        actorUserId: req.authUser!.id,
+        action: 'catalog_listing_publication_changed',
+        resourceType: table,
+        resourceId: serviceId,
+        afterState: { publicationStatus: parsed.data.publicationStatus },
+      });
+
+      res.json({ listing: data, listingType: serviceType });
+    } catch (err) {
+      if (err instanceof ConfigurationRequiredError) {
+        res.status(err.statusCode).json({ error: err.message, missingVars: err.missingVars });
+        return;
+      }
+      res.status(500).json({ error: 'Unable to update catalogue listing publication status.' });
+    }
+  },
+);
+
 adminRouter.patch(
   '/suppliers/:id/verify',
   requireAuth,

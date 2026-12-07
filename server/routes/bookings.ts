@@ -9,10 +9,16 @@ import {
   selectEffectiveCommissionRule,
   type CommissionRuleCandidate,
 } from '../services/commission.ts';
+import { assertBookableUnitPriceMinor } from '../services/catalogAssociation.ts';
 
 export const bookingsRouter = Router();
 
-const cartItemSchema = z.object({
+/**
+ * Cart item schema. Note there is deliberately NO price field: the browser
+ * cannot submit a price. All amounts are recalculated server-side from trusted
+ * database records in resolveCheckoutItems().
+ */
+export const cartItemSchema = z.object({
   slotId: z.string().uuid(),
   quantity: z.number().int().min(1).max(30),
   extraIds: z.array(z.string().min(1).max(80)).max(30).optional().default([]),
@@ -242,9 +248,7 @@ async function resolveCheckoutItems(items: Array<{ slotId: string; quantity: num
       }
     }
 
-    if (basePriceMinor <= 0) {
-      throw new Error(`Service "${serviceTitle}" does not have a valid server price configured.`);
-    }
+    assertBookableUnitPriceMinor(basePriceMinor, serviceTitle);
 
     resolved.push({
       slotId: slot.id,

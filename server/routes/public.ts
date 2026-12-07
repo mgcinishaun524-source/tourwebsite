@@ -68,6 +68,24 @@ publicRouter.get('/auth/me', requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
+/**
+ * Flatten the embedded catalog_entries join into a `catalog_slug` field that
+ * equals the curated key declared in src/data/siteData.ts. Unassociated rows
+ * (no catalog_entry_id) yield catalog_slug = null and therefore never overlay a
+ * curated card.
+ */
+function withCuratedSlug<T extends { catalog_entries?: unknown }>(
+  rows: T[] | null | undefined,
+): Array<T & { catalog_slug: string | null }> {
+  return (rows ?? []).map((row) => {
+    const embed = (row as {
+      catalog_entries?: { curated_key?: string } | Array<{ curated_key?: string }> | null;
+    }).catalog_entries;
+    const curatedKey = Array.isArray(embed) ? embed[0]?.curated_key : embed?.curated_key;
+    return { ...row, catalog_slug: curatedKey ?? null };
+  });
+}
+
 publicRouter.get('/catalog', async (_req, res) => {
   const supabase = getSupabaseAdmin();
   if (!supabase) {
@@ -91,25 +109,25 @@ publicRouter.get('/catalog', async (_req, res) => {
       supabase
         .from('experiences')
         .select(
-          'id, slug, name, short_description, duration_label, price_minor, starting_price_minor, currency_code, pricing_type, price_basis, optional_extras, pricing_conditions, min_guests, max_capacity, supplier_id, suppliers!inner(id, trading_name, verification_status, can_accept_paid_bookings)',
+          'id, slug, name, short_description, duration_label, price_minor, starting_price_minor, currency_code, pricing_type, price_basis, optional_extras, pricing_conditions, min_guests, max_capacity, supplier_id, catalog_entry_id, catalog_entries(curated_key), suppliers!inner(id, trading_name, verification_status, can_accept_paid_bookings)',
         )
         .eq('publication_status', 'published')
         .order('created_at', { ascending: false }),
       supabase
         .from('accommodation')
         .select(
-          'id, slug, name, property_type, location_label, description, nightly_rate_minor, starting_rate_minor, currency_code, pricing_type, rate_basis, optional_extras, pricing_conditions, max_guests_per_unit, supplier_id, suppliers!inner(id, trading_name, verification_status, can_accept_paid_bookings)',
+          'id, slug, name, property_type, location_label, description, nightly_rate_minor, starting_rate_minor, currency_code, pricing_type, rate_basis, optional_extras, pricing_conditions, max_guests_per_unit, supplier_id, catalog_entry_id, catalog_entries(curated_key), suppliers!inner(id, trading_name, verification_status, can_accept_paid_bookings)',
         )
         .eq('publication_status', 'published')
         .order('created_at', { ascending: false }),
       supabase
         .from('travel_packages')
-        .select('id, slug, name, category, duration_label, overview, editorial_intro, price_minor, starting_price_minor, currency_code, pricing_type, price_basis, optional_extras, pricing_conditions, inclusions, exclusions, seasonal_pricing, image_url, image_alt, publication_status, supplier_id, suppliers!inner(id, trading_name, verification_status, can_accept_paid_bookings)')
+        .select('id, slug, name, category, duration_label, overview, editorial_intro, price_minor, starting_price_minor, currency_code, pricing_type, price_basis, optional_extras, pricing_conditions, inclusions, exclusions, seasonal_pricing, image_url, image_alt, publication_status, supplier_id, catalog_entry_id, catalog_entries(curated_key), suppliers!inner(id, trading_name, verification_status, can_accept_paid_bookings)')
         .eq('publication_status', 'published')
         .order('created_at', { ascending: false }),
       supabase
         .from('transport_services')
-        .select('id, slug, name, service_type, summary, details, price_minor, starting_price_minor, currency_code, pricing_type, price_basis, optional_extras, pricing_conditions, max_passengers, publication_status, supplier_id, suppliers!inner(id, trading_name, verification_status, can_accept_paid_bookings)')
+        .select('id, slug, name, service_type, summary, details, price_minor, starting_price_minor, currency_code, pricing_type, price_basis, optional_extras, pricing_conditions, max_passengers, publication_status, supplier_id, catalog_entry_id, catalog_entries(curated_key), suppliers!inner(id, trading_name, verification_status, can_accept_paid_bookings)')
         .eq('publication_status', 'published')
         .order('created_at', { ascending: false }),
       supabase
@@ -130,10 +148,10 @@ publicRouter.get('/catalog', async (_req, res) => {
 
     res.json({
       configured: true,
-      experiences: expRes.data ?? [],
-      accommodations: accRes.data ?? [],
-      packages: packageRes.data ?? [],
-      transport: transportRes.data ?? [],
+      experiences: withCuratedSlug(expRes.data),
+      accommodations: withCuratedSlug(accRes.data),
+      packages: withCuratedSlug(packageRes.data),
+      transport: withCuratedSlug(transportRes.data),
       availabilitySlots: slotRes.data ?? [],
     });
   } catch {

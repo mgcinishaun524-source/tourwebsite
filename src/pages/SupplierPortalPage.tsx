@@ -40,6 +40,15 @@ interface SupplierOverview {
   }>;
 }
 
+interface EligibleCuratedEntry {
+  id: string;
+  curatedKey: string;
+  displayName: string;
+  claimed: boolean;
+  claimedByMe: boolean;
+  claimedByListingId: string | null;
+}
+
 export function SupplierPortalPage() {
   const { session, accessToken } = useAuth();
   const [data, setData] = useState<SupplierOverview | null>(null);
@@ -77,6 +86,12 @@ export function SupplierPortalPage() {
   const [slotServiceId, setSlotServiceId] = useState('');
   const [slotDate, setSlotDate] = useState(new Date(Date.now() + 86400_000).toISOString().slice(0, 10));
   const [slotCapacity, setSlotCapacity] = useState(8);
+
+  // Curated catalogue association
+  const [curatedEntries, setCuratedEntries] = useState<EligibleCuratedEntry[]>([]);
+  const [listingCuratedEntryId, setListingCuratedEntryId] = useState('');
+  const [updateCuratedEntries, setUpdateCuratedEntries] = useState<EligibleCuratedEntry[]>([]);
+  const [updateCuratedEntryId, setUpdateCuratedEntryId] = useState('');
 
   const [docType, setDocType] = useState<
     'certificate_of_incorporation' | 'tourism_authority_licence' | 'tax_clearance' | 'director_id'
@@ -118,6 +133,32 @@ export function SupplierPortalPage() {
   useEffect(() => {
     void loadSupplier();
   }, [loadSupplier]);
+
+  const loadCuratedEntries = useCallback(
+    async (category: string): Promise<EligibleCuratedEntry[]> => {
+      if (!accessToken) return [];
+      try {
+        const res = await apiFetch<{ entries: EligibleCuratedEntry[] }>(
+          `/api/suppliers/me/eligible-curated-listings?category=${category}`,
+          { accessToken },
+        );
+        return res.entries;
+      } catch {
+        return [];
+      }
+    },
+    [accessToken],
+  );
+
+  useEffect(() => {
+    setListingCuratedEntryId('');
+    void loadCuratedEntries(listingType).then(setCuratedEntries);
+  }, [listingType, loadCuratedEntries]);
+
+  useEffect(() => {
+    setUpdateCuratedEntryId('');
+    void loadCuratedEntries(slotServiceType).then(setUpdateCuratedEntries);
+  }, [slotServiceType, loadCuratedEntries]);
 
   async function saveOnboarding(submitForReview: boolean) {
     if (!accessToken) return;
@@ -219,6 +260,7 @@ export function SupplierPortalPage() {
         accessToken,
         body: {
           listingType,
+          curatedEntryId: listingCuratedEntryId || undefined,
           name: listingName,
           shortDescription: listingSummary,
           overview: listingOverview,
@@ -248,6 +290,7 @@ export function SupplierPortalPage() {
       setListingName('');
       setListingSummary('');
       setListingOverview('');
+      setListingCuratedEntryId('');
       setNotice('Listing created and queued for curation & verification review.');
       await loadSupplier();
     } catch (err) {
@@ -288,6 +331,7 @@ export function SupplierPortalPage() {
           currencyCode: listingCurrency,
           pricingConditions: listingConditions,
           optionalExtras,
+          curatedEntryId: updateCuratedEntryId || undefined,
         },
       });
       setNotice('Listing price updated. Published public pages will read the new server value on refresh.');
@@ -591,6 +635,36 @@ export function SupplierPortalPage() {
                     <option value="transport">Transport &amp; Transfer</option>
                     <option value="package">Multi-Day Travel Package</option>
                   </select>
+                  <div>
+                    <label className="block text-xs uppercase tracking-[0.14em] text-[#788078] mb-1.5">
+                      Curated Catalogue Listing
+                    </label>
+                    <select
+                      value={listingCuratedEntryId}
+                      onChange={(e) => setListingCuratedEntryId(e.target.value)}
+                      className="w-full px-3 py-2.5 border border-[#E7E4DA] bg-[#F6F4ED] text-sm"
+                    >
+                      <option value="">Unassociated (no curated card)</option>
+                      {curatedEntries.map((entry) => (
+                        <option
+                          key={entry.id}
+                          value={entry.id}
+                          disabled={entry.claimed && !entry.claimedByMe}
+                        >
+                          {entry.displayName}
+                          {entry.claimed
+                            ? entry.claimedByMe
+                              ? ' · claimed by you'
+                              : ' · already claimed'
+                            : ''}
+                        </option>
+                      ))}
+                    </select>
+                    <p className="mt-1 text-[11px] text-[#788078]">
+                      Associate this offering with a curated catalogue entry so your approved price
+                      appears on the public page. Each curated entry can be claimed once.
+                    </p>
+                  </div>
                   <input
                     type="text"
                     required
@@ -724,6 +798,28 @@ export function SupplierPortalPage() {
                     {allServices.map((s) => (
                       <option key={s.id} value={s.id}>
                         [{s.type}] {s.name} ({s.publication_status})
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    value={updateCuratedEntryId}
+                    onChange={(e) => setUpdateCuratedEntryId(e.target.value)}
+                    disabled={!slotServiceId}
+                    className="w-full px-3 py-2.5 border border-[#E7E4DA] bg-[#F6F4ED] text-sm disabled:opacity-40"
+                  >
+                    <option value="">Keep current curated association</option>
+                    {updateCuratedEntries.map((entry) => (
+                      <option
+                        key={entry.id}
+                        value={entry.id}
+                        disabled={entry.claimed && !entry.claimedByMe}
+                      >
+                        {entry.displayName}
+                        {entry.claimed
+                          ? entry.claimedByMe
+                            ? ' · claimed by you'
+                            : ' · already claimed'
+                          : ''}
                       </option>
                     ))}
                   </select>

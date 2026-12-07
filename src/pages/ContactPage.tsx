@@ -18,8 +18,8 @@ const FAQS = [
     a: 'Yes. Every published package serves as a flexible sample framework and can be adjusted for solo travellers, couples, private families, or small groups.',
   },
   {
-    q: 'When is the best season to visit Transend Tours?',
-    a: 'Transend Tours journeys are rewarding year-round. High-water months (typically February to May) deliver dramatic spray and full-width thunder, whereas lower-water months (August to November) offer clearest views of the rock face and seasonal gorge activities.',
+    q: 'When is the best season to visit Transcend Tours?',
+    a: 'Transcend Tours journeys are rewarding year-round. High-water months (typically February to May) deliver dramatic spray and full-width thunder, whereas lower-water months (August to November) offer clearest views of the rock face and seasonal gorge activities.',
   },
   {
     q: 'Where will final contact details and company registration information appear?',
@@ -40,7 +40,7 @@ export function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-4">
               <span className="block text-xs uppercase tracking-[0.22em] text-[#244B3A] font-semibold">
-                Transend Tours Desk · Direct Correspondence
+                Transcend Tours Desk · Direct Correspondence
               </span>
               <SplitTextReveal
                 as="h1"
@@ -65,7 +65,7 @@ export function ContactPage() {
           <div className="lg:col-span-5 space-y-8">
             <EditorialSectionHeader
               eyebrow="Configurable Channels"
-              title="Transend Tours Desk"
+              title="Transcend Tours Desk"
               subtitle="Direct channels are stored in centralized brand configuration constants."
             />
 
@@ -126,7 +126,7 @@ export function ContactPage() {
           <div className="lg:col-span-7">
             <EnquiryForm
               contextTitle="General & Itinerary Enquiry"
-              subjectPlaceholder="e.g., 4-night Transend Tours trip in September"
+              subjectPlaceholder="e.g., 4-night Transcend Tours trip in September"
               submitLabel="Send Message"
             />
           </div>

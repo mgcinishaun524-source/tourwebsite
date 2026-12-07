@@ -1,4 +1,4 @@
-# Database & Migrations — TRANSEND TOURS (PRIVATE) LIMITED
+# Database & Migrations — TRANSCEND TOURS (PRIVATE) LIMITED
 
 ## Migration Files
 Apply the SQL migrations in strict order against PostgreSQL / Supabase:

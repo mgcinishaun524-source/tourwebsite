@@ -245,7 +245,7 @@ export function CheckoutPage() {
     <div className="pt-32 pb-24 bg-[#F6F4ED] min-h-screen">
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10 space-y-10">
         <EditorialSectionHeader
-          eyebrow="Transend Tours · Verified Checkout"
+          eyebrow="Transcend Tours · Verified Checkout"
           title="Live Slot Reservation & Split Payment"
           subtitle="Inventory locks atomically before payment initiation. Multi-supplier itineraries automatically partition into separate Pesepay beneficiary authorizations."
         />

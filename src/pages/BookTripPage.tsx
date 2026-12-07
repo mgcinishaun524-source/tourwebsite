@@ -182,7 +182,7 @@ export function BookTripPage() {
                 as="h1"
                 mode="words"
                 trigger="mount"
-                text="Design Your Transend Tours Journey"
+                text="Design Your Transcend Tours Journey"
                 className="font-serif text-4xl sm:text-5xl font-normal leading-[1.08]"
               />
             </div>
@@ -854,7 +854,7 @@ export function BookTripPage() {
                 <WhatsAppButton
                   variant="glass"
                   className="w-full"
-                  message={`Hello, I am planning a Transend Tours trip to ${form.destination} (${form.experienceOrPackage}).`}
+                  message={`Hello, I am planning a Transcend Tours trip to ${form.destination} (${form.experienceOrPackage}).`}
                 />
               </aside>
             </div>

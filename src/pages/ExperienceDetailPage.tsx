@@ -23,7 +23,7 @@ export function ExperienceDetailPage() {
       <div className="pt-36 pb-24 px-6 bg-[#F6F4ED] min-h-[70vh]">
         <EmptyState
           title="Experience Not Found"
-          description="The requested Transend Tours experience could not be located. Return to our curated catalogue to browse available excursions."
+          description="The requested Transcend Tours experience could not be located. Return to our curated catalogue to browse available excursions."
           actionLabel="View All Experiences"
           actionTo="/experiences"
         />

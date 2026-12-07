@@ -410,7 +410,7 @@ paymentsRouter.post('/pesepay/initiate', requireAuth, async (req: AuthRequest, r
       merchantReference,
       amountMinor: Number(booking.total_amount_minor),
       currencyCode: booking.currency_code,
-      reasonForPayment: `Transend Tours Booking ${booking.booking_reference}`,
+      reasonForPayment: `Transcend Tours Booking ${booking.booking_reference}`,
       beneficiaryMerchantEmail: beneficiary.beneficiary_email,
       resultUrl: cfg.pesepayResultUrl,
       returnUrl: returnUrlWithRef,

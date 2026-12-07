@@ -9,7 +9,7 @@ interface WhatsAppButtonProps {
 }
 
 export function WhatsAppButton({
-  message = 'Hello, I would like to enquire about planning a Transend Tours journey.',
+  message = 'Hello, I would like to enquire about planning a Transcend Tours journey.',
   label = 'Enquire via WhatsApp',
   variant = 'forest',
   className = '',

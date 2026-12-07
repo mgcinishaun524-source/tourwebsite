@@ -1,4 +1,4 @@
-# Deployment & Security Guide — TRANSEND TOURS (PRIVATE) LIMITED
+# Deployment & Security Guide — TRANSCEND TOURS (PRIVATE) LIMITED
 
 ## Environment Variables
 Configure environment variables (see `.env.example` — never commit real keys):

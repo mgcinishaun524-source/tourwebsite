@@ -1,15 +1,15 @@
-# Architecture — TRANSEND TOURS (PRIVATE) LIMITED
+# Architecture — TRANSCEND TOURS (PRIVATE) LIMITED
 
 ## Overview
-- **Legal Entity**: TRANSEND TOURS (PRIVATE) LIMITED
-- **Public Brand**: Transend Tours
+- **Legal Entity**: TRANSCEND TOURS (PRIVATE) LIMITED
+- **Public Brand**: Transcend Tours
 - **Runtime**: Full-stack TypeScript web application powered by **React + Vite** on the client and **Node.js + Express (`server.ts`)** on the backend, serving on port `3000`.
 - **Database & Auth**: Normalized PostgreSQL relational schema (`supabase/migrations/001_initial_schema.sql` through `003_transactional_rpcs.sql`) integrated through `@supabase/supabase-js` with Row Level Security (RLS), private storage buckets for supplier KYC documents, and server-side Bearer JWT + RBAC verification.
 
 ## Domain Boundaries
 1. **Editorial Destination Showcase (Client)**:
-   - Preserves the high-fashion Transend Tours editorial experience (`GreatFallsChapter`, `ZambeziHorizontalChapter`, `IntoTheWildSplitChapter`, `ExperienceDiscoveryShowcase`, `AccommodationLookbook`) with 12 local photographic plates under `src/assets/images/`.
-   - Uses `Transend Tours` for public brand headers while keeping all unconfigured corporate filings (company registration number, tax number, registered address, telephone, email) explicitly marked pending confirmation.
+   - Preserves the high-fashion Transcend Tours editorial experience (`GreatFallsChapter`, `ZambeziHorizontalChapter`, `IntoTheWildSplitChapter`, `ExperienceDiscoveryShowcase`, `AccommodationLookbook`) with 12 local photographic plates under `src/assets/images/`.
+   - Uses `Transcend Tours` for public brand headers while keeping all unconfigured corporate filings (company registration number, tax number, registered address, telephone, email) explicitly marked pending confirmation.
 2. **Marketplace Auth & RBAC (`server/middleware/auth.ts`, `src/pages/AuthPage.tsx`)**:
    - In-memory Supabase Auth session storage on client (no tokens persisted in `localStorage`).
    - Server resolves roles from `user_roles -> roles`: `customer`, `supplier`, `operations`, `content_manager`, `finance`, `admin`, `super_admin`.

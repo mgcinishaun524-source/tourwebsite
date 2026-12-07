@@ -20,16 +20,16 @@ import { SplitTextReveal } from '../components/motion/SplitTextReveal';
 
 const HERO_SLIDES = [
   {
-    id: 'transend-tours',
+    id: 'transcend-tours',
     eyebrow: BRAND_CONFIG.tagline.toUpperCase(),
-    title: 'Transend Tours',
-    shortLabel: 'Transend Tours',
+    title: 'Transcend Tours',
+    shortLabel: 'Transcend Tours',
     useLogoFont: true,
     titleClass: 'font-logo text-[13.5vw] sm:text-[12vw] lg:text-[10.4vw] leading-[0.96] tracking-[0.02em]',
     caption:
-      'Transend Tours is not simply somewhere you visit. It’s somewhere you experience — curated from Mosi-oa-Tunya.',
+      'Transcend Tours is not simply somewhere you visit. It’s somewhere you experience — curated from Mosi-oa-Tunya.',
     image: IMAGE_ASSETS.heroFalls,
-    alt: 'Transend Tours golden hour vista with rising mist over the Zambezi gorge',
+    alt: 'Transcend Tours golden hour vista with rising mist over the Zambezi gorge',
     ctaLabel: 'Explore Experiences',
     ctaTo: '/experiences',
   },
@@ -66,12 +66,12 @@ const HERO_SLIDES = [
 const FEATURED_GALLERY = [
   {
     src: IMAGE_ASSETS.heroFalls,
-    alt: 'Golden-hour panorama of Transend Tours mist plume and gorge',
+    alt: 'Golden-hour panorama of Transcend Tours mist plume and gorge',
     caption: 'Mosi-oa-Tunya — First light rising above the rainforest rim.',
   },
   {
     src: IMAGE_ASSETS.helicopterFlight,
-    alt: 'Helicopter flight soaring above Transend Tours rainbow mist',
+    alt: 'Helicopter flight soaring above Transcend Tours rainbow mist',
     caption: 'Flight of Angels — Aerial sweep above the Batoka Gorge.',
   },
   {
@@ -230,7 +230,7 @@ export function HomePage() {
       {/* SECTION A — THE ARRIVAL */}
       <section
         ref={heroSectionRef}
-        aria-label="Chapter One: Arrival at Transend Tours"
+        aria-label="Chapter One: Arrival at Transcend Tours"
         className="relative h-screen min-h-[680px] flex flex-col justify-between pt-28 sm:pt-32 pb-8 sm:pb-12 bg-[#0D0E0E] text-[#FFFFFF] overflow-hidden"
       >
         <div className="absolute inset-0 overflow-hidden">
@@ -345,7 +345,7 @@ export function HomePage() {
             <span className="uppercase tracking-[0.18em] text-[#244B3A] font-medium">
               Direct Itinerary Brief
             </span>
-            <span>{BRAND_CONFIG.location.coordinatesLabel} · Transend Tours, Zimbabwe</span>
+            <span>{BRAND_CONFIG.location.coordinatesLabel} · Transcend Tours, Zimbabwe</span>
           </div>
           <BookingBar variant="section" />
         </div>
@@ -373,7 +373,7 @@ export function HomePage() {
             variant="broadsheet"
             eyebrow="Visual Monograph"
             title="Light, Mist & River Horizon"
-            subtitle="Open any numbered plate to inspect high-resolution photography across Transend Tours, Batoka Gorge, and the Upper Zambezi."
+            subtitle="Open any numbered plate to inspect high-resolution photography across Transcend Tours, Batoka Gorge, and the Upper Zambezi."
           />
           <ImageGallery images={FEATURED_GALLERY} columns={3} />
         </div>
@@ -389,7 +389,7 @@ export function HomePage() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <EditorialSectionHeader
                 eyebrow="Field Notes & Essays"
-                title="From the Transend Tours Journal"
+                title="From the Transcend Tours Journal"
                 subtitle="Seasonal water guides, planning considerations, and cultural perspectives written for thoughtful travellers."
               />
               <GlassButton to="/journal" variant="ivory">
@@ -469,7 +469,7 @@ export function HomePage() {
               <div ref={closingBgRef} className="w-full h-full will-change-transform">
                 <ResilientImage
                   src={IMAGE_ASSETS.luxuryLodge}
-                  alt="Luxury Transend Tours riverside lodge terrace illuminated at twilight"
+                  alt="Luxury Transcend Tours riverside lodge terrace illuminated at twilight"
                   className="w-full h-full"
                 />
               </div>
@@ -488,7 +488,7 @@ export function HomePage() {
                   <SplitTextReveal
                     as="h2"
                     mode="words"
-                    text="Transend Tours awaits when you are ready."
+                    text="Transcend Tours awaits when you are ready."
                     className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-normal leading-tight text-[#F6F4ED]"
                   />
                   <p className="text-sm sm:text-base text-[#F6F4ED]/85 leading-relaxed">

@@ -208,7 +208,7 @@ export function IntoTheWildSplitChapter() {
 
             <blockquote className="py-6 border-y border-[#E7E4DA]">
               <p className="font-serif italic text-xl sm:text-2xl text-[#102D25] leading-snug">
-                “Transend Tours is not simply somewhere you visit. It’s somewhere you experience—from river dawn to quiet camp lantern.”
+                “Transcend Tours is not simply somewhere you visit. It’s somewhere you experience—from river dawn to quiet camp lantern.”
               </p>
             </blockquote>
 

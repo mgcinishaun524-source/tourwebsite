@@ -1,6 +1,6 @@
 export const BRAND_CONFIG = {
-  brandName: 'Transend Tours',
-  legalEntityName: 'TRANSEND TOURS (PRIVATE) LIMITED',
+  brandName: 'Transcend Tours',
+  legalEntityName: 'TRANSCEND TOURS (PRIVATE) LIMITED',
   temporaryBrandNotice:
     'Company registration number, tax number, registered street address, and verified support phone/email remain unconfigured pending official corporate filings.',
   tagline: 'Discover Africa. Experience Wonder.',
@@ -9,10 +9,10 @@ export const BRAND_CONFIG = {
     'Private journeys, Zambezi river voyages, aerial flights, and verified sanctuary stays curated from the edge of Mosi-oa-Tunya.',
   developedBy: 'SNIPPETX',
   location: {
-    city: 'Transend Tours',
+    city: 'Transcend Tours',
     country: 'Zimbabwe',
     region: 'Southern Africa',
-    addressPlaceholder: '[Registered Street Address Pending Confirmation], Transend Tours, Zimbabwe',
+    addressPlaceholder: '[Registered Street Address Pending Confirmation], Transcend Tours, Zimbabwe',
     coordinatesLabel: '17°55′28″S · 25°51′24″E',
   },
   contact: {
@@ -28,7 +28,7 @@ export const BRAND_CONFIG = {
     { label: 'LinkedIn', href: '#linkedin-placeholder' },
   ],
   disclaimer:
-    'Operated by TRANSEND TOURS (PRIVATE) LIMITED (public brand: Transend Tours). Editorial showcase rates and sample tiers are illustrative until live verified supplier inventory and Pesepay split-payment credentials are activated.',
+    'Operated by TRANSCEND TOURS (PRIVATE) LIMITED (public brand: Transcend Tours). Editorial showcase rates and sample tiers are illustrative until live verified supplier inventory and Pesepay split-payment credentials are activated.',
 } as const;
 
 export const IMAGE_ASSETS = {

@@ -313,7 +313,7 @@ adminRouter.patch(
       if (input.verificationStatus === 'approved') {
         if (agreements.length === 0) {
           res.status(400).json({
-            error: 'Supplier must accept the TRANSEND TOURS (PRIVATE) LIMITED supplier agreement before approval.',
+            error: 'Supplier must accept the TRANSCEND TOURS (PRIVATE) LIMITED supplier agreement before approval.',
           });
           return;
         }
@@ -580,7 +580,7 @@ adminRouter.get(
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
       res.setHeader(
         'Content-Disposition',
-        `attachment; filename="transend-tours-ledger-${new Date().toISOString().slice(0, 10)}.csv"`,
+        `attachment; filename="transcend-tours-ledger-${new Date().toISOString().slice(0, 10)}.csv"`,
       );
       res.send(lines.join('\n'));
     } catch (err) {

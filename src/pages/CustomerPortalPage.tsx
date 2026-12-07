@@ -113,7 +113,7 @@ export function CustomerPortalPage() {
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10 space-y-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <EditorialSectionHeader
-            eyebrow="Transend Tours · Traveller Portal"
+            eyebrow="Transcend Tours · Traveller Portal"
             title="Bookings, Receipts & Refund Requests"
             subtitle="Inspect confirmed bookings, Pesepay verification receipts, cancellation requests, and refund progress."
           />
@@ -171,7 +171,7 @@ export function CustomerPortalPage() {
                 <CalendarCheck2 className="w-6 h-6 text-[#244B3A]" />
                 <h3 className="font-serif text-xl text-[#102D25]">No Bookings Found</h3>
                 <p className="text-sm text-[#788078]">
-                  Browse Transend Tours experiences or open Live Checkout to reserve verified availability.
+                  Browse Transcend Tours experiences or open Live Checkout to reserve verified availability.
                 </p>
               </div>
             ) : (

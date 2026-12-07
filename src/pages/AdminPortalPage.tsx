@@ -235,7 +235,7 @@ export function AdminPortalPage() {
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement('a');
       anchor.href = url;
-      anchor.download = `transend-tours-ledger-${new Date().toISOString().slice(0, 10)}.csv`;
+      anchor.download = `transcend-tours-ledger-${new Date().toISOString().slice(0, 10)}.csv`;
       anchor.click();
       URL.revokeObjectURL(url);
     } catch (err) {
@@ -247,7 +247,7 @@ export function AdminPortalPage() {
     <div className="pt-32 pb-24 bg-[#F6F4ED] min-h-screen">
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10 space-y-10">
         <EditorialSectionHeader
-          eyebrow="TRANSEND TOURS (PRIVATE) LIMITED · Governance"
+          eyebrow="TRANSCEND TOURS (PRIVATE) LIMITED · Governance"
           title="Operations, Finance & Compliance Portal"
           subtitle="Strict role-based access with AAL2 MFA enforcement on supplier approvals, commission edits, refund execution, and ledger reconciliation."
         />

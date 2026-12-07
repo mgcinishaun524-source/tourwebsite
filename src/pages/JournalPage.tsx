@@ -53,7 +53,7 @@ export function JournalPage() {
                 as="h1"
                 mode="words"
                 trigger="mount"
-                text="The Transend Tours Journal"
+                text="The Transcend Tours Journal"
                 className="font-serif text-4xl sm:text-6xl lg:text-[4.5rem] font-normal leading-[1.04] tracking-tight"
               />
             </div>

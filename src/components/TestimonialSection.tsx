@@ -6,7 +6,7 @@ const PLACEHOLDER_REFLECTIONS = [
     index: '01',
     slot: 'Verified Guest Reflection Slot 01',
     quote:
-      '[Client-supplied guest reflection placeholder — reserved for verified post-travel correspondence following your inaugural Transend Tours journeys.]',
+      '[Client-supplied guest reflection placeholder — reserved for verified post-travel correspondence following your inaugural Transcend Tours journeys.]',
     attribution: '[Guest Name & Origin Placeholder]',
     journey: '[Itinerary Title Placeholder]',
   },

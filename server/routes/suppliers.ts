@@ -583,7 +583,7 @@ suppliersRouter.post('/me/agreements', requireAuth, async (req: AuthRequest, res
         {
           supplier_id: supplier.id,
           agreement_version: parsed.data.agreementVersion,
-          legal_entity_name: 'TRANSEND TOURS (PRIVATE) LIMITED',
+          legal_entity_name: 'TRANSCEND TOURS (PRIVATE) LIMITED',
           accepted_by_user_id: userId,
           accepted_ip: req.ip || null,
         },
@@ -657,12 +657,12 @@ suppliersRouter.post('/me/listings', requireAuth, async (req: AuthRequest, res) 
           .from('destinations')
           .insert({
             slug: 'victoria-falls',
-            name: 'Transend Tours',
+            name: 'Transcend Tours',
             region_tag: 'Zambezi Basin · Zimbabwe',
             short_intro: 'Primary falls rim and Zambezi National Park corridor.',
-            overview: 'Verified destination corridor managed by TRANSEND TOURS (PRIVATE) LIMITED.',
+            overview: 'Verified destination corridor managed by TRANSCEND TOURS (PRIVATE) LIMITED.',
             hero_image_url: '/assets/images/hero_victoria_falls_1795523621988.jpg',
-            hero_image_alt: 'Transend Tours mist plume above Zambezi gorge',
+            hero_image_alt: 'Transcend Tours mist plume above Zambezi gorge',
             publication_status: 'published',
           })
           .select('id')
@@ -777,7 +777,7 @@ suppliersRouter.post('/me/listings', requireAuth, async (req: AuthRequest, res) 
           catalog_entry_id: catalogEntryId,
           name: sanitizePlainText(input.name, 140),
           property_type: input.propertyType ?? 'Luxury Lodges',
-          location_label: sanitizePlainText(input.locationLabel || 'Transend Tours, Zimbabwe', 120),
+          location_label: sanitizePlainText(input.locationLabel || 'Transcend Tours, Zimbabwe', 120),
           description: sanitizePlainText(input.shortDescription, 320),
           editorial_overview: sanitizePlainText(input.overview, 2000),
           nightly_rate_minor: input.priceMinor,

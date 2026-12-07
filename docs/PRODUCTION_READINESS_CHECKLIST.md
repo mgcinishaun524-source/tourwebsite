@@ -1,4 +1,4 @@
-# Production Readiness Checklist — TRANSEND TOURS (PRIVATE) LIMITED
+# Production Readiness Checklist — TRANSCEND TOURS (PRIVATE) LIMITED
 
 Before switching `PAYMENT_LIVE_ENABLED=true` or accepting live customer traffic:
 
@@ -16,7 +16,7 @@ Before switching `PAYMENT_LIVE_ENABLED=true` or accepting live customer traffic:
    - [ ] Enable `profiles.mfa_enforced = true` and verify TOTP AAL2 step-up for all finance and compliance staff.
 
 4. **Pesepay Marketplace Onboarding**
-   - [ ] Complete Pesepay Master Merchant verification for **TRANSEND TOURS (PRIVATE) LIMITED**.
+   - [ ] Complete Pesepay Master Merchant verification for **TRANSCEND TOURS (PRIVATE) LIMITED**.
    - [ ] Confirm production `PESEPAY_INTEGRATION_KEY` and 32-character `PESEPAY_ENCRYPTION_KEY`.
    - [ ] Confirm split-payment beneficiary approval workflow and refund/reversal API rules with Pesepay support before setting `PESEPAY_SPLIT_REFUNDS_VERIFIED=true`.
    - [ ] Execute end-to-end sandbox split payment test with `PESEPAY_ENV=sandbox` and verify double-entry ledger balance before cutover.

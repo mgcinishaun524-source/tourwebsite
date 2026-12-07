@@ -1,6 +1,6 @@
 {
   "_README": [
-    "TRANSEND TOURS — supplier-approved catalogue import template.",
+    "TRANSCEND TOURS — supplier-approved catalogue import template.",
     "This file is a TEMPLATE ONLY. It contains NO listings and NO prices.",
     "Do NOT insert fictional listings or invented prices into production.",
     "Populate 'listings' only with real, supplier-approved data, then submit each entry",
@@ -56,7 +56,7 @@
       "shortDescription": "<10-320 chars>",
       "overview": "<20-2000 chars>",
       "propertyType": "Luxury Lodges",
-      "locationLabel": "<e.g. Transend Tours, Zimbabwe>",
+      "locationLabel": "<e.g. Transcend Tours, Zimbabwe>",
       "currencyCode": "USD",
       "pricingType": "fixed",
       "priceMinor": "<REQUIRED integer minor units (nightly rate) when pricingType=fixed>",

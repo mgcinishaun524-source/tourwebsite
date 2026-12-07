@@ -55,7 +55,7 @@ export function ExperiencesPage() {
           <div className="lg:col-span-6 space-y-6">
             <Breadcrumbs theme="dark" items={[{ label: 'Experiences' }]} />
             <span className="block text-xs uppercase tracking-[0.22em] text-[#D9C397]">
-              Curated Activities · Transend Tours
+              Curated Activities · Transcend Tours
             </span>
             <SplitTextReveal
               as="h1"
@@ -76,7 +76,7 @@ export function ExperiencesPage() {
             <div className="aspect-[4/3] lg:aspect-[5/4] overflow-hidden border border-[#FFFFFF]/14 bg-[#18392F]">
               <MaskRevealImage
                 src={IMAGE_ASSETS.helicopterFlight}
-                alt="Helicopter flight above Transend Tours canyon"
+                alt="Helicopter flight above Transcend Tours canyon"
                 variant="iris"
                 priority
                 className="w-full h-full"
@@ -242,7 +242,7 @@ export function ExperiencesPage() {
           ) : (
             <EmptyState
               title="No experiences in this filter"
-              description="Reset the category filter to browse all Transend Tours experiences."
+              description="Reset the category filter to browse all Transcend Tours experiences."
               actionLabel="View All Experiences"
               onReset={() => handleCategoryChange('All')}
             />

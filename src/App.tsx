@@ -71,7 +71,7 @@ function RouteLoadingFallback() {
     >
       <div className="text-center space-y-2">
         <span className="block text-[11px] uppercase tracking-[0.24em] text-[#244B3A]">
-          Transend Tours
+          Transcend Tours
         </span>
         <p className="font-logo text-2xl text-[#102D25]">Loading…</p>
       </div>
@@ -84,7 +84,7 @@ function NotFoundPage() {
     <div className="pt-36 pb-24 px-6 bg-[#F6F4ED] min-h-[70vh]">
       <EmptyState
         title="Page Not Found"
-        description="The page you are looking for does not exist or may have moved. Return home to explore Transend Tours experiences."
+        description="The page you are looking for does not exist or may have moved. Return home to explore Transcend Tours experiences."
         actionLabel="Return Home"
         actionTo="/"
       />

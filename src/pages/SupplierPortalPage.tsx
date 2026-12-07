@@ -239,7 +239,7 @@ export function SupplierPortalPage() {
         accessToken,
         body: { agreementVersion: '2026-v1', accepted: true },
       });
-      setNotice('Accepted TRANSEND TOURS (PRIVATE) LIMITED Marketplace Supplier Agreement (2026-v1).');
+      setNotice('Accepted TRANSCEND TOURS (PRIVATE) LIMITED Marketplace Supplier Agreement (2026-v1).');
       await loadSupplier();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to record agreement acceptance.');
@@ -381,7 +381,7 @@ export function SupplierPortalPage() {
     <div className="pt-32 pb-24 bg-[#F6F4ED] min-h-screen">
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10 space-y-10">
         <EditorialSectionHeader
-          eyebrow="Transend Tours · Supplier Console"
+          eyebrow="Transcend Tours · Supplier Console"
           title="Supplier Onboarding, Inventory & Split Settlements"
           subtitle="Manage legal verification, private KYC uploads, Pesepay beneficiary setup, service inventory, and currency-separated settlement tracking."
         />
@@ -594,7 +594,7 @@ export function SupplierPortalPage() {
                   </div>
                   <p className="text-xs text-[#788078] leading-relaxed">
                     Accept commercial split-settlement terms and safety obligations with{' '}
-                    <strong>TRANSEND TOURS (PRIVATE) LIMITED</strong>.
+                    <strong>TRANSCEND TOURS (PRIVATE) LIMITED</strong>.
                   </p>
                   {data?.agreements?.length ? (
                     <p className="text-xs text-[#244B3A] font-medium">

@@ -64,7 +64,7 @@ export function RouteCurtain() {
     >
       <div className="w-48 flex flex-col items-center gap-3">
         <span className="font-logo text-2xl leading-none text-[#D9C397]">
-          Transend Tours
+          Transcend Tours
         </span>
         <div
           ref={accentRef}

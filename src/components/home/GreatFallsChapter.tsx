@@ -310,7 +310,7 @@ export function GreatFallsChapter() {
             <div ref={takeoverImgRef} className="w-full h-full will-change-transform">
               <ResilientImage
                 src={IMAGE_ASSETS.rainforestWalk}
-                alt="Sunbeams slanting through lush Transend Tours rainforest path"
+                alt="Sunbeams slanting through lush Transcend Tours rainforest path"
                 className="w-full h-full"
               />
             </div>
@@ -356,7 +356,7 @@ export function GreatFallsChapter() {
               <div className="lg:col-span-6 space-y-6">
                 <EditorialSectionHeader
                   eyebrow="Central Philosophy"
-                  title="Transend Tours is not simply somewhere you visit. It's somewhere you experience."
+                  title="Transcend Tours is not simply somewhere you visit. It's somewhere you experience."
                   subtitle="Rather than rushing between viewpoints, we shape calm journeys connecting aerial panoramas, Upper Zambezi river hours, and sanctuary stays calibrated to your pace."
                 />
                 <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -376,7 +376,7 @@ export function GreatFallsChapter() {
                   <div ref={innerInsetPhotoRef} className="w-full h-full will-change-transform">
                     <ResilientImage
                       src={IMAGE_ASSETS.livingstoneIsland}
-                      alt="Basalt rim overlooking Transend Tours cascade"
+                      alt="Basalt rim overlooking Transcend Tours cascade"
                       className="w-full h-full"
                     />
                   </div>

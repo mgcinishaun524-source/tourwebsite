@@ -10,7 +10,7 @@ import { MaskRevealImage } from '../components/motion/MaskRevealImage';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
 
 const CORRIDOR_AIRFIELDS = [
-  { code: 'VFA', name: 'Transend Tours Hub Airport (VFA), Zimbabwe', note: 'Primary hub · ~25 min road transfer to town & lodges' },
+  { code: 'VFA', name: 'Transcend Tours Hub Airport (VFA), Zimbabwe', note: 'Primary hub · ~25 min road transfer to town & lodges' },
   { code: 'LVI', name: 'Harry Mwanga Nkumbula, Livingstone', note: 'Cross-border gateway · Bridge & customs assistance' },
   { code: 'BBK', name: 'Kasane Airport, Botswana', note: 'Chobe confluence · Kazungula road corridor transfers' },
 ];
@@ -138,7 +138,7 @@ export function TransportPage() {
             />
             <WhatsAppButton
               variant="forest"
-              message="Hello, I would like to enquire about airport transfers or private ground transport with Transend Tours."
+              message="Hello, I would like to enquire about airport transfers or private ground transport with Transcend Tours."
             />
           </div>
 

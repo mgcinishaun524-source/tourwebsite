@@ -15,7 +15,7 @@ import { sanitizePlainText, isValidHttpUrl } from '../server/lib/security.ts';
 import { calculateProRataReversal } from '../server/routes/refunds.ts';
 import { formatMinorCurrency, parseMajorToMinor } from '../src/lib/money.ts';
 
-describe('Transend Tours Marketplace Core Financial & Security Invariants', () => {
+describe('Transcend Tours Marketplace Core Financial & Security Invariants', () => {
   it('computes deterministic BigInt basis-point commission snapshots without float drift', () => {
     const snap = calculateCommissionSnapshot({
       unitPriceMinor: 19999, // USD 199.99

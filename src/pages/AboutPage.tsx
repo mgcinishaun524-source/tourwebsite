@@ -18,7 +18,7 @@ const VALUES = [
     index: '02',
     title: 'Hospitality Grounded in Place',
     description:
-      'Every journey is curated from Transend Tours outward—respecting local rhythms, quiet natural hours, and authentic Zimbabwean warmth.',
+      'Every journey is curated from Transcend Tours outward—respecting local rhythms, quiet natural hours, and authentic Zimbabwean warmth.',
   },
   {
     index: '03',
@@ -51,7 +51,7 @@ export function AboutPage() {
                   as="h1"
                   mode="words"
                   trigger="mount"
-                  text="Transend Tours is not simply somewhere you visit. It’s somewhere you experience."
+                  text="Transcend Tours is not simply somewhere you visit. It’s somewhere you experience."
                   className="font-serif text-4xl sm:text-5xl lg:text-[3.8rem] font-normal leading-[1.08] text-[#102D25]"
                 />
               </div>
@@ -67,7 +67,7 @@ export function AboutPage() {
             <div className="lg:col-span-9 aspect-[21/10] overflow-hidden border border-[#E7E4DA] bg-[#102D25]">
               <MaskRevealImage
                 src={IMAGE_ASSETS.rainforestWalk}
-                alt="Sunbeams filtering through lush Transend Tours rainforest canopy"
+                alt="Sunbeams filtering through lush Transcend Tours rainforest canopy"
                 variant="curtain"
                 priority
                 className="w-full h-full"
@@ -110,7 +110,7 @@ export function AboutPage() {
               />
               <div className="space-y-5 text-base sm:text-[1.05rem] text-[#26342D] leading-[1.85] max-w-prose">
                 <p className="first-letter:text-5xl first-letter:font-serif first-letter:text-[#102D25] first-letter:float-left first-letter:mr-3 first-letter:mt-1">
-                  [Company Founding Story Placeholder] — Established to serve travellers seeking considered, personal access to Transend Tours and the Zambezi basin, our team focuses on crafting tailored itineraries rather than standardised group tours.
+                  [Company Founding Story Placeholder] — Established to serve travellers seeking considered, personal access to Transcend Tours and the Zambezi basin, our team focuses on crafting tailored itineraries rather than standardised group tours.
                 </p>
                 <p className="text-[#788078]">
                   [Verified History &amp; Leadership Bio Placeholder] — Final founding year, registered trading entity name, and leadership biographies will be inserted here once supplied by the client. No unverified corporate milestones or external awards are published prior to verification.
@@ -132,7 +132,7 @@ export function AboutPage() {
               Thoughtful journeys rooted in local integrity.
             </h2>
             <p className="text-sm sm:text-base text-[#788078] leading-relaxed max-w-lg">
-              [Mission Statement Placeholder] — To design memorable, logistically effortless travel experiences with Transend Tours and surrounding safari territories through transparent communication, bespoke curation, and genuine hospitality.
+              [Mission Statement Placeholder] — To design memorable, logistically effortless travel experiences with Transcend Tours and surrounding safari territories through transparent communication, bespoke curation, and genuine hospitality.
             </p>
           </div>
 
@@ -144,7 +144,7 @@ export function AboutPage() {
               A trusted benchmark for Zimbabwean luxury travel.
             </h2>
             <p className="text-sm sm:text-base text-[#788078] leading-relaxed max-w-lg">
-              [Vision Statement Placeholder] — To represent Transend Tours on the international stage with refined editorial standards, meaningful community engagement, and lasting respect for the natural heritage of Southern Africa.
+              [Vision Statement Placeholder] — To represent Transcend Tours on the international stage with refined editorial standards, meaningful community engagement, and lasting respect for the natural heritage of Southern Africa.
             </p>
           </div>
         </div>
@@ -185,7 +185,7 @@ export function AboutPage() {
                 Respecting Wildlife Corridors &amp; Host Communities
               </h2>
               <p className="text-sm sm:text-base text-[#F6F4ED]/80 leading-relaxed max-w-2xl">
-                Transend Tours operates within a sensitive transboundary ecosystem. Our approach favours low-impact excursions, respectful small-group cultural visits, and transparent partnerships—with formal conservation partner names and any future sustainability accreditations listed only once verified by the client.
+                Transcend Tours operates within a sensitive transboundary ecosystem. Our approach favours low-impact excursions, respectful small-group cultural visits, and transparent partnerships—with formal conservation partner names and any future sustainability accreditations listed only once verified by the client.
               </p>
             </div>
             <div className="lg:col-span-4 flex lg:justify-end">

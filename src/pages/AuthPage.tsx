@@ -87,7 +87,7 @@ export function AuthPage() {
     try {
       const { data, error } = await supabase.auth.mfa.enroll({
         factorType: 'totp',
-        friendlyName: 'Transend Tours Authenticator',
+        friendlyName: 'Transcend Tours Authenticator',
       });
       if (error) throw error;
       setTotpFactorId(data.id);
@@ -152,9 +152,9 @@ export function AuthPage() {
     <div className="pt-32 pb-24 bg-[#F6F4ED] min-h-screen">
       <div className="mx-auto max-w-[1100px] px-6 sm:px-10 space-y-10">
         <EditorialSectionHeader
-          eyebrow="Transend Tours · Account & Access"
+          eyebrow="Transcend Tours · Account & Access"
           title="Marketplace Authentication & Security"
-          subtitle="Sign in to book verified Transend Tours itineraries, onboard as an approved tourism supplier, or access finance and operations portals."
+          subtitle="Sign in to book verified Transcend Tours itineraries, onboard as an approved tourism supplier, or access finance and operations portals."
         />
 
         {!configured && (

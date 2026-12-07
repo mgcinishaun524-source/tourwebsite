@@ -223,7 +223,7 @@ export function PackagesPage() {
           ) : (
             <EmptyState
               title="No packages match this category"
-              description="Reset the filter to explore all curated Transend Tours travel packages."
+              description="Reset the filter to explore all curated Transcend Tours travel packages."
               onReset={() => handleCategoryChange('All')}
             />
           )}

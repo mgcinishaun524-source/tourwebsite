@@ -1,7 +1,7 @@
-# Transend Tours
+# Transcend Tours
 
-**Legal Entity:** TRANSEND TOURS (PRIVATE) LIMITED  
-**Public Brand:** Transend Tours
+**Legal Entity:** TRANSCEND TOURS (PRIVATE) LIMITED  
+**Public Brand:** Transcend Tours
 
 A full-stack luxury travel editorial platform and multi-supplier booking marketplace for Zambezi, Hwange, Mana Pools, and regional savannah expeditions. Built with **React + Vite**, **TypeScript**, **Tailwind CSS**, **GSAP + Lenis**, **Express**, and **PostgreSQL / Supabase**.
 

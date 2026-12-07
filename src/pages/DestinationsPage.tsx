@@ -31,13 +31,13 @@ export function DestinationsPage() {
                 as="h1"
                 mode="words"
                 trigger="mount"
-                text="Transend Tours & The Zambezi Corridor"
+                text="Transcend Tours & The Zambezi Corridor"
                 className="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-normal leading-[1.06]"
               />
             </div>
             <div className="lg:col-span-4">
               <p className="text-sm sm:text-base text-[#F6F4ED]/80 leading-relaxed">
-                Discover Transend Tours, the Upper and Lower Zambezi River, Livingstone, nearby safari territories, and optional regional connections subject to confirmed local partner operations.
+                Discover Transcend Tours, the Upper and Lower Zambezi River, Livingstone, nearby safari territories, and optional regional connections subject to confirmed local partner operations.
               </p>
             </div>
           </div>
@@ -175,7 +175,7 @@ export function DestinationsPage() {
           <div className="lg:col-span-4 aspect-[4/3] overflow-hidden border border-[#E7E4DA]">
             <ResilientImage
               src={IMAGE_ASSETS.livingstoneIsland}
-              alt="Aerial view of the basalt threshold of Transend Tours"
+              alt="Aerial view of the basalt threshold of Transcend Tours"
               className="w-full h-full"
             />
           </div>

@@ -154,12 +154,12 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortDescription:
       'Trace the mile-wide curtain of falling water and the dramatic zigzagging canyons of the Batoka Gorge from above.',
     overview:
-      'Viewed from the air, the full geological architecture of Transend Tours reveals itself in unmistakable clarity. This scenic flight circles above the upper Zambezi islands, the roaring main falls, and the serpentine basalt chasms downstream.',
+      'Viewed from the air, the full geological architecture of Transcend Tours reveals itself in unmistakable clarity. This scenic flight circles above the upper Zambezi islands, the roaring main falls, and the serpentine basalt chasms downstream.',
     durationPlaceholder: 'Duration placeholder (approx. 15–25 min flight options)',
     seasonalityPlaceholder: 'Year-round · Morning & golden-hour departures subject to weather',
-    locationLabel: 'Transend Tours & Batoka Gorge',
+    locationLabel: 'Transcend Tours & Batoka Gorge',
     image: IMAGE_ASSETS.helicopterFlight,
-    imageAlt: 'Sightseeing helicopter flying above Transend Tours and Batoka Gorge at golden hour',
+    imageAlt: 'Sightseeing helicopter flying above Transcend Tours and Batoka Gorge at golden hour',
     highlights: [
       'Unobstructed panoramic perspectives of the full 1.7 km waterfall crescent',
       'Sweeping aerial circuit tracing the upper Zambezi archipelago',
@@ -181,12 +181,12 @@ export const EXPERIENCES: ExperienceItem[] = [
     gallery: [
       {
         src: IMAGE_ASSETS.helicopterFlight,
-        alt: 'Helicopter above Transend Tours rainbow mist',
+        alt: 'Helicopter above Transcend Tours rainbow mist',
         caption: 'Fig. 1 — Morning mist rising through the sunlit Batoka Gorge.',
       },
       {
         src: IMAGE_ASSETS.heroFalls,
-        alt: 'Wide aerial sweep of Transend Tours waterfall',
+        alt: 'Wide aerial sweep of Transcend Tours waterfall',
         caption: 'Fig. 2 — Full breadth of the waterfall curtain from the upper river.',
       },
     ],
@@ -244,7 +244,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortDescription:
       'Explore riverine woodlands and open savannah plains alongside an expert field guide in an open 4x4 cruiser.',
     overview:
-      'Minutes from Transend Tours town lies Zambezi National Park, a remarkably diverse sanctuary spanning 56,000 hectares of riverfront forest, mopane woodland, and seasonal floodplains home to elephant, buffalo, lion, leopard, and sable antelope.',
+      'Minutes from Transcend Tours town lies Zambezi National Park, a remarkably diverse sanctuary spanning 56,000 hectares of riverfront forest, mopane woodland, and seasonal floodplains home to elephant, buffalo, lion, leopard, and sable antelope.',
     durationPlaceholder: 'Duration placeholder (half-day dawn or afternoon drive)',
     seasonalityPlaceholder: 'Year-round · Peak wildlife concentrations during dry season',
     locationLabel: 'Zambezi National Park, Zimbabwe',
@@ -289,7 +289,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortDescription:
       'Navigate the dramatic basalt rapids of the Lower Zambezi on one of the world’s premier river journeys.',
     overview:
-      'Carved deep beneath towering black basalt cliffs downstream from Transend Tours, the Batoka Gorge channels the Zambezi through thrilling rapids interspersed with tranquil emerald pools.',
+      'Carved deep beneath towering black basalt cliffs downstream from Transcend Tours, the Batoka Gorge channels the Zambezi through thrilling rapids interspersed with tranquil emerald pools.',
     durationPlaceholder: 'Duration placeholder (full-day or morning river run)',
     seasonalityPlaceholder: 'Seasonal · Subject to river water-level conditions',
     locationLabel: 'Batoka Gorge, Lower Zambezi',
@@ -297,7 +297,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     imageAlt: 'Rafting expedition navigating white-water rapids inside Batoka Gorge',
     highlights: [
       'Full-day or low-water / high-water seasonal river navigation',
-      'Dramatic canyon views looking up toward the mist of Transend Tours',
+      'Dramatic canyon views looking up toward the mist of Transcend Tours',
       'Riverbank lunch stop inside the gorge (catering placeholder)',
     ],
     whatToExpect: [
@@ -329,12 +329,12 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortDescription:
       'Walk the mist-nourished rainforest trails opposite the cataracts with a historian and botanical naturalist.',
     overview:
-      'Sustained continuously by rising spray, the Transend Tours rainforest forms a singular microclimate along the southern rim. A private guide reveals hidden viewpoints, seasonal spray patterns, and centuries of local heritage.',
+      'Sustained continuously by rising spray, the Transcend Tours rainforest forms a singular microclimate along the southern rim. A private guide reveals hidden viewpoints, seasonal spray patterns, and centuries of local heritage.',
     durationPlaceholder: 'Duration placeholder (approx. 2–3 hours)',
     seasonalityPlaceholder: 'Year-round · Varying water volumes from dry to peak flood',
-    locationLabel: 'Transend Tours Rainforest Reserve',
+    locationLabel: 'Transcend Tours Rainforest Reserve',
     image: IMAGE_ASSETS.rainforestWalk,
-    imageAlt: 'Sunbeams slanting through emerald Transend Tours rainforest trail',
+    imageAlt: 'Sunbeams slanting through emerald Transcend Tours rainforest trail',
     highlights: [
       'Access to all major viewpoints along the Zimbabwean rim facing the main curtain',
       'Botanical walk through ancient fig, ebony, and wild date palm groves',
@@ -343,7 +343,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     whatToExpect: [
       'Early morning entry to enjoy softer light and quieter footpaths',
       'Raincoat and dry-bag provisions during high-water spray months (placeholder)',
-      'Optional extension toward the historic Transend Tours Bridge',
+      'Optional extension toward the historic Transcend Tours Bridge',
     ],
     practicalInfo: [
       { label: 'Duration', value: 'Approx. 2 – 3 hours (placeholder)' },
@@ -356,7 +356,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     gallery: [
       {
         src: IMAGE_ASSETS.rainforestWalk,
-        alt: 'Sunlit stone trail in Transend Tours rainforest',
+        alt: 'Sunlit stone trail in Transcend Tours rainforest',
         caption: 'Fig. 1 — Morning light filtering through the mist-fed canopy.',
       },
       {
@@ -374,10 +374,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortDescription:
       'Spend an unhurried morning with local elders and artisans learning traditional architecture, basketry, and hospitality.',
     overview:
-      'Designed in respectful partnership with surrounding rural communities, this intimate visit offers authentic insight into daily life, sustainable land stewardship, and traditional Zimbabwean craft traditions near Transend Tours.',
+      'Designed in respectful partnership with surrounding rural communities, this intimate visit offers authentic insight into daily life, sustainable land stewardship, and traditional Zimbabwean craft traditions near Transcend Tours.',
     durationPlaceholder: 'Duration placeholder (approx. 2.5 hours)',
     seasonalityPlaceholder: 'Year-round · Morning & afternoon visits by prior arrangement',
-    locationLabel: 'Rural Homesteads near Transend Tours',
+    locationLabel: 'Rural Homesteads near Transcend Tours',
     image: IMAGE_ASSETS.culturalVillage,
     imageAlt: 'Traditional Zimbabwean homestead courtyard with woven baskets and earthen walls',
     highlights: [
@@ -419,7 +419,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     seasonalityPlaceholder: 'Seasonal · Accessible outside peak flood period',
     locationLabel: 'Livingstone Island, Zambezi River',
     image: IMAGE_ASSETS.livingstoneIsland,
-    imageAlt: 'View from Livingstone Island overlooking Transend Tours plunging into the misty gorge',
+    imageAlt: 'View from Livingstone Island overlooking Transcend Tours plunging into the misty gorge',
     highlights: [
       'Twin-engine boat crossing navigating through braided upper river channels',
       'Guided walk along the rocky precipice overlooking the Rainbow Falls',
@@ -441,7 +441,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     gallery: [
       {
         src: IMAGE_ASSETS.livingstoneIsland,
-        alt: 'Basalt rim of Transend Tours from Livingstone Island',
+        alt: 'Basalt rim of Transcend Tours from Livingstone Island',
         caption: 'Fig. 1 — Turquoise upper rapids dropping into the First Gorge.',
       },
     ],
@@ -469,7 +469,7 @@ export const PACKAGES: PackageItem[] = [
     ],
     inclusionsPlaceholder: [
       'Indicative luxury accommodation & daily breakfast (placeholder)',
-      'Private airport transfers between Transend Tours Airport and lodge (placeholder)',
+      'Private airport transfers between Transcend Tours Airport and lodge (placeholder)',
       'Selected signature excursions listed in itinerary (placeholder)',
     ],
     exclusionsPlaceholder: [
@@ -487,7 +487,7 @@ export const PACKAGES: PackageItem[] = [
       {
         day: 'Day 02',
         title: 'Mist Canopy & Aerial Horizons',
-        summary: 'Early guided walk through the Transend Tours rainforest, afternoon rest, and golden-hour helicopter flight.',
+        summary: 'Early guided walk through the Transcend Tours rainforest, afternoon rest, and golden-hour helicopter flight.',
       },
       {
         day: 'Day 03',
@@ -515,7 +515,7 @@ export const PACKAGES: PackageItem[] = [
     overview:
       'A high-energy exploration combining Batoka Gorge white-water rafting, aerial flights, and multi-day savannah tracking.',
     editorialIntro:
-      'Designed for active explorers eager to experience the full physical drama of Transend Tours—from the spray-drenched canyon floor to open wilderness trails.',
+      'Designed for active explorers eager to experience the full physical drama of Transcend Tours—from the spray-drenched canyon floor to open wilderness trails.',
     image: IMAGE_ASSETS.whiteWaterRafting,
     imageAlt: 'Rafting team navigating emerald Batoka Gorge rapids',
     highlights: [
@@ -539,7 +539,7 @@ export const PACKAGES: PackageItem[] = [
       {
         day: 'Day 01',
         title: 'Arrival & Gorge Orientation',
-        summary: 'Transfer from Transend Tours Airport to your bush sanctuary with an evening riverfront briefing.',
+        summary: 'Transfer from Transcend Tours Airport to your bush sanctuary with an evening riverfront briefing.',
       },
       {
         day: 'Day 02',
@@ -600,7 +600,7 @@ export const PACKAGES: PackageItem[] = [
     itineraryOutline: [
       {
         day: 'Day 01',
-        title: 'Welcome to Transend Tours',
+        title: 'Welcome to Transcend Tours',
         summary: 'Smooth airport arrival and afternoon settling into family river suites.',
       },
       {
@@ -621,7 +621,7 @@ export const PACKAGES: PackageItem[] = [
       {
         day: 'Day 05',
         title: 'Farewell & Transfer',
-        summary: 'Private transfer to Transend Tours Airport.',
+        summary: 'Private transfer to Transcend Tours Airport.',
       },
     ],
     featured: false,
@@ -632,13 +632,13 @@ export const PACKAGES: PackageItem[] = [
     category: 'Safari Packages',
     duration: '6 Nights · 7 Days (Placeholder)',
     overview:
-      'Pair the dramatic cascades of Transend Tours with deep wilderness immersion across premier surrounding safari concessions.',
+      'Pair the dramatic cascades of Transcend Tours with deep wilderness immersion across premier surrounding safari concessions.',
     editorialIntro:
       'Transition seamlessly from the mist-cooled canopy of Mosi-oa-Tunya into secluded tented camps where nights echo with distant lion calls.',
     image: IMAGE_ASSETS.safariCamp,
     imageAlt: 'Elevated tented safari suite overlooking the Zambezi River',
     highlights: [
-      'Two nights near Transend Tours plus four nights in wilderness safari camps (placeholder)',
+      'Two nights near Transcend Tours plus four nights in wilderness safari camps (placeholder)',
       'Daily dawn and dusk game drives plus riverfront wildlife tracking',
       'Private helicopter transfer or bush flight options (subject to confirmation)',
       'Conservation-focused guiding throughout',
@@ -657,7 +657,7 @@ export const PACKAGES: PackageItem[] = [
     itineraryOutline: [
       {
         day: 'Days 01–02',
-        title: 'Transend Tours & Upper River',
+        title: 'Transcend Tours & Upper River',
         summary: 'Private guided falls tour, helicopter panorama, and sunset cruise.',
       },
       {
@@ -668,7 +668,7 @@ export const PACKAGES: PackageItem[] = [
       {
         day: 'Day 07',
         title: 'Return & Departure',
-        summary: 'Morning bush flight or road transfer back to Transend Tours Airport.',
+        summary: 'Morning bush flight or road transfer back to Transcend Tours Airport.',
       },
     ],
     featured: true,
@@ -683,7 +683,7 @@ export const PACKAGES: PackageItem[] = [
     editorialIntro:
       'No two travellers experience Southern Africa identically. Our travel designers shape every transfer, private guide, lodge tier, and flight connection around your preferences.',
     image: IMAGE_ASSETS.heroFalls,
-    imageAlt: 'Golden-hour aerial panorama of Transend Tours mist plume',
+    imageAlt: 'Golden-hour aerial panorama of Transcend Tours mist plume',
     highlights: [
       'Dedicated itinerary designer from initial consultation to return home',
       'Flexible pacing combining adventure, wellness, photography, or family milestones',
@@ -720,19 +720,19 @@ export const PACKAGES: PackageItem[] = [
 export const DESTINATIONS: DestinationItem[] = [
   {
     slug: 'victoria-falls',
-    name: 'Transend Tours',
+    name: 'Transcend Tours',
     regionTag: 'Zimbabwe · Primary Hub',
     operationalNote: 'Core destination focus · Local presence details to be confirmed',
     shortIntro:
       'Known locally as Mosi-oa-Tunya — "The Smoke That Thunders" — where the mile-wide Zambezi drops 108 metres into a basalt abyss.',
     overview:
-      'Spanning the border between Zimbabwe and Zambia, Transend Tours ranks among the planet’s most extraordinary natural theatres. From mist-drenched rainforest trails on the Zimbabwean side to dramatic aerial flights above the First Gorge, every hour transforms the light, mist, and sound of the canyon.',
+      'Spanning the border between Zimbabwe and Zambia, Transcend Tours ranks among the planet’s most extraordinary natural theatres. From mist-drenched rainforest trails on the Zimbabwean side to dramatic aerial flights above the First Gorge, every hour transforms the light, mist, and sound of the canyon.',
     image: IMAGE_ASSETS.heroFalls,
-    imageAlt: 'Transend Tours aerial panorama at golden hour',
+    imageAlt: 'Transcend Tours aerial panorama at golden hour',
     thingsToExperience: [
       'Dawn and twilight rainforest walks along the sixteen main viewpoints',
       'Flight of Angels scenic helicopter sweeps over the canyon rim',
-      'Historic Transend Tours Bridge viewpoints and canyon lookout lunches',
+      'Historic Transcend Tours Bridge viewpoints and canyon lookout lunches',
       'Artisan heritage courtyard visits and open-air craft markets',
     ],
     relatedExperienceSlugs: [
@@ -770,11 +770,11 @@ export const DESTINATIONS: DestinationItem[] = [
     regionTag: 'Zambia · Across the Gorge',
     operationalNote: 'Cross-border access subject to partner & visa confirmation',
     shortIntro:
-      'Historic river town and rocky island sanctuaries perched directly beside the eastern cataracts of Transend Tours.',
+      'Historic river town and rocky island sanctuaries perched directly beside the eastern cataracts of Transcend Tours.',
     overview:
-      'Just across the Transend Tours Bridge, Livingstone offers complementary viewpoints of the Eastern Cataract, intimate island boat crossings to Livingstone Island, and heritage railway charm. Travellers frequently pair stays across both riverbanks for a complete perspective.',
+      'Just across the Transcend Tours Bridge, Livingstone offers complementary viewpoints of the Eastern Cataract, intimate island boat crossings to Livingstone Island, and heritage railway charm. Travellers frequently pair stays across both riverbanks for a complete perspective.',
     image: IMAGE_ASSETS.livingstoneIsland,
-    imageAlt: 'Livingstone Island precipice overlooking Transend Tours',
+    imageAlt: 'Livingstone Island precipice overlooking Transcend Tours',
     thingsToExperience: [
       'Seasonal boat crossings to Livingstone Island on the waterfall lip',
       'Mosi-oa-Tunya National Park rhino-tracking excursions (subject to confirmation)',
@@ -791,7 +791,7 @@ export const DESTINATIONS: DestinationItem[] = [
     shortIntro:
       'Minutes from town, untamed riverine woodlands and private wildlife concessions protect iconic herds of elephant, buffalo, and predators.',
     overview:
-      'Transend Tours sits at the nexus of the Kavango-Zambezi Transfrontier Conservation Area. Within minutes, travellers enter Zambezi National Park or connect seamlessly onward by road or light aircraft toward Hwange’s vast teak savannahs and Chobe’s elephant-lined riverfronts.',
+      'Transcend Tours sits at the nexus of the Kavango-Zambezi Transfrontier Conservation Area. Within minutes, travellers enter Zambezi National Park or connect seamlessly onward by road or light aircraft toward Hwange’s vast teak savannahs and Chobe’s elephant-lined riverfronts.',
     image: IMAGE_ASSETS.safariWildlife,
     imageAlt: 'Elephants walking across golden savannah in Zambezi National Park',
     thingsToExperience: [
@@ -807,11 +807,11 @@ export const DESTINATIONS: DestinationItem[] = [
     name: 'Wider Regional Connections',
     regionTag: 'Regional Extensions (On Request)',
     operationalNote:
-      'Regional operations outside Transend Tours are arranged only upon verified partner confirmation.',
+      'Regional operations outside Transcend Tours are arranged only upon verified partner confirmation.',
     shortIntro:
-      'Optional multi-country extensions linking Transend Tours with Botswana, Namibia, and wider Zimbabwean wilderness parks.',
+      'Optional multi-country extensions linking Transcend Tours with Botswana, Namibia, and wider Zimbabwean wilderness parks.',
     overview:
-      'For guests wishing to weave Transend Tours into a broader Southern African itinerary, bespoke regional extensions may be explored during consultation—connecting cleanly with Chobe, the Okavango Delta, or Hwange National Park subject to verified local partner availability.',
+      'For guests wishing to weave Transcend Tours into a broader Southern African itinerary, bespoke regional extensions may be explored during consultation—connecting cleanly with Chobe, the Okavango Delta, or Hwange National Park subject to verified local partner availability.',
     image: IMAGE_ASSETS.luxuryTransfer,
     imageAlt: 'Safari cruiser at sunrise bush airstrip in Southern Africa',
     thingsToExperience: [
@@ -897,7 +897,7 @@ export const ACCOMMODATIONS: AccommodationItem[] = [
     slug: 'falls-heritage-grand-hotel',
     name: 'The Cataract Heritage Residence',
     type: 'Hotels',
-    location: 'Transend Tours Town Precinct · Sample Demonstration Property',
+    location: 'Transcend Tours Town Precinct · Sample Demonstration Property',
     sampleNotice:
       'Demonstration listing — partner hotel agreements and confirmed rates to be supplied.',
     description:
@@ -905,7 +905,7 @@ export const ACCOMMODATIONS: AccommodationItem[] = [
     editorialOverview:
       'A serene haven of shaded colonnades, high-ceilinged dining rooms, and cool stone courtyards designed for travellers who appreciate classic hospitality steps away from the falls.',
     image: IMAGE_ASSETS.rainforestWalk,
-    imageAlt: 'Lush tropical foliage surrounding Transend Tours heritage precinct',
+    imageAlt: 'Lush tropical foliage surrounding Transcend Tours heritage precinct',
     facilitiesPlaceholder: [
       'Landscaped gardens & courtyard pool (sample amenity placeholder)',
       'Fine dining terrace & afternoon tea veranda (sample amenity placeholder)',
@@ -915,7 +915,7 @@ export const ACCOMMODATIONS: AccommodationItem[] = [
     gallery: [
       {
         src: IMAGE_ASSETS.rainforestWalk,
-        alt: 'Lush green rainforest foliage near Transend Tours',
+        alt: 'Lush green rainforest foliage near Transcend Tours',
         caption: 'Fig. 1 — Mist-cooled greenery surrounding the falls precinct.',
       },
     ],
@@ -933,7 +933,7 @@ export const ACCOMMODATIONS: AccommodationItem[] = [
     editorialOverview:
       'With fewer than a dozen private suites, this boutique stay emphasizes restorative quiet, expansive canyon horizons, and bespoke wellness experiences.',
     image: IMAGE_ASSETS.livingstoneIsland,
-    imageAlt: 'Dramatic basalt gorge cliffs near Transend Tours',
+    imageAlt: 'Dramatic basalt gorge cliffs near Transcend Tours',
     facilitiesPlaceholder: [
       'Private cliffside dining & spa pavilion (sample amenity placeholder)',
       'Limited suite count for quiet exclusivity (sample amenity placeholder)',
@@ -985,7 +985,7 @@ export const TRANSPORT_SERVICES: TransportServiceItem[] = [
     name: 'Airport Meet & Greet Transfers',
     category: 'Arrivals & Departures',
     summary:
-      'Seamless private transfers coordinating Transend Tours (VFA), Livingstone (LVI), and Kasane (BBK) arrivals directly to your sanctuary.',
+      'Seamless private transfers coordinating Transcend Tours (VFA), Livingstone (LVI), and Kasane (BBK) arrivals directly to your sanctuary.',
     details:
       'Coordinated flight tracking, luggage assistance, chilled refreshments, and border-crossing guidance arranged through vetted regional transport partners.',
     image: IMAGE_ASSETS.luxuryTransfer,
@@ -1011,11 +1011,11 @@ export const TRANSPORT_SERVICES: TransportServiceItem[] = [
     name: 'Scheduled Lodge & Town Shuttles',
     category: 'Shared Convenience',
     summary:
-      'Coordinated shared transfers linking key Transend Tours precincts, rainforest gates, and excursion departure hubs.',
+      'Coordinated shared transfers linking key Transcend Tours precincts, rainforest gates, and excursion departure hubs.',
     details:
       'An efficient, comfortable option for guests seeking reliable scheduled connectivity between central hotels and major activity meeting points.',
     image: IMAGE_ASSETS.rainforestWalk,
-    imageAlt: 'Transend Tours rainforest pathway',
+    imageAlt: 'Transcend Tours rainforest pathway',
     capacityPlaceholder: 'Shared air-conditioned shuttle seating (placeholder)',
     operationalNote: 'Timetables and partner routes confirmed upon booking enquiry.',
   },
@@ -1028,7 +1028,7 @@ export const TRANSPORT_SERVICES: TransportServiceItem[] = [
     details:
       'Ideal for photographers, private families, and executives requiring spontaneous stops, market visits, and flexible dining hours.',
     image: IMAGE_ASSETS.safariWildlife,
-    imageAlt: 'Savannah wildlife corridor near Transend Tours',
+    imageAlt: 'Savannah wildlife corridor near Transcend Tours',
     capacityPlaceholder: 'Private executive sedan or luxury 4x4 (placeholder)',
     operationalNote: 'Fulfilled through licensed chauffeur service providers upon confirmation.',
   },
@@ -1041,7 +1041,7 @@ export const TRANSPORT_SERVICES: TransportServiceItem[] = [
     details:
       'We help coordinate insurance requirements, cross-border documentation letters, and GPS routing guidance with vetted rental providers.',
     image: IMAGE_ASSETS.heroFalls,
-    imageAlt: 'Scenic approach road beside Transend Tours gorge',
+    imageAlt: 'Scenic approach road beside Transcend Tours gorge',
     capacityPlaceholder: 'Compact SUVs to fully equipped 4x4 tourers (placeholder)',
     operationalNote: 'Vehicles are supplied by third-party licensed rental agencies; company does not claim fleet ownership.',
   },
@@ -1059,7 +1059,7 @@ export const JOURNAL_CATEGORIES: JournalCategory[] = [
 export const JOURNAL_ARTICLES: JournalArticle[] = [
   {
     slug: 'two-seasons-of-the-smoke-that-thunders',
-    title: 'The Two Seasons of Mosi-oa-Tunya: Reading the Rhythm of Transend Tours',
+    title: 'The Two Seasons of Mosi-oa-Tunya: Reading the Rhythm of Transcend Tours',
     subtitle:
       'From the dramatic wall of mist in April to the exposed basalt architecture of October, water levels shape every moment at the falls.',
     category: 'Destination Guides',
@@ -1067,13 +1067,13 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     datePlaceholder: 'Seasonal Field Note (Sample)',
     authorPlaceholder: 'Editorial Desk · Placeholder Byline',
     image: IMAGE_ASSETS.journalMistCanopy,
-    imageAlt: 'Vertical view through rainforest palms toward golden mist plume at Transend Tours',
+    imageAlt: 'Vertical view through rainforest palms toward golden mist plume at Transcend Tours',
     excerpt:
-      'Unlike static monuments, Transend Tours reinvents itself across the calendar—offering two entirely distinct visual and sensory experiences depending on when you arrive.',
+      'Unlike static monuments, Transcend Tours reinvents itself across the calendar—offering two entirely distinct visual and sensory experiences depending on when you arrive.',
     pullQuote:
       'In high water, you hear the river miles before you see it; in low water, the canyon reveals the sculptural stone beneath.',
     bodyParagraphs: [
-      'Arriving at Transend Tours during peak flood months between February and May feels like stepping inside a living weather system. As Zambezi catchment rains surge south from Angola and Zambia, over half a billion litres of water plunge every minute into the First Gorge, sending plumes of sunlit mist climbing more than four hundred metres into the morning sky.',
+      'Arriving at Transcend Tours during peak flood months between February and May feels like stepping inside a living weather system. As Zambezi catchment rains surge south from Angola and Zambia, over half a billion litres of water plunge every minute into the First Gorge, sending plumes of sunlit mist climbing more than four hundred metres into the morning sky.',
       'During these emerald months, rainforest paths glisten beneath continuous warm spray and rainbows arc cleanly across the gorge at midday. Aerial flights reveal the full mile-wide curtain roaring as one unbroken force—an experience of sheer elemental scale.',
       'By late August through November, the river eases to a crystalline flow. Rather than obscuring the cliff face in mist, lower water uncovers the dramatic black basalt columns, deep fissures, and carved channels of the gorge, allowing clearest views of the entire waterfall face and opening seasonal access to Batoka Gorge rapids and Livingstone Island.',
       'Choosing when to travel is therefore less about seeking a single "best" month and more about matching the river’s seasonal temperament to the experiences you value most.',
@@ -1096,7 +1096,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     pullQuote:
       'Time on the Upper Zambezi is measured not in itineraries, but in the changing colour of the river surface.',
     bodyParagraphs: [
-      'Most first-time visitors arrive imagining only the roar of the waterfall. Yet some of the most enduring memories of Transend Tours take place upstream, where the river widens into calm channels dotted with reed islands and overhanging fig trees.',
+      'Most first-time visitors arrive imagining only the roar of the waterfall. Yet some of the most enduring memories of Transcend Tours take place upstream, where the river widens into calm channels dotted with reed islands and overhanging fig trees.',
       'At first light, mist curls gently off the surface as African skimmers trace the water and elephants swim gracefully between islands. By late afternoon, a timber riverboat drifts silently with engines cut, letting guests watch hippos surface against burning amber skies.',
       'Building unhurried river hours into your itinerary creates essential breathing room between helicopter flights and game drives.',
     ],
@@ -1118,7 +1118,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     pullQuote:
       'Thoughtful logistics disappear completely, leaving only the landscape in front of you.',
     bodyParagraphs: [
-      'Transend Tours sits at a remarkable geographic crossroads where Zimbabwe, Zambia, and nearby Botswana lie within easy reach. Knowing how visa regimes, airport hubs, and daylight timings interact ensures smooth transitions throughout your stay.',
+      'Transcend Tours sits at a remarkable geographic crossroads where Zimbabwe, Zambia, and nearby Botswana lie within easy reach. Knowing how visa regimes, airport hubs, and daylight timings interact ensures smooth transitions throughout your stay.',
       'Pack breathable natural fabrics in forest and earth tones, comfortable grip-soled walking shoes for wet rainforest stone paths, and light waterproof layers when visiting between February and June.',
       'During your initial consultation, confirmed visa guidance, park tariff structures, and transfer timings are tailored specifically to your nationality and chosen dates.',
     ],
@@ -1134,7 +1134,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     datePlaceholder: 'Naturalist Note (Sample)',
     authorPlaceholder: 'Editorial Desk · Placeholder Byline',
     image: IMAGE_ASSETS.rainforestWalk,
-    imageAlt: 'Sunlit green ferns and mossy trees in the Transend Tours rainforest',
+    imageAlt: 'Sunlit green ferns and mossy trees in the Transcend Tours rainforest',
     excerpt:
       'Step ten minutes away from the cliff edge and the landscape returns to dry woodland—inside the spray zone, a self-contained rainforest thrives.',
     pullQuote:
@@ -1162,14 +1162,14 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     pullQuote:
       'True cultural travel listens quietly before it asks to photograph.',
     bodyParagraphs: [
-      'Across rural homesteads outside Transend Tours town, master weavers transform ilala palm fronds and natural bark dyes into geometric baskets whose patterns carry regional history and utility.',
+      'Across rural homesteads outside Transcend Tours town, master weavers transform ilala palm fronds and natural bark dyes into geometric baskets whose patterns carry regional history and utility.',
       'When approached respectfully in small private groups arranged directly with community hosts, cultural visits foster genuine conversation rather than staged spectacle—supporting local artisans directly.',
     ],
     featured: false,
   },
   {
     slug: 'first-time-victoria-falls-essential-rhythm',
-    title: 'Crafting an Unhurried Three-to-Five Day Stay at Transend Tours',
+    title: 'Crafting an Unhurried Three-to-Five Day Stay at Transcend Tours',
     subtitle:
       'Balancing aerial wonder, river serenity, and savannah wildlife without rushing the magic.',
     category: 'Things to Do',
@@ -1177,13 +1177,13 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     datePlaceholder: 'Curator’s Guide (Sample)',
     authorPlaceholder: 'Editorial Desk · Placeholder Byline',
     image: IMAGE_ASSETS.helicopterFlight,
-    imageAlt: 'Helicopter soaring over Transend Tours rainbow mist',
+    imageAlt: 'Helicopter soaring over Transcend Tours rainbow mist',
     excerpt:
-      'The secret to experiencing Transend Tours well is pacing—pairing high-energy mornings with calm afternoons beside the river.',
+      'The secret to experiencing Transcend Tours well is pacing—pairing high-energy mornings with calm afternoons beside the river.',
     pullQuote:
       'Leave space in the afternoon for the river to slow your pulse back down.',
     bodyParagraphs: [
-      'Too many itineraries treat Transend Tours as a rapid one-night stopover. In reality, four nights allow the landscape to unfold naturally: a sunrise rainforest walk before crowds gather, an afternoon flight tracing the gorge, a dawn safari into Zambezi National Park, and unhurried dusk hours afloat on the river.',
+      'Too many itineraries treat Transcend Tours as a rapid one-night stopover. In reality, four nights allow the landscape to unfold naturally: a sunrise rainforest walk before crowds gather, an afternoon flight tracing the gorge, a dawn safari into Zambezi National Park, and unhurried dusk hours afloat on the river.',
       'This balanced cadence ensures every sensation—the thunder of falling water, the scent of damp basalt, and the stillness of twilight—has space to linger.',
     ],
     featured: false,

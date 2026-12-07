@@ -59,7 +59,7 @@ export function AccommodationPage() {
                 className="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-normal leading-[1.08]"
               />
               <p className="text-base text-[#788078] leading-relaxed max-w-xl">
-                Explore architectural accommodation tiers across Transend Tours and the Zambezi riverbank. All listings below serve as clearly labelled demonstration samples pending confirmed hospitality partner agreements.
+                Explore architectural accommodation tiers across Transcend Tours and the Zambezi riverbank. All listings below serve as clearly labelled demonstration samples pending confirmed hospitality partner agreements.
               </p>
             </div>
 

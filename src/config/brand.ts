@@ -18,8 +18,9 @@ export const BRAND_CONFIG = {
   contact: {
     emailPlaceholder: '[Support Email Pending Configuration]',
     phonePlaceholder: '[Support Telephone Pending Configuration]',
-    whatsappNumberPlaceholder: '263000000000',
-    whatsappDisplayPlaceholder: '[WhatsApp Concierge Pending Configuration]',
+    // Digits only, international format, no '+' (used in wa.me links).
+    whatsappNumberPlaceholder: '263779560809',
+    whatsappDisplayPlaceholder: '+263 77 956 0809',
     officeHoursPlaceholder: 'Monday – Sunday · 07:30 – 18:30 CAT (Pending Confirmation)',
   },
   social: [

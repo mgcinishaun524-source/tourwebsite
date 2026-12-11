@@ -85,10 +85,15 @@ export function ContactPage() {
               <div className="py-4 flex items-start gap-3.5">
                 <Phone className="w-4 h-4 text-[#244B3A] shrink-0 mt-1 stroke-[1.5]" aria-hidden="true" />
                 <div>
-                  <p className="text-xs uppercase tracking-[0.14em] text-[#788078]">Telephone</p>
-                  <p className="text-[#102D25] font-medium mt-0.5">
-                    {BRAND_CONFIG.contact.phonePlaceholder}
-                  </p>
+                  <p className="text-xs uppercase tracking-[0.14em] text-[#788078]">WhatsApp</p>
+                  <a
+                    href={`https://wa.me/${BRAND_CONFIG.contact.whatsappNumberPlaceholder}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-[#102D25] font-medium mt-0.5 hover:text-[#244B3A] underline-offset-4 hover:underline"
+                  >
+                    {BRAND_CONFIG.contact.whatsappDisplayPlaceholder}
+                  </a>
                 </div>
               </div>
 

@@ -91,7 +91,7 @@ export function usePageMeta({ title, description, path, image, noindex, jsonLd }
   }, [title, description, path, image, noindex, jsonLdString]);
 }
 
-/** Organisation details. Address and phone are deliberately omitted until confirmed. */
+/** Organisation details. Telephone is the WhatsApp line; add the street address once confirmed. */
 export function organizationJsonLd(): JsonLd {
   return {
     '@context': 'https://schema.org',
@@ -99,6 +99,7 @@ export function organizationJsonLd(): JsonLd {
     '@id': `${SITE_URL}/#organization`,
     name: BRAND_CONFIG.brandName,
     legalName: BRAND_CONFIG.legalEntityName,
+    telephone: `+${BRAND_CONFIG.contact.whatsappNumberPlaceholder}`,
     url: `${SITE_URL}/`,
     description: DEFAULT_DESCRIPTION,
     image: absoluteUrl(IMAGE_ASSETS.heroFalls),

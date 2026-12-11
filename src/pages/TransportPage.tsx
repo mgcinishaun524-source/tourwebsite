@@ -8,14 +8,16 @@ import { useLiveCatalog } from '../hooks/useLiveCatalog';
 import { formatLiveOfferingPrice } from '../lib/money';
 import { MaskRevealImage } from '../components/motion/MaskRevealImage';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
+import { usePageMeta } from '../lib/seo';
 
 const CORRIDOR_AIRFIELDS = [
-  { code: 'VFA', name: 'Transcend Tours Hub Airport (VFA), Zimbabwe', note: 'Primary hub · ~25 min road transfer to town & lodges' },
+  { code: 'VFA', name: 'Victoria Falls International Airport (VFA), Zimbabwe', note: 'Primary hub · ~25 min road transfer to town & lodges' },
   { code: 'LVI', name: 'Harry Mwanga Nkumbula, Livingstone', note: 'Cross-border gateway · Bridge & customs assistance' },
   { code: 'BBK', name: 'Kasane Airport, Botswana', note: 'Chobe confluence · Kazungula road corridor transfers' },
 ];
 
 export function TransportPage() {
+  usePageMeta({ title: 'Victoria Falls Airport Transfers & Transport', description: 'Private transfers from Victoria Falls (VFA), Livingstone (LVI) and Kasane (BBK) airports, plus transport between lodges, jetties and park gates.', path: '/transport' });
   const { transportBySlug } = useLiveCatalog();
   return (
     <div>

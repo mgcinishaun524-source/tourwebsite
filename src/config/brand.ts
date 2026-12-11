@@ -9,10 +9,10 @@ export const BRAND_CONFIG = {
     'Private journeys, Zambezi river voyages, aerial flights, and verified sanctuary stays curated from the edge of Mosi-oa-Tunya.',
   developedBy: 'SNIPPETX',
   location: {
-    city: 'Transcend Tours',
+    city: 'Victoria Falls',
     country: 'Zimbabwe',
     region: 'Southern Africa',
-    addressPlaceholder: '[Registered Street Address Pending Confirmation], Transcend Tours, Zimbabwe',
+    addressPlaceholder: '[Registered Street Address Pending Confirmation], Victoria Falls, Zimbabwe',
     coordinatesLabel: '17°55′28″S · 25°51′24″E',
   },
   contact: {

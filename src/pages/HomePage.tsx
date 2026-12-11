@@ -9,7 +9,6 @@ import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
 import { GlassButton } from '../components/GlassButton';
 import { ImageGallery } from '../components/ImageGallery';
 import { ResilientImage } from '../components/ResilientImage';
-import { TestimonialSection } from '../components/TestimonialSection';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { GreatFallsChapter } from '../components/home/GreatFallsChapter';
 import { ZambeziHorizontalChapter } from '../components/home/ZambeziHorizontalChapter';
@@ -17,19 +16,20 @@ import { IntoTheWildSplitChapter } from '../components/home/IntoTheWildSplitChap
 import { ExperienceDiscoveryShowcase } from '../components/home/ExperienceDiscoveryShowcase';
 import { AccommodationLookbook } from '../components/home/AccommodationLookbook';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
+import { usePageMeta } from '../lib/seo';
 
 const HERO_SLIDES = [
   {
-    id: 'transcend-tours',
+    id: 'victoria-falls',
     eyebrow: BRAND_CONFIG.tagline.toUpperCase(),
-    title: 'Transcend Tours',
-    shortLabel: 'Transcend Tours',
+    title: 'Victoria Falls',
+    shortLabel: 'Victoria Falls',
     useLogoFont: true,
     titleClass: 'font-logo text-[13.5vw] sm:text-[12vw] lg:text-[10.4vw] leading-[0.96] tracking-[0.02em]',
     caption:
-      'Transcend Tours is not simply somewhere you visit. It’s somewhere you experience — curated from Mosi-oa-Tunya.',
+      'Victoria Falls is not simply somewhere you visit. It’s somewhere you experience — curated from Mosi-oa-Tunya.',
     image: IMAGE_ASSETS.heroFalls,
-    alt: 'Transcend Tours golden hour vista with rising mist over the Zambezi gorge',
+    alt: 'Victoria Falls golden hour vista with rising mist over the Zambezi gorge',
     ctaLabel: 'Explore Experiences',
     ctaTo: '/experiences',
   },
@@ -66,12 +66,12 @@ const HERO_SLIDES = [
 const FEATURED_GALLERY = [
   {
     src: IMAGE_ASSETS.heroFalls,
-    alt: 'Golden-hour panorama of Transcend Tours mist plume and gorge',
+    alt: 'Golden-hour panorama of Victoria Falls mist plume and gorge',
     caption: 'Mosi-oa-Tunya — First light rising above the rainforest rim.',
   },
   {
     src: IMAGE_ASSETS.helicopterFlight,
-    alt: 'Helicopter flight soaring above Transcend Tours rainbow mist',
+    alt: 'Helicopter flight soaring above Victoria Falls rainbow mist',
     caption: 'Flight of Angels — Aerial sweep above the Batoka Gorge.',
   },
   {
@@ -92,6 +92,7 @@ const FEATURED_GALLERY = [
 ];
 
 export function HomePage() {
+  usePageMeta({ title: 'Victoria Falls Tours, Safaris & Experiences', description: 'Plan Victoria Falls helicopter flights, Zambezi sunset cruises, rainforest walks, Batoka Gorge rafting and Zambezi National Park safaris with Transcend Tours, Zimbabwe.', path: '/' });
   const heroBgRef = useRef<HTMLDivElement>(null);
   const heroSectionRef = useRef<HTMLElement>(null);
   const heroContentRef = useRef<HTMLDivElement>(null);
@@ -230,7 +231,7 @@ export function HomePage() {
       {/* SECTION A — THE ARRIVAL */}
       <section
         ref={heroSectionRef}
-        aria-label="Chapter One: Arrival at Transcend Tours"
+        aria-label="Chapter One: Arrival at Victoria Falls"
         className="relative h-screen min-h-[680px] flex flex-col justify-between pt-28 sm:pt-32 pb-8 sm:pb-12 bg-[#0D0E0E] text-[#FFFFFF] overflow-hidden"
       >
         <div className="absolute inset-0 overflow-hidden">
@@ -345,7 +346,7 @@ export function HomePage() {
             <span className="uppercase tracking-[0.18em] text-[#244B3A] font-medium">
               Direct Itinerary Brief
             </span>
-            <span>{BRAND_CONFIG.location.coordinatesLabel} · Transcend Tours, Zimbabwe</span>
+            <span>{BRAND_CONFIG.location.coordinatesLabel} · Victoria Falls, Zimbabwe</span>
           </div>
           <BookingBar variant="section" />
         </div>
@@ -373,15 +374,15 @@ export function HomePage() {
             variant="broadsheet"
             eyebrow="Visual Monograph"
             title="Light, Mist & River Horizon"
-            subtitle="Open any numbered plate to inspect high-resolution photography across Transcend Tours, Batoka Gorge, and the Upper Zambezi."
+            subtitle="Open any numbered plate to inspect high-resolution photography across Victoria Falls, Batoka Gorge, and the Upper Zambezi."
           />
           <ImageGallery images={FEATURED_GALLERY} columns={3} />
         </div>
       </section>
 
-      {/* SECTION G — YOUR JOURNEY STARTS HERE (Correspondence Reader + Broadsheet Dispatches + Closing Takeover) */}
+      {/* SECTION G — YOUR JOURNEY STARTS HERE (Broadsheet Dispatches + Closing Takeover) */}
       <div aria-label="Chapter Seven: Your Journey Starts Here">
-        <TestimonialSection />
+        {/* Testimonials removed until real, verified guest reviews exist. Re-add <TestimonialSection /> with genuine quotes. */}
 
         {/* Horizontal Periodical Dispatches (Eliminates repetitive 1+2 card grids) */}
         <section className="py-20 lg:py-28 bg-[#FFFFFF] border-t border-[#E7E4DA]">
@@ -469,7 +470,7 @@ export function HomePage() {
               <div ref={closingBgRef} className="w-full h-full will-change-transform">
                 <ResilientImage
                   src={IMAGE_ASSETS.luxuryLodge}
-                  alt="Luxury Transcend Tours riverside lodge terrace illuminated at twilight"
+                  alt="Luxury Victoria Falls riverside lodge terrace illuminated at twilight"
                   className="w-full h-full"
                 />
               </div>
@@ -488,7 +489,7 @@ export function HomePage() {
                   <SplitTextReveal
                     as="h2"
                     mode="words"
-                    text="Transcend Tours awaits when you are ready."
+                    text="Victoria Falls awaits when you are ready."
                     className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-normal leading-tight text-[#F6F4ED]"
                   />
                   <p className="text-sm sm:text-base text-[#F6F4ED]/85 leading-relaxed">

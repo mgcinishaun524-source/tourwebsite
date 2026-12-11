@@ -9,6 +9,7 @@ import { ScrollToTop } from './components/ScrollToTop';
 import { EmptyState } from './components/EmptyState';
 import { AuthProvider } from './context/AuthContext';
 import { HomePage } from './pages/HomePage';
+import { usePageMeta } from './lib/seo';
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ExperiencesPage = lazy(() =>
@@ -80,6 +81,7 @@ function RouteLoadingFallback() {
 }
 
 function NotFoundPage() {
+  usePageMeta({ title: 'Page Not Found', noindex: true });
   return (
     <div className="pt-36 pb-24 px-6 bg-[#F6F4ED] min-h-[70vh]">
       <EmptyState

@@ -12,6 +12,7 @@ import { WhatsAppButton } from '../components/WhatsAppButton';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
 import { apiFetch } from '../lib/apiClient';
 import { formatMinorCurrency, formatPackagePrice } from '../lib/money';
+import { usePageMeta, touristTripJsonLd, breadcrumbJsonLd } from '../lib/seo';
 
 interface LivePackage {
   slug: string;
@@ -43,6 +44,17 @@ export function PackageDetailPage() {
     ...staticPkg,
     duration: live?.duration_label || staticPkg.duration,
   } : undefined;
+
+  usePageMeta(pkg ? {
+    title: `${pkg.name} (${pkg.duration})`,
+    description: pkg.overview,
+    path: `/packages/${pkg.slug}`,
+    image: pkg.image,
+    jsonLd: [
+      touristTripJsonLd({ name: pkg.name, description: pkg.overview, path: `/packages/${pkg.slug}`, image: pkg.image }),
+      breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Packages', path: '/packages' }, { name: pkg.name, path: `/packages/${pkg.slug}` }]),
+    ],
+  } : { title: 'Package Not Found', noindex: true });
 
   if (!pkg) {
     return (

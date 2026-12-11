@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { apiFetch } from '../lib/apiClient';
 import { formatMinorCurrency } from '../lib/money';
 import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
+import { usePageMeta } from '../lib/seo';
 
 interface ConfigStatusResponse {
   legalEntity: string;
@@ -80,6 +81,7 @@ interface AdminOverviewResponse {
 }
 
 export function AdminPortalPage() {
+  usePageMeta({ title: 'Admin', path: '/portal/admin', noindex: true });
   const { session, accessToken, userContext } = useAuth();
   const [configStatus, setConfigStatus] = useState<ConfigStatusResponse | null>(null);
   const [overview, setOverview] = useState<AdminOverviewResponse | null>(null);

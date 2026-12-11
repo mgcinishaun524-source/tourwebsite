@@ -61,7 +61,7 @@ const DEFAULT_ITEMS: ThreeDCarouselItem[] = [
     title: 'Flight of Angels',
     category: 'Scenic Flights',
     image: IMAGE_ASSETS.helicopterFlight,
-    alt: 'Helicopter soaring over Transcend Tours waterfall mist',
+    alt: 'Helicopter soaring over Victoria Falls waterfall mist',
     href: '/experiences/helicopter-flight-over-victoria-falls',
   },
   {
@@ -89,14 +89,14 @@ const DEFAULT_ITEMS: ThreeDCarouselItem[] = [
     title: 'Rainforest Canopy Walk',
     category: 'Nature & Rainforest',
     image: IMAGE_ASSETS.rainforestWalk,
-    alt: 'Sunbeams through Transcend Tours rainforest canopy',
+    alt: 'Sunbeams through Victoria Falls rainforest canopy',
     href: '/experiences/guided-rainforest-falls-walk',
   },
   {
     title: 'Livingstone Island Rim',
     category: 'Guided Tours',
     image: IMAGE_ASSETS.livingstoneIsland,
-    alt: 'Basalt rim overlooking Transcend Tours cascade',
+    alt: 'Basalt rim overlooking Victoria Falls cascade',
     href: '/experiences/livingstone-island-rim-discovery',
   },
   {
@@ -110,7 +110,7 @@ const DEFAULT_ITEMS: ThreeDCarouselItem[] = [
     title: 'Mosi-oa-Tunya Horizon',
     category: 'Destination',
     image: IMAGE_ASSETS.heroFalls,
-    alt: 'Transcend Tours main waterfall golden hour vista',
+    alt: 'Victoria Falls main waterfall golden hour vista',
     href: '/destinations/victoria-falls',
   },
   {

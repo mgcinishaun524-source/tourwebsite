@@ -7,10 +7,22 @@ import { GlassButton } from '../components/GlassButton';
 import { RelatedContent } from '../components/RelatedContent';
 import { MaskRevealImage } from '../components/motion/MaskRevealImage';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
+import { usePageMeta, articleJsonLd, breadcrumbJsonLd } from '../lib/seo';
 
 export function JournalDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const article = JOURNAL_ARTICLES.find((a) => a.slug === slug);
+
+  usePageMeta(article ? {
+    title: article.title,
+    description: article.excerpt,
+    path: `/journal/${article.slug}`,
+    image: article.image,
+    jsonLd: [
+      articleJsonLd({ headline: article.title, description: article.excerpt, path: `/journal/${article.slug}`, image: article.image }),
+      breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Journal', path: '/journal' }, { name: article.title, path: `/journal/${article.slug}` }]),
+    ],
+  } : { title: 'Article Not Found', noindex: true });
 
   if (!article) {
     return (

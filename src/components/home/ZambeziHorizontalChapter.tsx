@@ -21,7 +21,7 @@ interface ZambeziWheelLandmark extends WorksWheelItem {
 
 const ZAMBEZI_WHEEL_ITEMS: ZambeziWheelLandmark[] = [
   {
-    title: 'Transcend Tours',
+    title: 'Victoria Falls',
     image: IMAGE_ASSETS.heroFalls,
     href: '/destinations/victoria-falls',
   },

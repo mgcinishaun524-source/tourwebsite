@@ -6,6 +6,7 @@ import { apiFetch } from '../lib/apiClient';
 import { formatMinorCurrency } from '../lib/money';
 import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
 import { GlassButton } from '../components/GlassButton';
+import { usePageMeta } from '../lib/seo';
 
 interface CustomerBooking {
   id: string;
@@ -33,6 +34,7 @@ interface CustomerBooking {
 }
 
 export function CustomerPortalPage() {
+  usePageMeta({ title: 'Traveller Portal', path: '/portal/customer', noindex: true });
   const { session, accessToken, userContext } = useAuth();
   const [bookings, setBookings] = useState<CustomerBooking[]>([]);
   const [loading, setLoading] = useState(false);
@@ -171,7 +173,7 @@ export function CustomerPortalPage() {
                 <CalendarCheck2 className="w-6 h-6 text-[#244B3A]" />
                 <h3 className="font-serif text-xl text-[#102D25]">No Bookings Found</h3>
                 <p className="text-sm text-[#788078]">
-                  Browse Transcend Tours experiences or open Live Checkout to reserve verified availability.
+                  Browse Victoria Falls experiences or open Live Checkout to reserve verified availability.
                 </p>
               </div>
             ) : (

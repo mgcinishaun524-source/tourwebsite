@@ -8,8 +8,10 @@ import { GlassButton } from '../components/GlassButton';
 import { ResilientImage } from '../components/ResilientImage';
 import { MaskRevealImage } from '../components/motion/MaskRevealImage';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
+import { usePageMeta } from '../lib/seo';
 
 export function DestinationsPage() {
+  usePageMeta({ title: 'Destinations: Victoria Falls, the Zambezi & Beyond', description: 'Victoria Falls, the Upper and Lower Zambezi, Livingstone and Livingstone Island, nearby safari areas and wider Southern Africa extensions.', path: '/destinations' });
   const [primaryHub, ...otherTerritories] = DESTINATIONS;
 
   return (
@@ -31,13 +33,13 @@ export function DestinationsPage() {
                 as="h1"
                 mode="words"
                 trigger="mount"
-                text="Transcend Tours & The Zambezi Corridor"
+                text="Victoria Falls & The Zambezi Corridor"
                 className="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-normal leading-[1.06]"
               />
             </div>
             <div className="lg:col-span-4">
               <p className="text-sm sm:text-base text-[#F6F4ED]/80 leading-relaxed">
-                Discover Transcend Tours, the Upper and Lower Zambezi River, Livingstone, nearby safari territories, and optional regional connections subject to confirmed local partner operations.
+                Discover Victoria Falls, the Upper and Lower Zambezi River, Livingstone, nearby safari territories, and optional regional connections subject to confirmed local partner operations.
               </p>
             </div>
           </div>
@@ -175,7 +177,7 @@ export function DestinationsPage() {
           <div className="lg:col-span-4 aspect-[4/3] overflow-hidden border border-[#E7E4DA]">
             <ResilientImage
               src={IMAGE_ASSETS.livingstoneIsland}
-              alt="Aerial view of the basalt threshold of Transcend Tours"
+              alt="Aerial view of the basalt threshold of Victoria Falls"
               className="w-full h-full"
             />
           </div>

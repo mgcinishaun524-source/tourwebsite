@@ -14,8 +14,10 @@ import { SegmentedFilterTabs } from '../components/SegmentedFilterTabs';
 import { MaskRevealImage } from '../components/motion/MaskRevealImage';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
 import { useFlipFilter } from '../hooks/useFlipFilter';
+import { usePageMeta } from '../lib/seo';
 
 export function JournalPage() {
+  usePageMeta({ title: 'Victoria Falls Travel Guides', description: 'Guides to visiting Victoria Falls: when to go, high and low water seasons, cross-border planning, the rainforest and local craft traditions.', path: '/journal' });
   const [selectedCategory, setSelectedCategory] = useState<'All' | JournalCategory>('All');
   const { containerRef, captureFlipState } = useFlipFilter(selectedCategory);
 

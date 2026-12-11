@@ -13,6 +13,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { GlassButton } from '../components/GlassButton';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
+import { usePageMeta } from '../lib/seo';
 
 const STEP_LABELS = [
   'Destination',
@@ -45,6 +46,7 @@ interface TripEnquiryData {
 }
 
 export function BookTripPage() {
+  usePageMeta({ title: 'Plan Your Victoria Falls Trip', description: 'Tell us your dates, group and interests and we will put together a Victoria Falls itinerary.', path: '/book' });
   const [searchParams] = useSearchParams();
   const shouldReduceMotion = useReducedMotion();
   const [step, setStep] = useState(1);
@@ -182,7 +184,7 @@ export function BookTripPage() {
                 as="h1"
                 mode="words"
                 trigger="mount"
-                text="Design Your Transcend Tours Journey"
+                text="Design Your Victoria Falls Journey"
                 className="font-serif text-4xl sm:text-5xl font-normal leading-[1.08]"
               />
             </div>
@@ -854,7 +856,7 @@ export function BookTripPage() {
                 <WhatsAppButton
                   variant="glass"
                   className="w-full"
-                  message={`Hello, I am planning a Transcend Tours trip to ${form.destination} (${form.experienceOrPackage}).`}
+                  message={`Hello, I am planning a Victoria Falls trip to ${form.destination} (${form.experienceOrPackage}).`}
                 />
               </aside>
             </div>

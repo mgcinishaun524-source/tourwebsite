@@ -2,9 +2,10 @@ import { IMAGE_ASSETS } from '../config/brand';
 
 /**
  * Bookable tours, taken from the previous booking site (tour names, durations,
- * operating days and euro prices) and the "Authentic Safaris with Local Guides"
- * brief. Prices are as last published there: confirm current rates before
- * relying on them, and update this file when they change.
+ * operating days and prices) and the "Authentic Safaris with Local Guides"
+ * brief. Prices are in US dollars, converted from the old site's euro prices
+ * at €1 = $1.156 (11 Dec 2026) and rounded to the nearest $5. Confirm them
+ * before relying on them, and update this file when they change.
  */
 
 export type TourCategory =
@@ -34,8 +35,8 @@ export interface Tour {
   duration: string | null;
   /** e.g. "Daily", "Tuesdays & Fridays". Null when not stated. */
   days: string | null;
-  /** Price in euros as published on the previous site. Null = price on request. */
-  priceEur: number | null;
+  /** Price in US dollars. Null = price on request. */
+  priceUsd: number | null;
   summary: string;
   /** One of the signature experiences named in the company brief. */
   signature?: boolean;
@@ -64,7 +65,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: '3 hours',
     days: 'Daily',
-    priceEur: 95,
+    priceUsd: 110,
     summary: 'Our core safari: an open 4x4 game drive in Zambezi National Park with a local guide, minutes from town. Morning or afternoon.',
     signature: true,
     ...SAFARI,
@@ -75,7 +76,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: '2 hours',
     days: 'Daily',
-    priceEur: 85,
+    priceUsd: 100,
     summary: 'Our signature night drive. The roof opens and the African sky becomes part of the safari.',
     signature: true,
     ...SAFARI,
@@ -86,7 +87,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: '4 hours',
     days: 'Daily',
-    priceEur: 85,
+    priceUsd: 100,
     summary: 'An afternoon drive that runs into sunset, as the bush comes alive.',
     ...SAFARI,
   },
@@ -96,7 +97,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: '3 hours',
     days: 'Daily',
-    priceEur: 95,
+    priceUsd: 110,
     summary: 'A sunset game drive in the Chamabondo area of Zambezi National Park.',
     ...SAFARI,
   },
@@ -106,7 +107,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: 'Full day',
     days: 'Daily',
-    priceEur: 135,
+    priceUsd: 155,
     summary: 'A game drive with a traditional Zimbabwean braai in the bush.',
     signature: true,
     ...CAMP,
@@ -117,7 +118,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: '3 hours',
     days: 'Daily',
-    priceEur: 149,
+    priceUsd: 170,
     summary: 'A game drive with high tea served out in the wild.',
     signature: true,
     ...TERRACE,
@@ -128,7 +129,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: null,
     days: null,
-    priceEur: null,
+    priceUsd: null,
     summary: 'A game drive with a gin and tonic out in the bush. Ask us for times and rates.',
     signature: true,
     ...SUNDOWN,
@@ -139,7 +140,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: '4 hours',
     days: 'Daily',
-    priceEur: 95,
+    priceUsd: 110,
     summary: 'A 4x4 safari combining vulture viewing with a visit to the giant baobabs.',
     signature: true,
     ...SAFARI,
@@ -150,7 +151,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: '2 hours',
     days: 'Daily',
-    priceEur: 85,
+    priceUsd: 100,
     summary: 'A short safari to the baobabs at the time of day you choose.',
     ...SAFARI,
   },
@@ -160,7 +161,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: '2 hours',
     days: 'Daily',
-    priceEur: 85,
+    priceUsd: 100,
     summary: 'Off-the-beaten-track routes in Zambezi National Park, combining a game drive with time on foot. Guided in English, German, French or Spanish.',
     ...SAFARI,
   },
@@ -170,7 +171,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: '15 hours',
     days: 'Daily',
-    priceEur: 225,
+    priceUsd: 260,
     summary: 'A full day in Zambezi National Park, from sunrise predator activity to a night drive under the stars.',
     ...SAFARI,
   },
@@ -180,7 +181,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: '15 hours',
     days: 'Daily',
-    priceEur: 249,
+    priceUsd: 290,
     summary: 'Our full sunrise-to-night safari day with extra inclusions. Ask us what is included.',
     ...SAFARI,
   },
@@ -190,7 +191,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: '3 hours',
     days: 'Daily',
-    priceEur: 55,
+    priceUsd: 65,
     summary: 'Our most affordable 3-hour game drive in Zambezi National Park.',
     ...SAFARI,
   },
@@ -200,7 +201,7 @@ export const TOURS: Tour[] = [
     category: 'Zambezi National Park Safaris',
     duration: 'Varies',
     days: 'Daily',
-    priceEur: 61,
+    priceUsd: 70,
     summary: 'Local special: a morning or afternoon game drive at a reduced rate. Ask us whether you qualify.',
     ...SAFARI,
   },
@@ -212,7 +213,7 @@ export const TOURS: Tour[] = [
     category: 'Victoria Falls & Town',
     duration: 'Varies',
     days: 'Daily',
-    priceEur: 29,
+    priceUsd: 35,
     summary: 'A guided walk through the rainforest along the Falls, with a local guide who knows the best viewpoints.',
     ...FALLS,
   },
@@ -222,7 +223,7 @@ export const TOURS: Tour[] = [
     category: 'Victoria Falls & Town',
     duration: '1.5 hours',
     days: 'Daily',
-    priceEur: 29,
+    priceUsd: 35,
     summary: 'On foot to the historic Victoria Falls Bridge and views of the Falls.',
     ...FALLS,
   },
@@ -232,7 +233,7 @@ export const TOURS: Tour[] = [
     category: 'Victoria Falls & Town',
     duration: '1¼ hours',
     days: 'Daily',
-    priceEur: 29,
+    priceUsd: 35,
     summary: 'A short guided walk around Victoria Falls town.',
     ...FALLS,
   },
@@ -242,7 +243,7 @@ export const TOURS: Tour[] = [
     category: 'Victoria Falls & Town',
     duration: null,
     days: 'Daily',
-    priceEur: 65,
+    priceUsd: 75,
     summary: 'See Victoria Falls town by 4x4, with guided walks through the local markets.',
     signature: true,
     ...FALLS,
@@ -253,7 +254,7 @@ export const TOURS: Tour[] = [
     category: 'Victoria Falls & Town',
     duration: '3 hours',
     days: null,
-    priceEur: 45,
+    priceUsd: 50,
     summary: 'A non-profit visit to a homestead village in Monde, run with the local community.',
     ...VILLAGE,
   },
@@ -265,7 +266,7 @@ export const TOURS: Tour[] = [
     category: 'River & Sky',
     duration: '2 hours',
     days: 'Daily',
-    priceEur: 65,
+    priceUsd: 75,
     summary: 'A two-hour sunset cruise on the Upper Zambezi above the Falls.',
     ...RIVER,
   },
@@ -275,7 +276,7 @@ export const TOURS: Tour[] = [
     category: 'River & Sky',
     duration: 'Varies',
     days: 'Daily',
-    priceEur: 90,
+    priceUsd: 105,
     summary: 'An upgraded version of our sunset cruise. Ask us what is included.',
     ...RIVER,
   },
@@ -285,7 +286,7 @@ export const TOURS: Tour[] = [
     category: 'River & Sky',
     duration: 'Varies',
     days: 'Daily',
-    priceEur: 191,
+    priceUsd: 220,
     summary: 'See the full width of the Falls and the gorges from the air, with a guaranteed window seat.',
     ...HELI,
   },
@@ -297,7 +298,7 @@ export const TOURS: Tour[] = [
     category: 'Chobe & Botswana',
     duration: '11 hours',
     days: 'Daily',
-    priceEur: 175,
+    priceUsd: 200,
     summary: 'A small-group day trip from Victoria Falls across the border to Chobe National Park in Botswana.',
     ...CHOBE,
   },
@@ -307,7 +308,7 @@ export const TOURS: Tour[] = [
     category: 'Chobe & Botswana',
     duration: '10 hours',
     days: 'Daily',
-    priceEur: 195,
+    priceUsd: 225,
     summary: 'Choose a Chobe game drive or river safari, then visit the Kazungula area, where four countries almost meet.',
     ...CHOBE,
   },
@@ -317,7 +318,7 @@ export const TOURS: Tour[] = [
     category: 'Chobe & Botswana',
     duration: '14½ hours',
     days: 'Daily',
-    priceEur: 275,
+    priceUsd: 320,
     summary: 'A longer day in Chobe for more time with the wildlife.',
     ...CHOBE,
   },
@@ -327,7 +328,7 @@ export const TOURS: Tour[] = [
     category: 'Chobe & Botswana',
     duration: '4 hours',
     days: 'Tuesdays & Fridays',
-    priceEur: 125,
+    priceUsd: 145,
     summary: 'A shorter Chobe safari by vehicle or boat.',
     ...CHOBE,
   },
@@ -337,7 +338,7 @@ export const TOURS: Tour[] = [
     category: 'Chobe & Botswana',
     duration: '2 days, 1 night',
     days: 'Daily',
-    priceEur: 555,
+    priceUsd: 640,
     summary: 'Two days of safari in Chobe with a night in a lodge.',
     ...CHOBE,
   },
@@ -347,7 +348,7 @@ export const TOURS: Tour[] = [
     category: 'Chobe & Botswana',
     duration: '2 days, 1 night',
     days: 'Daily',
-    priceEur: 395,
+    priceUsd: 455,
     summary: 'Two days in Chobe with a night under canvas in the bush.',
     ...CHOBE,
   },
@@ -357,7 +358,7 @@ export const TOURS: Tour[] = [
     category: 'Chobe & Botswana',
     duration: '10 hours',
     days: null,
-    priceEur: 279,
+    priceUsd: 325,
     summary: 'A day in the Okavango Delta by mokoro (traditional dugout canoe), departing from Maun.',
     ...CHOBE,
   },
@@ -367,7 +368,7 @@ export const TOURS: Tour[] = [
     category: 'Chobe & Botswana',
     duration: 'Overnight',
     days: null,
-    priceEur: 425,
+    priceUsd: 490,
     summary: 'Mokoro safari in the Okavango Delta with a night of wild camping. Currently on request.',
     onRequest: true,
     ...CHOBE,
@@ -380,7 +381,7 @@ export const TOURS: Tour[] = [
     category: 'Hwange & Beyond',
     duration: 'Full day',
     days: 'Daily',
-    priceEur: 269,
+    priceUsd: 310,
     summary: "A day in Hwange, Zimbabwe's largest national park.",
     ...SAFARI,
   },
@@ -390,7 +391,7 @@ export const TOURS: Tour[] = [
     category: 'Hwange & Beyond',
     duration: 'Multi-day',
     days: null,
-    priceEur: null,
+    priceUsd: null,
     summary: 'Several days of safari and camping in Hwange, planned around your dates.',
     ...SAFARI,
   },
@@ -400,7 +401,7 @@ export const TOURS: Tour[] = [
     category: 'Hwange & Beyond',
     duration: '10 hours',
     days: null,
-    priceEur: 120,
+    priceUsd: 140,
     summary: 'Staying in Kasane? We bring you across to see the Falls and add a 4x4 safari in Victoria Falls.',
     ...FALLS,
   },
@@ -412,7 +413,7 @@ export const TOURS: Tour[] = [
     category: 'Wildlife Encounters',
     duration: null,
     days: null,
-    priceEur: null,
+    priceUsd: null,
     summary: 'A rare chance to track white rhinos on foot, with a professional guide and an armed ranger.',
     signature: true,
     ...SAFARI,
@@ -423,7 +424,7 @@ export const TOURS: Tour[] = [
     category: 'Wildlife Encounters',
     duration: null,
     days: null,
-    priceEur: 155,
+    priceUsd: 180,
     summary: 'Ask us for details of this experience.',
     ...SAFARI,
   },
@@ -433,7 +434,7 @@ export const TOURS: Tour[] = [
     category: 'Wildlife Encounters',
     duration: null,
     days: null,
-    priceEur: 150,
+    priceUsd: 175,
     summary: 'Ask us for details of this experience.',
     ...SAFARI,
   },
@@ -445,7 +446,7 @@ export const TOURS: Tour[] = [
     category: 'Airport & Border Transfers',
     duration: '30 minutes',
     days: 'Daily',
-    priceEur: 19,
+    priceUsd: 20,
     summary: 'Transfer between Victoria Falls International Airport (VFA) and your accommodation.',
     ...TRANSFER,
   },
@@ -455,7 +456,7 @@ export const TOURS: Tour[] = [
     category: 'Airport & Border Transfers',
     duration: '1 hour',
     days: 'Daily',
-    priceEur: 45,
+    priceUsd: 50,
     summary: 'Road transfer between Victoria Falls and Kasane or the Kazungula border.',
     ...TRANSFER,
   },
@@ -463,14 +464,18 @@ export const TOURS: Tour[] = [
 
 export const SIGNATURE_TOURS = TOURS.filter((t) => t.signature);
 
-export function formatTourPrice(tour: Pick<Tour, 'priceEur' | 'onRequest'>): string {
-  if (tour.priceEur == null) return 'Price on request';
-  return `€${tour.priceEur}`;
+export function formatTourPrice(tour: Pick<Tour, 'priceUsd' | 'onRequest'>): string {
+  if (tour.priceUsd == null) return 'Price on request';
+  return `US$${tour.priceUsd}`;
 }
 
 export function lowestPrice(category: TourCategory): number | null {
-  const prices = TOURS.filter((t) => t.category === category && t.priceEur != null).map(
-    (t) => t.priceEur as number,
+  const prices = TOURS.filter((t) => t.category === category && t.priceUsd != null).map(
+    (t) => t.priceUsd as number,
   );
   return prices.length ? Math.min(...prices) : null;
+}
+
+export function tourPrice(slug: string): number | null {
+  return TOURS.find((t) => t.slug === slug)?.priceUsd ?? null;
 }

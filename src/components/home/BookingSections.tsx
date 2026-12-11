@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Users, BadgeCheck, Languages, Star } from 'lucide-react';
 import { IMAGE_ASSETS } from '../../config/brand';
-import { SIGNATURE_TOURS, TOURS, lowestPrice } from '../../data/tours';
+import { SIGNATURE_TOURS, TOURS, lowestPrice, tourPrice } from '../../data/tours';
 import { EditorialSectionHeader } from '../EditorialSectionHeader';
 import { GlassButton } from '../GlassButton';
 import { ResilientImage } from '../ResilientImage';
@@ -72,7 +72,7 @@ const BEYOND = [
     name: 'Hwange National Park',
     text: "Zimbabwe's largest national park. Come for the day, or spend a few nights camping.",
     category: 'Hwange & Beyond',
-    from: 269,
+    from: tourPrice('hwange-day-trip'),
     image: IMAGE_ASSETS.safariWildlife,
     alt: 'Elephants walking through savannah grass',
   },
@@ -80,7 +80,7 @@ const BEYOND = [
     name: 'Okavango Delta',
     text: 'Glide through the Delta in a mokoro, a traditional dugout canoe, on a day trip from Maun.',
     category: 'Chobe & Botswana',
-    from: 279,
+    from: tourPrice('okavango-delta-mokoro-day-trip-maun'),
     image: IMAGE_ASSETS.safariCamp,
     alt: 'Tented safari camp',
   },
@@ -115,7 +115,7 @@ export function BeyondVictoriaFalls() {
                 <h3 className="font-serif text-2xl leading-snug">{item.name}</h3>
                 <p className="text-sm text-[#F6F4ED]/80 leading-relaxed">{item.text}</p>
                 <p className="flex items-center justify-between pt-2 text-sm">
-                  {item.from != null && <span className="text-[#D9C397]">From €{item.from}</span>}
+                  {item.from != null && <span className="text-[#D9C397]">From US${item.from}</span>}
                   <span className="inline-flex items-center gap-1.5 text-[#F6F4ED]">
                     View trips
                     <ArrowRight className="w-4 h-4 stroke-[1.5] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

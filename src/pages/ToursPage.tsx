@@ -139,7 +139,7 @@ export function ToursPage() {
           </div>
 
           <p className="mt-10 text-xs text-[#788078] max-w-3xl leading-relaxed">
-            Prices are in euros. We confirm the exact price, what's included, pick-up time and
+            Prices are in US dollars. We confirm the exact price, what's included, pick-up time and
             availability when you enquire. Park fees and border visas may be extra, depending on the tour.
           </p>
         </div>

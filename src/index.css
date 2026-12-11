@@ -224,3 +224,64 @@
     will-change: auto;
   }
 }
+
+/* ── Drifting spray over the Victoria Falls hero (FallsMist.tsx) ───────────── */
+.falls-mist {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+/* Same box as the photo's object-cover crop, so % positions match the photo. */
+.falls-mist__frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, calc(100cqh * var(--ar)));
+  height: max(100cqh, calc(100cqw / var(--ar)));
+  transform: translate(-50%, -50%);
+}
+.falls-mist__plume {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  filter: blur(6px) brightness(1.12);
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(34% 46% at 40% 26%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(34% 46% at 40% 26%, #000 30%, transparent 75%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: falls-plume 16s ease-in-out infinite;
+}
+.falls-mist__plume--b {
+  animation-delay: -8s;
+}
+@keyframes falls-plume {
+  0%   { transform: translate3d(0, 2%, 0) scale(1);       opacity: 0; }
+  25%  { opacity: 0.55; }
+  60%  { opacity: 0.42; }
+  100% { transform: translate3d(-2%, -10%, 0) scale(1.08); opacity: 0; }
+}
+.falls-mist__puff {
+  position: absolute;
+  aspect-ratio: 1 / 1.15;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 244, 232, 0.55), rgba(255, 238, 220, 0.18) 55%, transparent);
+  filter: blur(14px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+  animation-name: falls-puff;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+@keyframes falls-puff {
+  0%   { transform: translate(-50%, -30%) scale(0.7); opacity: 0; }
+  30%  { opacity: 0.85; }
+  100% { transform: translate(-58%, -120%) scale(1.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .falls-mist { display: none; }
+}

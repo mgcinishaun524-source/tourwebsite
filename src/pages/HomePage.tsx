@@ -17,6 +17,7 @@ import {
   TrustStrip,
 } from '../components/home/BookingSections';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
+import { FallsMist } from '../components/motion/FallsMist';
 import { usePageMeta } from '../lib/seo';
 
 const HERO_SLIDES = [
@@ -223,6 +224,9 @@ export function HomePage() {
                     className="w-full h-full"
                     priority
                   />
+                )}
+                {idx === heroSlideIdx && slide.id === 'transcend-tours' && (
+                  <FallsMist src={slide.image} aspect={1376 / 768} />
                 )}
               </div>
             ))}

@@ -11,6 +11,7 @@ import { DESTINATIONS, EXPERIENCES, JOURNAL_ARTICLES, PACKAGES } from './src/dat
 const STATIC_PATHS = [
   '/',
   '/about',
+  '/tours',
   '/experiences',
   '/packages',
   '/destinations',

@@ -18,6 +18,7 @@ const ExperiencesPage = lazy(() =>
 const ExperienceDetailPage = lazy(() =>
   import('./pages/ExperienceDetailPage').then((m) => ({ default: m.ExperienceDetailPage })),
 );
+const ToursPage = lazy(() => import('./pages/ToursPage').then((m) => ({ default: m.ToursPage })));
 const PackagesPage = lazy(() =>
   import('./pages/PackagesPage').then((m) => ({ default: m.PackagesPage })),
 );
@@ -111,6 +112,7 @@ export default function App() {
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/experiences" element={<ExperiencesPage />} />
                     <Route path="/experiences/:slug" element={<ExperienceDetailPage />} />
+                    <Route path="/tours" element={<ToursPage />} />
                     <Route path="/packages" element={<PackagesPage />} />
                     <Route path="/packages/:slug" element={<PackageDetailPage />} />
                     <Route path="/destinations" element={<DestinationsPage />} />

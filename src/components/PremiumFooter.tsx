@@ -35,6 +35,11 @@ export function PremiumFooter() {
             </h3>
             <ul className="space-y-2.5 text-sm text-[#F6F4ED]/80">
               <li>
+                <Link to="/tours" className="hover:text-[#D9C397] transition-colors">
+                  Tours &amp; Prices
+                </Link>
+              </li>
+              <li>
                 <Link to="/experiences" className="hover:text-[#D9C397] transition-colors">
                   Experiences
                 </Link>

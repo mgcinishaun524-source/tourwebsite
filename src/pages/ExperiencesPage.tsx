@@ -69,8 +69,11 @@ export function ExperiencesPage() {
             <p className="text-base sm:text-lg text-[#F6F4ED]/80 leading-relaxed max-w-xl">
               Explore guided rainforest walks, scenic helicopter sweeps, Zambezi river voyages, white-water expeditions, wildlife safaris, and cultural encounters.
             </p>
-            <div className="pt-2 border-t border-[#FFFFFF]/12 text-xs text-[#D9C397]/85">
-              Indicative durations and seasonal notes below are placeholders confirmed upon enquiry.
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <GlassButton to="/tours" variant="ivory">
+                <span>See all tours &amp; prices</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
+              </GlassButton>
             </div>
           </div>
 

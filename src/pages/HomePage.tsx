@@ -21,10 +21,10 @@ import { usePageMeta } from '../lib/seo';
 
 const HERO_SLIDES = [
   {
-    id: 'victoria-falls',
+    id: 'transcend-tours',
     eyebrow: 'SMALL-GROUP SAFARIS · VICTORIA FALLS, ZIMBABWE',
-    title: 'Victoria Falls',
-    shortLabel: 'Victoria Falls',
+    title: 'Transcend Tours',
+    shortLabel: 'Transcend Tours',
     useLogoFont: true,
     titleClass: 'font-logo text-[13.5vw] sm:text-[12vw] lg:text-[10.4vw] leading-[0.96] tracking-[0.02em]',
     caption:

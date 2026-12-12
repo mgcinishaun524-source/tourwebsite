@@ -14,6 +14,7 @@ import { SplitTextReveal } from '../components/motion/SplitTextReveal';
 import { useFlipFilter } from '../hooks/useFlipFilter';
 import { apiFetch } from '../lib/apiClient';
 import { formatPackagePrice } from '../lib/money';
+import { usePageMeta } from '../lib/seo';
 
 interface LivePackage {
   slug: string;
@@ -38,6 +39,7 @@ const PACKAGE_CATEGORIES: PackageCategory[] = [
 ];
 
 export function PackagesPage() {
+  usePageMeta({ title: 'Victoria Falls Holiday Packages', description: 'Multi-day Victoria Falls packages combining the Falls, the Zambezi and nearby safari parks, adjustable for couples, families and small groups.', path: '/packages' });
   const [selectedCategory, setSelectedCategory] = useState<'All' | PackageCategory>('All');
   const [livePackages, setLivePackages] = useState<LivePackage[]>([]);
 
@@ -223,7 +225,7 @@ export function PackagesPage() {
           ) : (
             <EmptyState
               title="No packages match this category"
-              description="Reset the filter to explore all curated Transcend Tours travel packages."
+              description="Reset the filter to explore all curated Victoria Falls travel packages."
               onReset={() => handleCategoryChange('All')}
             />
           )}

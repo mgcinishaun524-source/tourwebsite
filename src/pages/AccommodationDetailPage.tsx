@@ -12,11 +12,21 @@ import { WhatsAppButton } from '../components/WhatsAppButton';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
 import { useLiveCatalog } from '../hooks/useLiveCatalog';
 import { formatLiveOfferingPrice } from '../lib/money';
+import { usePageMeta } from '../lib/seo';
 
 export function AccommodationDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const item = ACCOMMODATIONS.find((a) => a.slug === slug);
   const { accommodationsBySlug } = useLiveCatalog();
+
+  // Sample/demonstration properties stay out of search results until real partner lodges are listed.
+  usePageMeta(item ? {
+    title: item.name,
+    description: item.description,
+    path: `/accommodation/${item.slug}`,
+    image: item.image,
+    noindex: true,
+  } : { title: 'Accommodation Not Found', noindex: true });
 
   if (!item) {
     return (

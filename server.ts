@@ -45,7 +45,7 @@ async function startServer() {
 
   httpServer.listen(port, '0.0.0.0', () => {
     console.log(
-      `TRANSCED TOURS (PRIVATE) LIMITED server listening on http://0.0.0.0:${port} (${isProduction ? 'production' : 'development'})`,
+      `TRANSCEND TOURS (PRIVATE) LIMITED server listening on http://0.0.0.0:${port} (${isProduction ? 'production' : 'development'})`,
     );
   });
 }

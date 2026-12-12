@@ -7,91 +7,66 @@ import { gsap, MOTION_EASE, prefersReducedMotion } from '../motion/gsapConfig';
 import { BookingBar } from '../components/BookingBar';
 import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
 import { GlassButton } from '../components/GlassButton';
-import { ImageGallery } from '../components/ImageGallery';
 import { ResilientImage } from '../components/ResilientImage';
-import { TestimonialSection } from '../components/TestimonialSection';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { GreatFallsChapter } from '../components/home/GreatFallsChapter';
-import { ZambeziHorizontalChapter } from '../components/home/ZambeziHorizontalChapter';
-import { IntoTheWildSplitChapter } from '../components/home/IntoTheWildSplitChapter';
-import { ExperienceDiscoveryShowcase } from '../components/home/ExperienceDiscoveryShowcase';
-import { AccommodationLookbook } from '../components/home/AccommodationLookbook';
+import {
+  BeyondVictoriaFalls,
+  HowBookingWorks,
+  SignatureTours,
+  TrustStrip,
+} from '../components/home/BookingSections';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
+import { FallsMist } from '../components/motion/FallsMist';
+import { usePageMeta } from '../lib/seo';
 
 const HERO_SLIDES = [
   {
     id: 'transcend-tours',
-    eyebrow: BRAND_CONFIG.tagline.toUpperCase(),
+    eyebrow: 'SMALL-GROUP SAFARIS · VICTORIA FALLS, ZIMBABWE',
     title: 'Transcend Tours',
     shortLabel: 'Transcend Tours',
     useLogoFont: true,
     titleClass: 'font-logo text-[13.5vw] sm:text-[12vw] lg:text-[10.4vw] leading-[0.96] tracking-[0.02em]',
     caption:
-      'Transcend Tours is not simply somewhere you visit. It’s somewhere you experience — curated from Mosi-oa-Tunya.',
+      'No buses, no crowds. Private and small-group 4x4 safaris with local guides in Zambezi National Park, Chobe and beyond.',
     image: IMAGE_ASSETS.heroFalls,
-    alt: 'Transcend Tours golden hour vista with rising mist over the Zambezi gorge',
-    ctaLabel: 'Explore Experiences',
-    ctaTo: '/experiences',
+    alt: 'Victoria Falls at golden hour with mist rising over the Zambezi gorge',
+    ctaLabel: 'See tours & prices',
+    ctaTo: '/tours',
   },
   {
-    id: 'africa',
-    eyebrow: 'ZAMBEZI NATIONAL PARK · WILDLIFE CORRIDOR',
-    title: 'Africa',
-    shortLabel: 'Africa',
+    id: 'moonlight',
+    eyebrow: 'OUR SIGNATURE NIGHT DRIVE',
+    title: 'After Dark',
+    shortLabel: 'Moonlight Safari',
     useLogoFont: true,
-    titleClass: 'font-logo text-[15.5vw] sm:text-[13.5vw] lg:text-[11.2vw] leading-[0.96] tracking-[0.02em]',
+    titleClass: 'font-logo text-[14vw] sm:text-[12.5vw] lg:text-[10.8vw] leading-[0.96] tracking-[0.02em]',
     caption:
-      'Dawn and dusk elephant herds moving silently across golden savannah grasslands.',
+      'On our Moonlight & Stargazing Safari the roof opens and the night sky over Zambezi National Park becomes part of the drive.',
     image: IMAGE_ASSETS.safariWildlife,
-    alt: 'Herd of wild African elephants walking across golden savannah grass at dusk',
-    ctaLabel: 'Explore Safaris',
-    ctaTo: '/experiences?category=Safari+Adventures',
+    alt: 'Elephants crossing savannah grass at dusk in Zambezi National Park',
+    ctaLabel: 'Book the moonlight safari',
+    ctaTo: '/tours?category=Zambezi+National+Park+Safaris#moonlight-stargazing-safari',
   },
   {
-    id: 'zambezi',
-    eyebrow: 'UPPER & LOWER BASIN · ZIMBABWE',
-    title: 'Zambezi',
-    shortLabel: 'Zambezi',
+    id: 'chobe',
+    eyebrow: 'BEYOND THE FALLS · BOTSWANA',
+    title: 'Chobe',
+    shortLabel: 'Chobe',
     useLogoFont: true,
     titleClass: 'font-logo text-[15.5vw] sm:text-[13.5vw] lg:text-[11.2vw] leading-[0.96] tracking-[0.02em]',
     caption:
-      'Glass-calm timber voyages above the cataracts and basalt rapids inside Batoka Gorge.',
+      'Day trips, express safaris and overnights in Chobe National Park, just across the border from Victoria Falls.',
     image: IMAGE_ASSETS.zambeziCruise,
-    alt: 'Timber riverboat cruising Upper Zambezi channels at sunset',
-    ctaLabel: 'Explore Destinations',
-    ctaTo: '/destinations',
+    alt: 'Safari boat on the river at sunset',
+    ctaLabel: 'See Chobe trips',
+    ctaTo: '/tours?category=Chobe+%26+Botswana',
   },
 ] as const;
 
-const FEATURED_GALLERY = [
-  {
-    src: IMAGE_ASSETS.heroFalls,
-    alt: 'Golden-hour panorama of Transcend Tours mist plume and gorge',
-    caption: 'Mosi-oa-Tunya — First light rising above the rainforest rim.',
-  },
-  {
-    src: IMAGE_ASSETS.helicopterFlight,
-    alt: 'Helicopter flight soaring above Transcend Tours rainbow mist',
-    caption: 'Flight of Angels — Aerial sweep above the Batoka Gorge.',
-  },
-  {
-    src: IMAGE_ASSETS.zambeziCruise,
-    alt: 'Timber riverboat cruising Upper Zambezi at sunset',
-    caption: 'Upper Zambezi — Tranquil river channels above the cataracts.',
-  },
-  {
-    src: IMAGE_ASSETS.safariWildlife,
-    alt: 'Elephants crossing golden savannah grass in Zambezi National Park',
-    caption: 'Zambezi National Park — Breeding herds at dusk.',
-  },
-  {
-    src: IMAGE_ASSETS.luxuryLodge,
-    alt: 'Luxury timber lodge terrace overlooking the Zambezi River at twilight',
-    caption: 'Riverfront Sanctuary — Twilight hospitality along the water.',
-  },
-];
-
 export function HomePage() {
+  usePageMeta({ title: 'Victoria Falls Tours, Safaris & Experiences', description: 'Small-group and private 4x4 safaris in Victoria Falls with local guides: Zambezi National Park game drives, moonlight safaris, Chobe day trips, Falls tours and sunset cruises. Book direct.', path: '/' });
   const heroBgRef = useRef<HTMLDivElement>(null);
   const heroSectionRef = useRef<HTMLElement>(null);
   const heroContentRef = useRef<HTMLDivElement>(null);
@@ -230,7 +205,7 @@ export function HomePage() {
       {/* SECTION A — THE ARRIVAL */}
       <section
         ref={heroSectionRef}
-        aria-label="Chapter One: Arrival at Transcend Tours"
+        aria-label="Chapter One: Arrival at Victoria Falls"
         className="relative h-screen min-h-[680px] flex flex-col justify-between pt-28 sm:pt-32 pb-8 sm:pb-12 bg-[#0D0E0E] text-[#FFFFFF] overflow-hidden"
       >
         <div className="absolute inset-0 overflow-hidden">
@@ -249,6 +224,9 @@ export function HomePage() {
                     className="w-full h-full"
                     priority
                   />
+                )}
+                {idx === heroSlideIdx && slide.id === 'transcend-tours' && (
+                  <FallsMist src={slide.image} aspect={1376 / 768} />
                 )}
               </div>
             ))}
@@ -343,45 +321,28 @@ export function HomePage() {
         <div className="mx-auto max-w-[1380px] px-6 sm:px-10 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#788078] px-1">
             <span className="uppercase tracking-[0.18em] text-[#244B3A] font-medium">
-              Direct Itinerary Brief
+              Check availability
             </span>
-            <span>{BRAND_CONFIG.location.coordinatesLabel} · Transcend Tours, Zimbabwe</span>
+            <span>{BRAND_CONFIG.location.coordinatesLabel} · Victoria Falls, Zimbabwe</span>
           </div>
           <BookingBar variant="section" />
         </div>
       </div>
 
-      {/* SECTION B — THE GREAT FALLS (Zoom-Through Rainforest Portal) */}
+      <TrustStrip />
+
+      <SignatureTours />
+
+      {/* Why travel with us (Zoom-Through Rainforest Portal) */}
       <GreatFallsChapter />
 
-      {/* SECTION C — FOLLOW THE ZAMBEZI (Horizontal River Corridor + Breach into Wild) */}
-      <ZambeziHorizontalChapter />
+      <BeyondVictoriaFalls />
 
-      {/* SECTION D — INTO THE WILD (Luxury Magazine Spread + Package Itinerary Dossier) */}
-      <IntoTheWildSplitChapter />
+      <HowBookingWorks />
 
-      {/* SECTION E — FIND YOUR ADVENTURE (Interactive Experience Stage) */}
-      <ExperienceDiscoveryShowcase />
-
-      {/* SECTION F — ACCOMMODATION (Architectural Sanctuary Lookbook) */}
-      <AccommodationLookbook />
-
-      {/* MONOGRAPH PHOTOGRAPHY EXHIBITION */}
-      <section aria-label="Visual Monograph" className="py-20 lg:py-24 bg-[#FFFFFF] border-b border-[#E7E4DA]">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 space-y-12">
-          <EditorialSectionHeader
-            variant="broadsheet"
-            eyebrow="Visual Monograph"
-            title="Light, Mist & River Horizon"
-            subtitle="Open any numbered plate to inspect high-resolution photography across Transcend Tours, Batoka Gorge, and the Upper Zambezi."
-          />
-          <ImageGallery images={FEATURED_GALLERY} columns={3} />
-        </div>
-      </section>
-
-      {/* SECTION G — YOUR JOURNEY STARTS HERE (Correspondence Reader + Broadsheet Dispatches + Closing Takeover) */}
-      <div aria-label="Chapter Seven: Your Journey Starts Here">
-        <TestimonialSection />
+      {/* Travel guides + closing call to action */}
+      <div aria-label="Travel guides and booking">
+        {/* Testimonials removed until real, verified guest reviews exist. Re-add <TestimonialSection /> with genuine quotes. */}
 
         {/* Horizontal Periodical Dispatches (Eliminates repetitive 1+2 card grids) */}
         <section className="py-20 lg:py-28 bg-[#FFFFFF] border-t border-[#E7E4DA]">
@@ -390,10 +351,10 @@ export function HomePage() {
               <EditorialSectionHeader
                 eyebrow="Field Notes & Essays"
                 title="From the Transcend Tours Journal"
-                subtitle="Seasonal water guides, planning considerations, and cultural perspectives written for thoughtful travellers."
+                subtitle="When to visit, high and low water, crossing into Zambia and Botswana, and other things worth knowing before you go."
               />
               <GlassButton to="/journal" variant="ivory">
-                <span>Read All Dispatches</span>
+                <span>Read the travel guides</span>
                 <ArrowRight className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
               </GlassButton>
             </div>
@@ -468,8 +429,8 @@ export function HomePage() {
             <div className="absolute inset-0 overflow-hidden">
               <div ref={closingBgRef} className="w-full h-full will-change-transform">
                 <ResilientImage
-                  src={IMAGE_ASSETS.luxuryLodge}
-                  alt="Luxury Transcend Tours riverside lodge terrace illuminated at twilight"
+                  src={IMAGE_ASSETS.helicopterFlight}
+                  alt="Helicopter flying over the spray of Victoria Falls"
                   className="w-full h-full"
                 />
               </div>
@@ -483,24 +444,24 @@ export function HomePage() {
               <div className="glass-forest p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
                 <div className="max-w-xl space-y-4">
                   <span className="block text-xs uppercase tracking-[0.22em] text-[#D9C397]">
-                    Section 07 · Your Journey Starts Here
+                    Ready when you are
                   </span>
                   <SplitTextReveal
                     as="h2"
                     mode="words"
-                    text="Transcend Tours awaits when you are ready."
+                    text="Got your dates? Let's plan your safari."
                     className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-normal leading-tight text-[#F6F4ED]"
                   />
                   <p className="text-sm sm:text-base text-[#F6F4ED]/85 leading-relaxed">
-                    Submit a structured ten-step travel brief or begin a conversation directly with our planning desk.
+                    Send us a WhatsApp, or fill in a short trip form, and we'll come back to you with options and prices.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                   <GlassButton to="/book" variant="ivory">
-                    <span>Plan Your Trip</span>
+                    <span>Plan my trip</span>
                     <ArrowRight className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
                   </GlassButton>
-                  <WhatsAppButton variant="glass" />
+                  <WhatsAppButton variant="glass" label="Message us on WhatsApp" />
                 </div>
               </div>
             </div>

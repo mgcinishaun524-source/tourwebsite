@@ -16,6 +16,7 @@ const DISCOVER_SUBLINKS = [
 ];
 
 const PRIMARY_LINKS = [
+  { label: 'Tours & Prices', to: '/tours' },
   { label: 'Experiences', to: '/experiences' },
   { label: 'Packages', to: '/packages' },
   { label: 'Destinations', to: '/destinations' },

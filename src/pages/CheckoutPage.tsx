@@ -6,6 +6,7 @@ import { ApiError, apiFetch } from '../lib/apiClient';
 import { formatMinorCurrency } from '../lib/money';
 import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
 import { GlassButton } from '../components/GlassButton';
+import { usePageMeta } from '../lib/seo';
 
 interface AvailabilitySlot {
   id: string;
@@ -89,6 +90,7 @@ interface ReservedBooking {
 }
 
 export function CheckoutPage() {
+  usePageMeta({ title: 'Checkout', path: '/checkout', noindex: true });
   const { accessToken, session } = useAuth();
   const [searchParams] = useSearchParams();
   const returnMerchantRef = searchParams.get('merchantReference');

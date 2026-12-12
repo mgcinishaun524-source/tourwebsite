@@ -6,6 +6,7 @@ import { GlassButton } from '../components/GlassButton';
 import { Reveal } from '../components/Reveal';
 import { MaskRevealImage } from '../components/motion/MaskRevealImage';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
+import { usePageMeta } from '../lib/seo';
 
 const VALUES = [
   {
@@ -18,7 +19,7 @@ const VALUES = [
     index: '02',
     title: 'Hospitality Grounded in Place',
     description:
-      'Every journey is curated from Transcend Tours outward—respecting local rhythms, quiet natural hours, and authentic Zimbabwean warmth.',
+      'Every journey is curated from Victoria Falls outward—respecting local rhythms, quiet natural hours, and authentic Zimbabwean warmth.',
   },
   {
     index: '03',
@@ -35,6 +36,7 @@ const VALUES = [
 ];
 
 export function AboutPage() {
+  usePageMeta({ title: 'About Us', description: 'Transcend Tours plans small-group and private trips in Victoria Falls and along the Zambezi, working with local guides and community partners in Zimbabwe.', path: '/about' });
   return (
     <div>
       {/* Light Ivory Broadsheet Masthead (Distinct editorial monograph opening) */}
@@ -51,7 +53,7 @@ export function AboutPage() {
                   as="h1"
                   mode="words"
                   trigger="mount"
-                  text="Transcend Tours is not simply somewhere you visit. It’s somewhere you experience."
+                  text="Victoria Falls is not simply somewhere you visit. It’s somewhere you experience."
                   className="font-serif text-4xl sm:text-5xl lg:text-[3.8rem] font-normal leading-[1.08] text-[#102D25]"
                 />
               </div>
@@ -67,7 +69,7 @@ export function AboutPage() {
             <div className="lg:col-span-9 aspect-[21/10] overflow-hidden border border-[#E7E4DA] bg-[#102D25]">
               <MaskRevealImage
                 src={IMAGE_ASSETS.rainforestWalk}
-                alt="Sunbeams filtering through lush Transcend Tours rainforest canopy"
+                alt="Sunbeams filtering through lush Victoria Falls rainforest canopy"
                 variant="curtain"
                 priority
                 className="w-full h-full"
@@ -110,7 +112,7 @@ export function AboutPage() {
               />
               <div className="space-y-5 text-base sm:text-[1.05rem] text-[#26342D] leading-[1.85] max-w-prose">
                 <p className="first-letter:text-5xl first-letter:font-serif first-letter:text-[#102D25] first-letter:float-left first-letter:mr-3 first-letter:mt-1">
-                  [Company Founding Story Placeholder] — Established to serve travellers seeking considered, personal access to Transcend Tours and the Zambezi basin, our team focuses on crafting tailored itineraries rather than standardised group tours.
+                  [Company Founding Story Placeholder] — Established to serve travellers seeking considered, personal access to Victoria Falls and the Zambezi basin, our team focuses on crafting tailored itineraries rather than standardised group tours.
                 </p>
                 <p className="text-[#788078]">
                   [Verified History &amp; Leadership Bio Placeholder] — Final founding year, registered trading entity name, and leadership biographies will be inserted here once supplied by the client. No unverified corporate milestones or external awards are published prior to verification.
@@ -132,7 +134,7 @@ export function AboutPage() {
               Thoughtful journeys rooted in local integrity.
             </h2>
             <p className="text-sm sm:text-base text-[#788078] leading-relaxed max-w-lg">
-              [Mission Statement Placeholder] — To design memorable, logistically effortless travel experiences with Transcend Tours and surrounding safari territories through transparent communication, bespoke curation, and genuine hospitality.
+              [Mission Statement Placeholder] — To design memorable, logistically effortless travel experiences with Victoria Falls and surrounding safari territories through transparent communication, bespoke curation, and genuine hospitality.
             </p>
           </div>
 
@@ -144,7 +146,7 @@ export function AboutPage() {
               A trusted benchmark for Zimbabwean luxury travel.
             </h2>
             <p className="text-sm sm:text-base text-[#788078] leading-relaxed max-w-lg">
-              [Vision Statement Placeholder] — To represent Transcend Tours on the international stage with refined editorial standards, meaningful community engagement, and lasting respect for the natural heritage of Southern Africa.
+              [Vision Statement Placeholder] — To represent Victoria Falls on the international stage with refined editorial standards, meaningful community engagement, and lasting respect for the natural heritage of Southern Africa.
             </p>
           </div>
         </div>

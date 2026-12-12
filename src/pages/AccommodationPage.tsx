@@ -18,8 +18,10 @@ import { SplitTextReveal } from '../components/motion/SplitTextReveal';
 import { useFlipFilter } from '../hooks/useFlipFilter';
 import { useLiveCatalog } from '../hooks/useLiveCatalog';
 import { formatLiveOfferingPrice } from '../lib/money';
+import { usePageMeta } from '../lib/seo';
 
 export function AccommodationPage() {
+  usePageMeta({ title: 'Where to Stay in Victoria Falls', description: 'Lodges, tented camps and riverside stays around Victoria Falls and the Zambezi.', path: '/accommodation' });
   const [selectedType, setSelectedType] = useState<'All' | AccommodationCategory>('All');
   const { containerRef, captureFlipState } = useFlipFilter(selectedType);
   const { accommodationsBySlug } = useLiveCatalog();
@@ -59,7 +61,7 @@ export function AccommodationPage() {
                 className="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-normal leading-[1.08]"
               />
               <p className="text-base text-[#788078] leading-relaxed max-w-xl">
-                Explore architectural accommodation tiers across Transcend Tours and the Zambezi riverbank. All listings below serve as clearly labelled demonstration samples pending confirmed hospitality partner agreements.
+                Explore architectural accommodation tiers across Victoria Falls and the Zambezi riverbank. All listings below serve as clearly labelled demonstration samples pending confirmed hospitality partner agreements.
               </p>
             </div>
 

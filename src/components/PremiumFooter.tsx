@@ -35,6 +35,11 @@ export function PremiumFooter() {
             </h3>
             <ul className="space-y-2.5 text-sm text-[#F6F4ED]/80">
               <li>
+                <Link to="/tours" className="hover:text-[#D9C397] transition-colors">
+                  Tours &amp; Prices
+                </Link>
+              </li>
+              <li>
                 <Link to="/experiences" className="hover:text-[#D9C397] transition-colors">
                   Experiences
                 </Link>
@@ -122,7 +127,14 @@ export function PremiumFooter() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-3.5 h-3.5 text-[#D9C397] shrink-0 stroke-[1.5]" aria-hidden="true" />
-                <span>{BRAND_CONFIG.contact.phonePlaceholder}</span>
+                <a
+                  href={`https://wa.me/${BRAND_CONFIG.contact.whatsappNumberPlaceholder}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#D9C397] transition-colors"
+                >
+                  WhatsApp {BRAND_CONFIG.contact.whatsappDisplayPlaceholder}
+                </a>
               </div>
             </div>
           </div>

@@ -279,7 +279,7 @@ export function GreatFallsChapter() {
         <div className="border-b border-[#E7E4DA] pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end overflow-x-clip">
           <div className="lg:col-span-4 space-y-2">
             <span className="block text-xs uppercase tracking-[0.22em] text-[#244B3A] font-semibold">
-              Chapter 02 · The Great Falls
+              Victoria Falls · Zimbabwe
             </span>
             <p className="text-xs text-[#788078] max-w-xs leading-relaxed">
               1,708 metres across · 108 metres deep · Rising spray visible thirty kilometres away.
@@ -310,7 +310,7 @@ export function GreatFallsChapter() {
             <div ref={takeoverImgRef} className="w-full h-full will-change-transform">
               <ResilientImage
                 src={IMAGE_ASSETS.rainforestWalk}
-                alt="Sunbeams slanting through lush Transcend Tours rainforest path"
+                alt="Sunbeams slanting through lush Victoria Falls rainforest path"
                 className="w-full h-full"
               />
             </div>
@@ -331,12 +331,12 @@ export function GreatFallsChapter() {
               className="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 lg:bottom-14 lg:left-14 sm:right-auto max-w-lg glass-forest p-6 sm:p-8 text-[#F6F4ED] will-change-transform"
             >
               <span className="block text-[11px] uppercase tracking-[0.22em] text-[#D9C397] mb-2">
-                Rainforest Rim · Zimbabwe
+                Start at the Falls
               </span>
               <SplitTextReveal
                 as="h2"
                 mode="words"
-                text="Where River Mist Meets Measured Hospitality"
+                text="Then head into the bush with people who know it"
                 className="font-serif text-2xl sm:text-3xl leading-snug text-[#F6F4ED]"
               />
             </div>
@@ -355,17 +355,17 @@ export function GreatFallsChapter() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               <div className="lg:col-span-6 space-y-6">
                 <EditorialSectionHeader
-                  eyebrow="Central Philosophy"
-                  title="Transcend Tours is not simply somewhere you visit. It's somewhere you experience."
-                  subtitle="Rather than rushing between viewpoints, we shape calm journeys connecting aerial panoramas, Upper Zambezi river hours, and sanctuary stays calibrated to your pace."
+                  eyebrow="Why travel with us"
+                  title="Safaris done the way guiding has always been done here"
+                  subtitle="We keep groups small, so you travel like a friend of ours rather than one of thirty on a bus. Every tour is run by us or by a small circle of Victoria Falls safari companies we know and trust. Go out at sunrise for the predators, take a slow afternoon in the bush, or ask for the routes most visitors never see."
                 />
                 <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <GlassButton to="/about" variant="forest">
-                    <span>Our Philosophy</span>
+                  <GlassButton to="/tours" variant="forest">
+                    <span>See tours &amp; prices</span>
                     <ArrowRight className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
                   </GlassButton>
-                  <GlassButton to="/transport" variant="ivory">
-                    <span>Transfers &amp; Mobility</span>
+                  <GlassButton to="/about" variant="ivory">
+                    <span>About us</span>
                   </GlassButton>
                 </div>
               </div>
@@ -376,20 +376,20 @@ export function GreatFallsChapter() {
                   <div ref={innerInsetPhotoRef} className="w-full h-full will-change-transform">
                     <ResilientImage
                       src={IMAGE_ASSETS.livingstoneIsland}
-                      alt="Basalt rim overlooking Transcend Tours cascade"
+                      alt="Basalt rim overlooking Victoria Falls cascade"
                       className="w-full h-full"
                     />
                   </div>
                 </div>
                 <div className="sm:col-span-5 pt-4 border-t border-[#102D25]/25 space-y-3">
                   <span className="block text-[11px] uppercase tracking-[0.2em] text-[#244B3A] font-semibold">
-                    Local Context
+                    How we work
                   </span>
                   <p className="font-serif italic text-lg text-[#102D25] leading-snug">
-                    “Every hour transforms the light, mist, and thunder along the basalt rim.”
+                    &ldquo;We don't run 30-seat buses or mass tours. More time in the bush, less time in logistics.&rdquo;
                   </p>
                   <p className="text-xs text-[#788078] leading-relaxed">
-                    Private guiding, vetted transfers, and seasonal planning matched to exact water levels.
+                    Licensed local team in Victoria Falls. Help in English, German, Spanish and French, from your first message.
                   </p>
                 </div>
               </div>

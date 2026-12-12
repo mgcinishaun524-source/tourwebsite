@@ -10,10 +10,22 @@ import { useLiveCatalog } from '../hooks/useLiveCatalog';
 import { formatLiveOfferingPrice } from '../lib/money';
 import { CinematicHeroMedia } from '../components/motion/CinematicHeroMedia';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
+import { usePageMeta, touristDestinationJsonLd, breadcrumbJsonLd } from '../lib/seo';
 
 export function DestinationDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const destination = DESTINATIONS.find((d) => d.slug === slug);
+
+  usePageMeta(destination ? {
+    title: destination.name,
+    description: destination.shortIntro,
+    path: `/destinations/${destination.slug}`,
+    image: destination.image,
+    jsonLd: [
+      touristDestinationJsonLd({ name: destination.name, description: destination.shortIntro, path: `/destinations/${destination.slug}`, image: destination.image }),
+      breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Destinations', path: '/destinations' }, { name: destination.name, path: `/destinations/${destination.slug}` }]),
+    ],
+  } : { title: 'Destination Not Found', noindex: true });
 
   if (!destination) {
     return (

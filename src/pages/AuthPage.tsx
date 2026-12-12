@@ -5,10 +5,12 @@ import { useAuth } from '../context/AuthContext';
 import { getSupabaseBrowserClient } from '../lib/supabaseClient';
 import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
 import { GlassButton } from '../components/GlassButton';
+import { usePageMeta } from '../lib/seo';
 
 type AuthMode = 'signin' | 'signup' | 'reset';
 
 export function AuthPage() {
+  usePageMeta({ title: 'Sign In', path: '/auth', noindex: true });
   const { configured, session, userContext, refreshUserContext, signOut } = useAuth();
   const [mode, setMode] = useState<AuthMode>('signin');
   const [email, setEmail] = useState('');
@@ -154,7 +156,7 @@ export function AuthPage() {
         <EditorialSectionHeader
           eyebrow="Transcend Tours · Account & Access"
           title="Marketplace Authentication & Security"
-          subtitle="Sign in to book verified Transcend Tours itineraries, onboard as an approved tourism supplier, or access finance and operations portals."
+          subtitle="Sign in to book verified Victoria Falls itineraries, onboard as an approved tourism supplier, or access finance and operations portals."
         />
 
         {!configured && (

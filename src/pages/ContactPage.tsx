@@ -7,6 +7,7 @@ import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
+import { usePageMeta, faqJsonLd } from '../lib/seo';
 
 const FAQS = [
   {
@@ -18,8 +19,8 @@ const FAQS = [
     a: 'Yes. Every published package serves as a flexible sample framework and can be adjusted for solo travellers, couples, private families, or small groups.',
   },
   {
-    q: 'When is the best season to visit Transcend Tours?',
-    a: 'Transcend Tours journeys are rewarding year-round. High-water months (typically February to May) deliver dramatic spray and full-width thunder, whereas lower-water months (August to November) offer clearest views of the rock face and seasonal gorge activities.',
+    q: 'When is the best season to visit Victoria Falls?',
+    a: 'Victoria Falls journeys are rewarding year-round. High-water months (typically February to May) deliver dramatic spray and full-width thunder, whereas lower-water months (August to November) offer clearest views of the rock face and seasonal gorge activities.',
   },
   {
     q: 'Where will final contact details and company registration information appear?',
@@ -28,6 +29,7 @@ const FAQS = [
 ];
 
 export function ContactPage() {
+  usePageMeta({ title: 'Contact Us', description: 'Ask Transcend Tours about Victoria Falls trips, activities, transfers and packages.', path: '/contact', jsonLd: faqJsonLd(FAQS) });
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const shouldReduceMotion = useReducedMotion();
 
@@ -83,10 +85,15 @@ export function ContactPage() {
               <div className="py-4 flex items-start gap-3.5">
                 <Phone className="w-4 h-4 text-[#244B3A] shrink-0 mt-1 stroke-[1.5]" aria-hidden="true" />
                 <div>
-                  <p className="text-xs uppercase tracking-[0.14em] text-[#788078]">Telephone</p>
-                  <p className="text-[#102D25] font-medium mt-0.5">
-                    {BRAND_CONFIG.contact.phonePlaceholder}
-                  </p>
+                  <p className="text-xs uppercase tracking-[0.14em] text-[#788078]">WhatsApp</p>
+                  <a
+                    href={`https://wa.me/${BRAND_CONFIG.contact.whatsappNumberPlaceholder}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-[#102D25] font-medium mt-0.5 hover:text-[#244B3A] underline-offset-4 hover:underline"
+                  >
+                    {BRAND_CONFIG.contact.whatsappDisplayPlaceholder}
+                  </a>
                 </div>
               </div>
 
@@ -126,7 +133,7 @@ export function ContactPage() {
           <div className="lg:col-span-7">
             <EnquiryForm
               contextTitle="General & Itinerary Enquiry"
-              subjectPlaceholder="e.g., 4-night Transcend Tours trip in September"
+              subjectPlaceholder="e.g., 4-night Victoria Falls trip in September"
               submitLabel="Send Message"
             />
           </div>

@@ -12,18 +12,30 @@ import { CinematicHeroMedia } from '../components/motion/CinematicHeroMedia';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
 import { useLiveCatalog } from '../hooks/useLiveCatalog';
 import { formatLiveOfferingPrice } from '../lib/money';
+import { usePageMeta, touristTripJsonLd, breadcrumbJsonLd } from '../lib/seo';
 
 export function ExperienceDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const experience = EXPERIENCES.find((item) => item.slug === slug);
   const { experiencesBySlug } = useLiveCatalog();
 
+  usePageMeta(experience ? {
+    title: experience.name,
+    description: experience.shortDescription,
+    path: `/experiences/${experience.slug}`,
+    image: experience.image,
+    jsonLd: [
+      touristTripJsonLd({ name: experience.name, description: experience.shortDescription, path: `/experiences/${experience.slug}`, image: experience.image, touristType: experience.category }),
+      breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Experiences', path: '/experiences' }, { name: experience.name, path: `/experiences/${experience.slug}` }]),
+    ],
+  } : { title: 'Experience Not Found', noindex: true });
+
   if (!experience) {
     return (
       <div className="pt-36 pb-24 px-6 bg-[#F6F4ED] min-h-[70vh]">
         <EmptyState
           title="Experience Not Found"
-          description="The requested Transcend Tours experience could not be located. Return to our curated catalogue to browse available excursions."
+          description="The requested Victoria Falls experience could not be located. Return to our curated catalogue to browse available excursions."
           actionLabel="View All Experiences"
           actionTo="/experiences"
         />

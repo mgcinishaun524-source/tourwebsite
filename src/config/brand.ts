@@ -3,23 +3,24 @@ export const BRAND_CONFIG = {
   legalEntityName: 'TRANSCEND TOURS (PRIVATE) LIMITED',
   temporaryBrandNotice:
     'Company registration number, tax number, registered street address, and verified support phone/email remain unconfigured pending official corporate filings.',
-  tagline: 'Discover Africa. Experience Wonder.',
+  tagline: 'Small groups. Local guides. The real Africa.',
   heroHeadline: 'Come for the wonder. Stay for the feeling.',
   heroIntro:
-    'Private journeys, Zambezi river voyages, aerial flights, and verified sanctuary stays curated from the edge of Mosi-oa-Tunya.',
+    'Private and small-group safaris from Victoria Falls into Zambezi National Park, Chobe and Hwange, run by a licensed local team.',
   developedBy: 'SNIPPETX',
   location: {
-    city: 'Transcend Tours',
+    city: 'Victoria Falls',
     country: 'Zimbabwe',
     region: 'Southern Africa',
-    addressPlaceholder: '[Registered Street Address Pending Confirmation], Transcend Tours, Zimbabwe',
+    addressPlaceholder: '[Registered Street Address Pending Confirmation], Victoria Falls, Zimbabwe',
     coordinatesLabel: '17°55′28″S · 25°51′24″E',
   },
   contact: {
     emailPlaceholder: '[Support Email Pending Configuration]',
     phonePlaceholder: '[Support Telephone Pending Configuration]',
-    whatsappNumberPlaceholder: '263000000000',
-    whatsappDisplayPlaceholder: '[WhatsApp Concierge Pending Configuration]',
+    // Digits only, international format, no '+' (used in wa.me links).
+    whatsappNumberPlaceholder: '263779560809',
+    whatsappDisplayPlaceholder: '+263 77 956 0809',
     officeHoursPlaceholder: 'Monday – Sunday · 07:30 – 18:30 CAT (Pending Confirmation)',
   },
   social: [

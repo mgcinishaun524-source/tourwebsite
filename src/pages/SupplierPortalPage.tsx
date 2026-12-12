@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { apiFetch } from '../lib/apiClient';
 import { formatMinorCurrency, parseMajorToMinor } from '../lib/money';
 import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
+import { usePageMeta } from '../lib/seo';
 
 interface SupplierOverview {
   supplier: {
@@ -50,6 +51,7 @@ interface EligibleCuratedEntry {
 }
 
 export function SupplierPortalPage() {
+  usePageMeta({ title: 'Supplier Console', path: '/portal/supplier', noindex: true });
   const { session, accessToken } = useAuth();
   const [data, setData] = useState<SupplierOverview | null>(null);
   const [financials, setFinancials] = useState<{

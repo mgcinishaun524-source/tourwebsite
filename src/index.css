@@ -321,6 +321,46 @@
   from { transform: translate3d(0, 0, 0); }
   to   { transform: translate3d(0, -420px, 0); }
 }
+/* Falling water over the curtain of the falls (mask set inline in FallsMist). */
+.falls-water {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.falls-water__sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-repeat: repeat;
+  will-change: transform;
+}
+.falls-water__sheet--a {
+  height: calc(100% + 360px);
+  background-size: 180px 360px;
+  opacity: 0.5;
+  animation: falls-water-a 1.6s linear infinite;
+}
+.falls-water__sheet--b {
+  height: calc(100% + 240px);
+  background-size: 140px 240px;
+  opacity: 0.35;
+  filter: blur(1px);
+  animation: falls-water-b 1.1s linear infinite;
+}
+@keyframes falls-water-a {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, 360px, 0); }
+}
+@keyframes falls-water-b {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, 240px, 0); }
+}
 @media (prefers-reduced-motion: reduce) {
   .falls-mist { display: none; }
 }

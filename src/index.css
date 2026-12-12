@@ -282,6 +282,45 @@
   30%  { opacity: 0.85; }
   100% { transform: translate(-58%, -120%) scale(1.5); opacity: 0; }
 }
+/* Rolling cloud texture, confined to the spray plume by a static mask. */
+.falls-mist__clouds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(30% 50% at 40% 24%, #000 20%, rgba(0, 0, 0, 0.55) 48%, transparent 74%);
+  mask-image: radial-gradient(30% 50% at 40% 24%, #000 20%, rgba(0, 0, 0, 0.55) 48%, transparent 74%);
+}
+.falls-mist__cloud {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  top: 0;
+  background-repeat: repeat;
+  will-change: transform;
+}
+.falls-mist__cloud--a {
+  height: calc(100% + 640px);
+  background-size: 640px 640px;
+  filter: blur(5px);
+  opacity: 0.85;
+  animation: falls-cloud-a 26s linear infinite;
+}
+.falls-mist__cloud--b {
+  height: calc(100% + 420px);
+  background-size: 420px 420px;
+  filter: blur(3px);
+  opacity: 0.6;
+  animation: falls-cloud-b 15s linear infinite;
+}
+@keyframes falls-cloud-a {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -640px, 0); }
+}
+@keyframes falls-cloud-b {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -420px, 0); }
+}
 @media (prefers-reduced-motion: reduce) {
   .falls-mist { display: none; }
 }

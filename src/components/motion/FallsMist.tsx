@@ -3,8 +3,9 @@
  *
  * The layer copies the photo's own cover-crop (same aspect ratio, centred),
  * so the mist stays over the plume at any screen size. Two blurred copies of
- * the plume rise and fade out of phase, and soft haze puffs lift off the lip
- * of the falls. Only transform and opacity animate. Disabled for
+ * the plume rise and fade out of phase, two layers of a seamless cloud
+ * texture roll upwards through the spray, and soft haze puffs lift off the
+ * lip of the falls. Only transform and opacity animate. Disabled for
  * prefers-reduced-motion (see .falls-mist rules in index.css).
  */
 interface FallsMistProps {
@@ -23,11 +24,17 @@ const PUFFS = [
 ];
 
 export function FallsMist({ src, aspect }: FallsMistProps) {
+  // Seamless cloud texture kept beside the hero photo.
+  const texture = src.replace(/[^/]+$/, 'mist-texture.png');
   return (
     <div aria-hidden="true" className="falls-mist">
       <div className="falls-mist__frame" style={{ ['--ar' as string]: aspect }}>
         <div className="falls-mist__plume falls-mist__plume--a" style={{ backgroundImage: `url(${src})` }} />
         <div className="falls-mist__plume falls-mist__plume--b" style={{ backgroundImage: `url(${src})` }} />
+        <div className="falls-mist__clouds">
+          <i className="falls-mist__cloud falls-mist__cloud--a" style={{ backgroundImage: `url(${texture})` }} />
+          <i className="falls-mist__cloud falls-mist__cloud--b" style={{ backgroundImage: `url(${texture})` }} />
+        </div>
         {PUFFS.map((p, i) => (
           <span
             key={i}

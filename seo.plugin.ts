@@ -62,8 +62,18 @@ export function buildRobotsTxt(origin: string): string {
   ].join('\n');
 }
 
+/**
+ * Public origin for canonicals, sitemap and robots.txt:
+ * VITE_SITE_URL if set, else the production domain Vercel exposes to every
+ * build (VERCEL_PROJECT_PRODUCTION_URL), else APP_URL, else localhost.
+ */
+export function resolveSiteOrigin(env: Record<string, string>): string {
+  const vercel = env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : '';
+  return (env.VITE_SITE_URL || vercel || env.APP_URL || 'http://localhost:3000').replace(/\/$/, '');
+}
+
 export function seoFilesPlugin(env: Record<string, string>): Plugin {
-  const origin = (env.VITE_SITE_URL || env.APP_URL || 'http://localhost:3000').replace(/\/$/, '');
+  const origin = resolveSiteOrigin(env);
   return {
     name: 'transcend-seo-files',
     transformIndexHtml(html) {
@@ -73,7 +83,7 @@ export function seoFilesPlugin(env: Record<string, string>): Plugin {
       if (this.meta.watchMode) return;
       if (origin.includes('localhost')) {
         this.warn(
-          'VITE_SITE_URL is not set: sitemap.xml and robots.txt will point at localhost. Set it to the live domain before deploying.',
+          'No VITE_SITE_URL or Vercel production URL: sitemap.xml and robots.txt will point at localhost.',
         );
       }
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: buildSitemapXml(origin) });

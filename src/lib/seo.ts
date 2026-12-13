@@ -101,6 +101,7 @@ export function organizationJsonLd(): JsonLd {
     legalName: BRAND_CONFIG.legalEntityName,
     telephone: `+${BRAND_CONFIG.contact.whatsappNumberPlaceholder}`,
     url: `${SITE_URL}/`,
+    logo: absoluteUrl('/brand/transcend-tours-icon-512.png'),
     description: DEFAULT_DESCRIPTION,
     image: absoluteUrl(IMAGE_ASSETS.heroFalls),
     areaServed: [

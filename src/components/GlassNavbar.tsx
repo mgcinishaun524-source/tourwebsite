@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { BRAND_CONFIG } from '../config/brand';
 import { GlassButton } from './GlassButton';
 import { MobileNavigation } from './MobileNavigation';
+import { BrandLogo } from './BrandLogo';
 
 const DISCOVER_SUBLINKS = [
   { label: 'About Us', to: '/about', description: 'Our philosophy, values & destination approach' },
@@ -89,9 +90,10 @@ export function GlassNavbar() {
           {/* Zone 1: Single-element Brand Wordmark */}
           <Link
             to="/"
-            className="font-logo text-xl sm:text-2xl tracking-[0.03em] leading-none text-[#F6F4ED] hover:text-[#D9C397] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9C397] rounded-full px-1.5 py-0.5"
+            aria-label={`${BRAND_CONFIG.brandName} home`}
+            className="text-[#F6F4ED] hover:text-[#D9C397] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9C397] rounded-xl px-1 py-0.5"
           >
-            {BRAND_CONFIG.brandName}
+            <BrandLogo />
           </Link>
 
           {/* Zone 2: Primary Desktop Navigation */}

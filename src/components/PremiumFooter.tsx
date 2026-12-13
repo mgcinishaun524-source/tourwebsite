@@ -3,6 +3,7 @@ import { MapPin, Mail, Phone } from 'lucide-react';
 import { BRAND_CONFIG } from '../config/brand';
 import { NewsletterForm } from './NewsletterForm';
 import { WhatsAppButton } from './WhatsAppButton';
+import { BrandLogo } from './BrandLogo';
 
 export function PremiumFooter() {
   const year = new Date().getFullYear();
@@ -14,9 +15,10 @@ export function PremiumFooter() {
           <div className="lg:col-span-4 space-y-5">
             <Link
               to="/"
-              className="inline-block font-logo text-2xl sm:text-3xl tracking-[0.03em] leading-none text-[#F6F4ED] hover:text-[#D9C397] transition-colors"
+              aria-label={`${BRAND_CONFIG.brandName} home`}
+              className="inline-block text-[#F6F4ED] hover:text-[#D9C397] transition-colors"
             >
-              {BRAND_CONFIG.brandName}
+              <BrandLogo size="full" />
             </Link>
             <p className="text-sm text-[#D9C397] tracking-wide font-serif italic">
               {BRAND_CONFIG.tagline}

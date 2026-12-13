@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { BRAND_CONFIG } from '../config/brand';
 import { pauseLenis, resumeLenis } from '../motion/gsapConfig';
 import { GlassButton } from './GlassButton';
+import { BrandLogo } from './BrandLogo';
 
 interface MobileNavigationProps {
   open: boolean;
@@ -72,9 +73,10 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
             <Link
               to="/"
               onClick={onClose}
-              className="font-logo text-2xl tracking-[0.03em] leading-none text-[#F6F4ED] whitespace-nowrap"
+              aria-label={`${BRAND_CONFIG.brandName} home`}
+              className="text-[#F6F4ED] whitespace-nowrap"
             >
-              {BRAND_CONFIG.brandName}
+              <BrandLogo />
             </Link>
             <button
               type="button"

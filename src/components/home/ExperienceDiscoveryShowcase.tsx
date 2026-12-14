@@ -14,18 +14,32 @@ import DitherHelixCarousel, {
   type DitherHelixItem,
 } from '@/components/ui/dither-helix-carousel';
 
+/** Old experience entries point at the matching activity on /tours. */
+const TOUR_ANCHOR: Record<string, string> = {
+  'flight-of-angels-helicopter-expedition': 'flight-of-angels',
+  'helicopter-flight-over-victoria-falls': 'flight-of-angels',
+  'upper-zambezi-sunset-voyage': 'standard-sunset-cruise',
+  'upper-zambezi-sunset-cruise': 'standard-sunset-cruise',
+  'zambezi-national-park-private-safari': 'game-drive-am-pm',
+  'batoka-gorge-white-water-expedition': 'whitewater-rafting',
+  'batoka-gorge-white-water-rafting': 'whitewater-rafting',
+  'guided-rainforest-falls-walk': 'guided-tour-of-victoria-falls',
+  'zimbabwean-heritage-village-encounter': 'traditional-village-tour',
+  'livingstone-island-rim-discovery': 'livingstone-island-tour-green'
+};
+
 const EXPERIENCE_HELIX_ITEMS: DitherHelixItem[] = [
   ...EXPERIENCES.map((exp) => ({
     title: exp.name,
     category: exp.category,
     image: exp.image,
-    href: `/experiences/${exp.slug}`,
+    href: TOUR_ANCHOR[exp.slug] ? `/tours#${TOUR_ANCHOR[exp.slug]}` : '/tours',
   })),
   {
     title: 'Mosi-oa-Tunya Horizon',
     category: 'Waterfall Rim',
     image: IMAGE_ASSETS.heroFalls,
-    href: '/destinations/victoria-falls',
+    href: '/tours#guided-tour-of-victoria-falls',
   },
   {
     title: 'Riverfront Sanctuary',
@@ -37,7 +51,7 @@ const EXPERIENCE_HELIX_ITEMS: DitherHelixItem[] = [
     title: 'Mist Canopy Trails',
     category: 'Rainforest Reserve',
     image: IMAGE_ASSETS.journalMistCanopy,
-    href: '/journal',
+    href: '/tours#guided-tour-of-victoria-falls',
   },
 ];
 
@@ -262,8 +276,8 @@ export function ExperienceDiscoveryShowcase() {
               <ArrowDown className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             </button>
 
-            <GlassButton to="/experiences" variant="ivory" className="px-4 py-2 text-xs">
-              <span>All Experiences</span>
+            <GlassButton to="/tours" variant="ivory" className="px-4 py-2 text-xs">
+              <span>All tours &amp; prices</span>
               <ArrowRight className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
             </GlassButton>
           </div>

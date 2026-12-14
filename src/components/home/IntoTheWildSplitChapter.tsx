@@ -232,12 +232,12 @@ export function IntoTheWildSplitChapter() {
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <GlassButton to="/experiences/zambezi-national-park-private-safari" variant="forest">
-                <span>Read Safari Dossier</span>
+              <GlassButton to="/tours#game-drive-am-pm" variant="forest">
+                <span>Book a game drive</span>
                 <ArrowRight className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
               </GlassButton>
-              <GlassButton to="/destinations/surrounding-safari-areas" variant="ivory">
-                <span>Wilderness Areas</span>
+              <GlassButton to="/tours#game-drive-am-pm" variant="ivory">
+                <span>Game drives</span>
               </GlassButton>
             </div>
           </div>

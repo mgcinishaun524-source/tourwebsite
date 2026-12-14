@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { BRAND_CONFIG, IMAGE_ASSETS } from '../config/brand';
-import { JOURNAL_ARTICLES } from '../data/siteData';
 import { gsap, MOTION_EASE, prefersReducedMotion } from '../motion/gsapConfig';
 import { BookingBar } from '../components/BookingBar';
 import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
@@ -76,7 +75,6 @@ export function HomePage() {
 
   const [heroSlideIdx, setHeroSlideIdx] = useState(0);
 
-  const featuredJournal = JOURNAL_ARTICLES.slice(0, 3);
   const activeSlide = HERO_SLIDES[heroSlideIdx];
   const nextSlide = HERO_SLIDES[(heroSlideIdx + 1) % HERO_SLIDES.length];
 
@@ -341,84 +339,8 @@ export function HomePage() {
       <HowBookingWorks />
 
       {/* Travel guides + closing call to action */}
-      <div aria-label="Travel guides and booking">
+      <div aria-label="Booking">
         {/* Testimonials removed until real, verified guest reviews exist. Re-add <TestimonialSection /> with genuine quotes. */}
-
-        {/* Horizontal Periodical Dispatches (Eliminates repetitive 1+2 card grids) */}
-        <section className="py-20 lg:py-28 bg-[#FFFFFF] border-t border-[#E7E4DA]">
-          <div className="mx-auto max-w-[1380px] px-6 sm:px-10 space-y-12">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <EditorialSectionHeader
-                eyebrow="Field Notes & Essays"
-                title="From the Transcend Tours Journal"
-                subtitle="When to visit, high and low water, crossing into Zambia and Botswana, and other things worth knowing before you go."
-              />
-              <GlassButton to="/journal" variant="ivory">
-                <span>Read the travel guides</span>
-                <ArrowRight className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
-              </GlassButton>
-            </div>
-
-            <div className="divide-y divide-[#E7E4DA] border-y border-[#E7E4DA]">
-              {featuredJournal.map((article, idx) => (
-                <article
-                  key={article.slug}
-                  className="group py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center"
-                >
-                  <div className="lg:col-span-1 text-xs uppercase tracking-[0.18em] text-[#788078] tabular-nums">
-                    No. 0{idx + 1}
-                  </div>
-
-                  <Link
-                    to={`/journal/${article.slug}`}
-                    className="lg:col-span-4 block aspect-[16/10] overflow-hidden border border-[#E7E4DA] bg-[#102D25]"
-                  >
-                    <ResilientImage
-                      src={article.image}
-                      alt={article.imageAlt}
-                      className="w-full h-full"
-                      imgClassName="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                    />
-                  </Link>
-
-                  <div className="lg:col-span-5 space-y-2.5">
-                    <div className="flex items-center gap-2 text-xs text-[#788078]">
-                      <span className="uppercase tracking-[0.16em] text-[#244B3A] font-semibold">
-                        {article.category}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{article.readTimePlaceholder}</span>
-                    </div>
-                    <h3 className="font-serif text-2xl sm:text-[1.7rem] text-[#102D25] leading-snug">
-                      <Link
-                        to={`/journal/${article.slug}`}
-                        className="hover:text-[#244B3A] transition-colors"
-                      >
-                        {article.title}
-                      </Link>
-                    </h3>
-                    <p className="text-sm text-[#788078] leading-relaxed line-clamp-2">
-                      {article.excerpt}
-                    </p>
-                  </div>
-
-                  <div className="lg:col-span-2 flex lg:justify-end">
-                    <Link
-                      to={`/journal/${article.slug}`}
-                      className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-[#102D25] group-hover:text-[#244B3A] whitespace-nowrap"
-                    >
-                      <span>Read Essay</span>
-                      <ArrowRight
-                        className="w-3.5 h-3.5 stroke-[1.5] transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* Closing Full-Bleed Image Takeover */}
         <section className="bg-[#FFFFFF]">

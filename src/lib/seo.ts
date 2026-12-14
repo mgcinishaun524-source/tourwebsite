@@ -20,7 +20,7 @@ export interface PageMeta {
   /** Page-specific title. The brand is appended automatically. */
   title: string;
   description?: string;
-  /** Path for the canonical URL, e.g. "/experiences". Defaults to the current path. */
+  /** Path for the canonical URL, e.g. "/tours". Defaults to the current path. */
   path?: string;
   /** Relative or absolute image URL for social previews. */
   image?: string;

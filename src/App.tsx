@@ -12,24 +12,12 @@ import { HomePage } from './pages/HomePage';
 import { usePageMeta } from './lib/seo';
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
-const ExperiencesPage = lazy(() =>
-  import('./pages/ExperiencesPage').then((m) => ({ default: m.ExperiencesPage })),
-);
-const ExperienceDetailPage = lazy(() =>
-  import('./pages/ExperienceDetailPage').then((m) => ({ default: m.ExperienceDetailPage })),
-);
 const ToursPage = lazy(() => import('./pages/ToursPage').then((m) => ({ default: m.ToursPage })));
 const PackagesPage = lazy(() =>
   import('./pages/PackagesPage').then((m) => ({ default: m.PackagesPage })),
 );
 const PackageDetailPage = lazy(() =>
   import('./pages/PackageDetailPage').then((m) => ({ default: m.PackageDetailPage })),
-);
-const DestinationsPage = lazy(() =>
-  import('./pages/DestinationsPage').then((m) => ({ default: m.DestinationsPage })),
-);
-const DestinationDetailPage = lazy(() =>
-  import('./pages/DestinationDetailPage').then((m) => ({ default: m.DestinationDetailPage })),
 );
 const AccommodationPage = lazy(() =>
   import('./pages/AccommodationPage').then((m) => ({ default: m.AccommodationPage })),
@@ -39,12 +27,6 @@ const AccommodationDetailPage = lazy(() =>
 );
 const TransportPage = lazy(() =>
   import('./pages/TransportPage').then((m) => ({ default: m.TransportPage })),
-);
-const JournalPage = lazy(() =>
-  import('./pages/JournalPage').then((m) => ({ default: m.JournalPage })),
-);
-const JournalDetailPage = lazy(() =>
-  import('./pages/JournalDetailPage').then((m) => ({ default: m.JournalDetailPage })),
 );
 const ContactPage = lazy(() =>
   import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
@@ -110,18 +92,12 @@ export default function App() {
                   <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/about" element={<AboutPage />} />
-                    <Route path="/experiences" element={<ExperiencesPage />} />
-                    <Route path="/experiences/:slug" element={<ExperienceDetailPage />} />
                     <Route path="/tours" element={<ToursPage />} />
                     <Route path="/packages" element={<PackagesPage />} />
                     <Route path="/packages/:slug" element={<PackageDetailPage />} />
-                    <Route path="/destinations" element={<DestinationsPage />} />
-                    <Route path="/destinations/:slug" element={<DestinationDetailPage />} />
                     <Route path="/accommodation" element={<AccommodationPage />} />
                     <Route path="/accommodation/:slug" element={<AccommodationDetailPage />} />
                     <Route path="/transport" element={<TransportPage />} />
-                    <Route path="/journal" element={<JournalPage />} />
-                    <Route path="/journal/:slug" element={<JournalDetailPage />} />
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/book" element={<BookTripPage />} />
                     <Route path="/auth" element={<AuthPage />} />

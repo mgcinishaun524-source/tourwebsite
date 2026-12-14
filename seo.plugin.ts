@@ -1,5 +1,5 @@
 import type { Plugin } from 'vite';
-import { DESTINATIONS, EXPERIENCES, JOURNAL_ARTICLES, PACKAGES } from './src/data/siteData';
+import { PACKAGES } from './src/data/siteData';
 
 /**
  * Emits sitemap.xml and robots.txt into dist/ at build time.
@@ -12,12 +12,9 @@ const STATIC_PATHS = [
   '/',
   '/about',
   '/tours',
-  '/experiences',
   '/packages',
-  '/destinations',
   '/accommodation',
   '/transport',
-  '/journal',
   '/contact',
   '/book',
 ];
@@ -34,10 +31,7 @@ function escapeXml(value: string): string {
 export function sitemapPaths(): string[] {
   return [
     ...STATIC_PATHS,
-    ...EXPERIENCES.map((e) => `/experiences/${e.slug}`),
     ...PACKAGES.map((p) => `/packages/${p.slug}`),
-    ...DESTINATIONS.map((d) => `/destinations/${d.slug}`),
-    ...JOURNAL_ARTICLES.map((a) => `/journal/${a.slug}`),
   ];
 }
 

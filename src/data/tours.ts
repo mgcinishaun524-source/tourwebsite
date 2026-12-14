@@ -53,7 +53,6 @@ export interface Tour {
   imageAlt: string;
 }
 
-const FALLS = { image: IMAGE_ASSETS.heroFalls, imageAlt: 'Victoria Falls and the gorge from the air' };
 const RAPIDS = { image: IMAGE_ASSETS.whiteWaterRafting, imageAlt: 'Rafting through the rapids of the Zambezi' };
 const HELI = { image: IMAGE_ASSETS.helicopterFlight, imageAlt: 'Helicopter above the spray of Victoria Falls' };
 const RIVER = { image: IMAGE_ASSETS.zambeziCruise, imageAlt: 'Cruise boat on the Upper Zambezi at sunset' };
@@ -78,7 +77,8 @@ export const TOURS: Tour[] = [
     wasUsd: 204,
     summary: 'Jump from the Victoria Falls Bridge, high above the Zambezi gorge.',
     signature: true,
-    ...FALLS,
+    image: '/assets/images/act_bungee_jump.jpg',
+    imageAlt: 'Bungee jumper below the Victoria Falls Bridge',
   },
   {
     slug: 'bridge-slide',
@@ -88,7 +88,8 @@ export const TOURS: Tour[] = [
     days: null,
     priceUsd: 68,
     summary: 'Zipline across the gorge beside the Victoria Falls Bridge.',
-    ...FALLS,
+    image: '/assets/images/act_bridge_slide.jpg',
+    imageAlt: 'Zipline across the Batoka Gorge beside the Victoria Falls Bridge',
   },
   {
     slug: 'tandem-bridge-slide',
@@ -98,7 +99,8 @@ export const TOURS: Tour[] = [
     days: null,
     priceUsd: 92,
     summary: 'The bridge slide for two, side by side.',
-    ...FALLS,
+    image: '/assets/images/act_tandem_bridge_slide.jpg',
+    imageAlt: 'Two people on the tandem zipline over the gorge',
   },
   {
     slug: 'bridge-swing',
@@ -108,7 +110,8 @@ export const TOURS: Tour[] = [
     days: null,
     priceUsd: 141,
     summary: 'A free-fall swing out over the gorge from the Victoria Falls Bridge.',
-    ...FALLS,
+    image: '/assets/images/act_bridge_swing.jpg',
+    imageAlt: 'Gorge swing over the Zambezi River',
   },
   {
     slug: 'tandem-bridge-swing',
@@ -118,7 +121,8 @@ export const TOURS: Tour[] = [
     days: null,
     priceUsd: 211,
     summary: 'The bridge swing for two.',
-    ...FALLS,
+    image: '/assets/images/act_tandem_bridge_swing.jpg',
+    imageAlt: 'Two people on the tandem gorge swing with the bridge behind',
   },
 
   // ── On the Water ──────────────────────────────────────────────────────────
@@ -361,7 +365,8 @@ export const TOURS: Tour[] = [
     priceUsd: 74,
     fees: 'Transfer extra: US$12',
     summary: 'The history of the Victoria Falls Bridge, told as a theatrical tour.',
-    ...FALLS,
+    image: '/assets/images/act_historic_bridge_tour.jpg',
+    imageAlt: 'Guided group on the catwalk under the Victoria Falls Bridge',
   },
   {
     slug: 'traditional-village-tour',
@@ -438,7 +443,8 @@ export const TOURS: Tour[] = [
     days: null,
     priceUsd: 85,
     summary: 'A ride on the Bamba tram.',
-    ...FALLS,
+    image: '/assets/images/act_bamba_tram.jpg',
+    imageAlt: 'Vintage tram crossing the Victoria Falls Bridge at sunset',
   },
   {
     slug: 'horse-trails',

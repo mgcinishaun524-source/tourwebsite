@@ -62,9 +62,15 @@ export function TourCard({ tour, compact = false }: TourCardProps) {
         )}
 
         <p className="text-sm text-[#26342D] leading-relaxed flex-1">{tour.summary}</p>
+        {tour.fees && <p className="text-xs text-[#5B655E] leading-snug">{tour.fees}</p>}
 
         <div className="pt-4 mt-1 border-t border-[#E7E4DA] flex flex-wrap items-center justify-between gap-3">
           <p className="font-serif text-2xl text-[#102D25] leading-none">
+            {tour.wasUsd != null && (
+              <s className="mr-2 text-base text-[#788078]" aria-label={`was US$${tour.wasUsd}`}>
+                US${tour.wasUsd}
+              </s>
+            )}
             {formatTourPrice(tour)}
           </p>
           <div className="flex flex-wrap items-center gap-2">

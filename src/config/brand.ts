@@ -3,10 +3,10 @@ export const BRAND_CONFIG = {
   legalEntityName: 'TRANSCEND TOURS (PRIVATE) LIMITED',
   temporaryBrandNotice:
     'Company registration number, tax number, registered street address, and verified support phone/email remain unconfigured pending official corporate filings.',
-  tagline: 'Small groups. Local guides. The real Africa.',
+  tagline: 'Victoria Falls, sorted.',
   heroHeadline: 'Come for the wonder. Stay for the feeling.',
   heroIntro:
-    'Private and small-group safaris from Victoria Falls into Zambezi National Park, Chobe and Hwange, run by a licensed local team.',
+    'Victoria Falls activities, safaris and day packages, booked by our team on the ground in Zimbabwe.',
   developedBy: 'SNIPPETX',
   location: {
     city: 'Victoria Falls',

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Users, BadgeCheck, Languages, Star } from 'lucide-react';
 import { IMAGE_ASSETS } from '../../config/brand';
-import { SIGNATURE_TOURS, TOURS, lowestPrice, tourPrice } from '../../data/tours';
+import { COMBOS, DAY_PACKAGES, SIGNATURE_TOURS, TOURS, tourPrice } from '../../data/tours';
 import { EditorialSectionHeader } from '../EditorialSectionHeader';
 import { GlassButton } from '../GlassButton';
 import { ResilientImage } from '../ResilientImage';
@@ -9,7 +9,7 @@ import { TourCard } from '../TourCard';
 import { WhatsAppButton } from '../WhatsAppButton';
 
 const TRUST_POINTS = [
-  { icon: Users, title: 'Small groups only', text: 'Private and small-group tours. No 30-seat buses.' },
+  { icon: Users, title: 'Trusted operators', text: 'Every activity is run by experienced local operators.' },
   { icon: BadgeCheck, title: 'Licensed local team', text: 'Run by our own team, based in Victoria Falls.' },
   { icon: Languages, title: 'Four languages', text: 'Help in English, German, Spanish and French.' },
   { icon: Star, title: 'Reviewed by travellers', text: 'On SafariBookings, Viator and GetYourGuide.' },
@@ -41,7 +41,7 @@ export function SignatureTours() {
           <EditorialSectionHeader
             eyebrow="Signature experiences"
             title="What we're known for"
-            subtitle="Most of our tours happen in Zambezi National Park, a few minutes from town, in an open 4x4 with a local guide. These are the ones we'd put first."
+            subtitle="The activities people book first, from the bridge and the river to the bush."
           />
           <GlassButton to="/tours" variant="forest" className="self-start lg:self-auto">
             <span>See all {TOURS.length} tours &amp; prices</span>
@@ -61,46 +61,49 @@ export function SignatureTours() {
 
 const BEYOND = [
   {
+    name: 'Day packages',
+    text: 'Sunset cruise, guided tour of the Falls and more, planned as one day with lunch and your ride back to the hotel.',
+    href: '/tours#packages',
+    cta: 'See the packages',
+    from: Math.min(...DAY_PACKAGES.map((p) => p.priceUsd)),
+    image: IMAGE_ASSETS.rainforestWalk,
+    alt: 'Rainforest path beside Victoria Falls',
+  },
+  {
+    name: 'Combos',
+    text: 'Two or three activities together for less, like the Big Air Experience: bridge swing, bridge slide and bungee.',
+    href: '/tours#combos',
+    cta: 'See the combos',
+    from: Math.min(...COMBOS.map((c) => c.priceUsd)),
+    image: IMAGE_ASSETS.whiteWaterRafting,
+    alt: 'Rafting through the rapids of the Zambezi',
+  },
+  {
     name: 'Chobe, Botswana',
-    text: "Elephant country, across the border at Kasane. Day trips, half-day express safaris, or a night in a lodge or under canvas.",
-    category: 'Chobe & Botswana',
-    from: lowestPrice('Chobe & Botswana'),
-    image: IMAGE_ASSETS.zambeziCruise,
-    alt: 'Safari boat on the river at sunset',
-  },
-  {
-    name: 'Hwange National Park',
-    text: "Zimbabwe's largest national park. Come for the day, or spend a few nights camping.",
-    category: 'Hwange & Beyond',
-    from: tourPrice('hwange-day-trip'),
-    image: IMAGE_ASSETS.safariWildlife,
-    alt: 'Elephants walking through savannah grass',
-  },
-  {
-    name: 'Okavango Delta',
-    text: 'Glide through the Delta in a mokoro, a traditional dugout canoe, on a day trip from Maun.',
-    category: 'Chobe & Botswana',
-    from: tourPrice('okavango-delta-mokoro-day-trip-maun'),
+    text: 'A full day across the border in Chobe National Park, one of the best places in Africa to see elephants.',
+    href: '/tours#chobe-day-trip',
+    cta: 'See the day trip',
+    from: tourPrice('chobe-day-trip'),
     image: IMAGE_ASSETS.safariCamp,
-    alt: 'Tented safari camp',
+    alt: 'Bush camp in Chobe',
   },
 ] as const;
 
 export function BeyondVictoriaFalls() {
   return (
-    <section aria-label="Beyond Victoria Falls" className="py-20 lg:py-28 bg-[#102D25] text-[#F6F4ED]">
+    <section aria-label="Packages, combos and day trips" className="py-20 lg:py-28 bg-[#102D25] text-[#F6F4ED]">
       <div className="mx-auto max-w-[1380px] px-6 sm:px-10 space-y-12">
         <EditorialSectionHeader
           theme="dark"
-          eyebrow="Beyond Victoria Falls"
-          title="Got more than a couple of days?"
-          subtitle="All our tours leave from Victoria Falls, Kasane or Livingstone, so adding a day in Botswana or a few nights in Hwange is easy."
+          eyebrow="Make a day of it"
+          title="Packages, combos and day trips"
+          subtitle="Book activities together and pay less, or let a day package plan the whole day for you."
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {BEYOND.map((item) => (
             <Link
               key={item.name}
-              to={`/tours?category=${encodeURIComponent(item.category)}`}
+              to={item.href}
               className="group block border border-[#FFFFFF]/14 hover:border-[#D9C397]/70 transition-colors"
             >
               <div className="aspect-[4/3] overflow-hidden bg-[#18392F]">
@@ -117,7 +120,7 @@ export function BeyondVictoriaFalls() {
                 <p className="flex items-center justify-between pt-2 text-sm">
                   {item.from != null && <span className="text-[#D9C397]">From US${item.from}</span>}
                   <span className="inline-flex items-center gap-1.5 text-[#F6F4ED]">
-                    View trips
+                    {item.cta}
                     <ArrowRight className="w-4 h-4 stroke-[1.5] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
                 </p>
@@ -132,7 +135,7 @@ export function BeyondVictoriaFalls() {
 
 const STEPS = [
   { n: '01', title: 'Pick a tour', text: 'Browse the tours and prices, or just tell us what you want to see and how long you have.' },
-  { n: '02', title: 'Message us', text: "On WhatsApp or by email. You'll talk to our team in Victoria Falls, not a booking agent." },
+  { n: '02', title: 'Message us', text: "On WhatsApp or by email. You'll deal with our team in Victoria Falls from start to finish." },
   { n: '03', title: 'We confirm', text: "We confirm the price, what's included, your pick-up time and how to pay. Then you just turn up." },
 ];
 
@@ -143,8 +146,8 @@ export function HowBookingWorks() {
         <div className="lg:col-span-4 space-y-5">
           <EditorialSectionHeader
             eyebrow="Booking"
-            title="Simple planning. No middlemen."
-            subtitle="Booking direct means you deal with the people who'll actually be driving you."
+            title="Simple planning, one team."
+            subtitle="One message to us books everything: activities, combos, packages and transfers."
           />
           <WhatsAppButton
             label="Message us on WhatsApp"

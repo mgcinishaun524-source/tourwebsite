@@ -23,31 +23,31 @@ import { usePageMeta } from '../lib/seo';
 const HERO_SLIDES = [
   {
     id: 'transcend-tours',
-    eyebrow: 'SMALL-GROUP SAFARIS · VICTORIA FALLS, ZIMBABWE',
+    eyebrow: 'ACTIVITIES & SAFARIS · VICTORIA FALLS, ZIMBABWE',
     title: 'Transcend Tours',
     shortLabel: 'Transcend Tours',
     useLogoFont: true,
     titleClass: 'font-logo text-[13.5vw] sm:text-[12vw] lg:text-[10.4vw] leading-[0.96] tracking-[0.02em]',
     caption:
-      'No buses, no crowds. Private and small-group 4x4 safaris with local guides in Zambezi National Park, Chobe and beyond.',
+      'Bungee, helicopter flights, rafting, river cruises and safaris, with combos and day packages that save you money.',
     image: IMAGE_ASSETS.heroFalls,
     alt: 'Victoria Falls at golden hour with mist rising over the Zambezi gorge',
     ctaLabel: 'See tours & prices',
     ctaTo: '/tours',
   },
   {
-    id: 'moonlight',
-    eyebrow: 'OUR SIGNATURE NIGHT DRIVE',
+    id: 'night-drive',
+    eyebrow: 'NIGHT GAME DRIVE + BUSH DINNER',
     title: 'After Dark',
-    shortLabel: 'Moonlight Safari',
+    shortLabel: 'Night Drive',
     useLogoFont: true,
     titleClass: 'font-logo text-[14vw] sm:text-[12.5vw] lg:text-[10.8vw] leading-[0.96] tracking-[0.02em]',
     caption:
-      'On our Moonlight & Stargazing Safari the roof opens and the night sky over Zambezi National Park becomes part of the drive.',
+      'Head into the bush after dark on a night game drive, then sit down to dinner served out in the wild.',
     image: IMAGE_ASSETS.safariWildlife,
     alt: 'Elephants crossing savannah grass at dusk in Zambezi National Park',
-    ctaLabel: 'Book the moonlight safari',
-    ctaTo: '/tours?category=Zambezi+National+Park+Safaris#moonlight-stargazing-safari',
+    ctaLabel: 'Book the night drive',
+    ctaTo: '/tours#night-game-drive-bush-dinner',
   },
   {
     id: 'chobe',
@@ -57,16 +57,16 @@ const HERO_SLIDES = [
     useLogoFont: true,
     titleClass: 'font-logo text-[15.5vw] sm:text-[13.5vw] lg:text-[11.2vw] leading-[0.96] tracking-[0.02em]',
     caption:
-      'Day trips, express safaris and overnights in Chobe National Park, just across the border from Victoria Falls.',
+      'A full day across the border in Chobe National Park, Botswana, one of the best places in Africa to see elephants.',
     image: IMAGE_ASSETS.zambeziCruise,
     alt: 'Safari boat on the river at sunset',
-    ctaLabel: 'See Chobe trips',
-    ctaTo: '/tours?category=Chobe+%26+Botswana',
+    ctaLabel: 'See the Chobe day trip',
+    ctaTo: '/tours#chobe-day-trip',
   },
 ] as const;
 
 export function HomePage() {
-  usePageMeta({ title: 'Victoria Falls Tours, Safaris & Experiences', description: 'Small-group and private 4x4 safaris in Victoria Falls with local guides: Zambezi National Park game drives, moonlight safaris, Chobe day trips, Falls tours and sunset cruises. Book direct.', path: '/' });
+  usePageMeta({ title: 'Victoria Falls Tours, Safaris & Experiences', description: 'Book Victoria Falls activities with Transcend Tours: bungee, helicopter flights, rafting, Zambezi cruises, game drives, Chobe day trips, plus combos and day packages that save you money.', path: '/' });
   const heroBgRef = useRef<HTMLDivElement>(null);
   const heroSectionRef = useRef<HTMLElement>(null);
   const heroContentRef = useRef<HTMLDivElement>(null);

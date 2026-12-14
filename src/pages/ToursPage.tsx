@@ -4,6 +4,7 @@ import { Users, MapPin, Languages, MessageCircle } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SegmentedFilterTabs } from '../components/SegmentedFilterTabs';
 import { TourCard } from '../components/TourCard';
+import { CombosAndPackages } from '../components/CombosAndPackages';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { GlassButton } from '../components/GlassButton';
 import { useFlipFilter } from '../hooks/useFlipFilter';
@@ -11,10 +12,10 @@ import { TOURS, TOUR_CATEGORIES, TourCategory } from '../data/tours';
 import { absoluteUrl, breadcrumbJsonLd, usePageMeta } from '../lib/seo';
 
 const FACTS = [
-  { icon: Users, text: 'Small groups and private tours only. No 30-seat buses.' },
-  { icon: MapPin, text: 'Departures from Victoria Falls, Kasane and Livingstone' },
-  { icon: Languages, text: 'English, German, Spanish & French' },
-  { icon: MessageCircle, text: 'Book direct by WhatsApp or email. No middlemen.' },
+  { icon: Users, text: 'Every activity run by experienced local operators' },
+  { icon: MapPin, text: 'Hotel transfers available across Victoria Falls and Livingstone' },
+  { icon: Languages, text: 'Help in English, German, Spanish & French' },
+  { icon: MessageCircle, text: 'Book with our team on WhatsApp or by email' },
 ];
 
 export function ToursPage() {
@@ -28,7 +29,7 @@ export function ToursPage() {
     if (isValid && param) setSelected(param as TourCategory);
   }, [param, isValid]);
 
-  // Deep links such as /tours#moonlight-stargazing-safari scroll to that card.
+  // Deep links such as /tours#flight-of-angels or /tours#packages scroll to that spot.
   useEffect(() => {
     const id = window.location.hash.slice(1);
     if (!id) return;
@@ -59,7 +60,7 @@ export function ToursPage() {
 
   usePageMeta({
     title: 'Victoria Falls Tours & Safari Prices',
-    description: `All ${TOURS.length} tours with prices: 4x4 game drives and moonlight safaris in Zambezi National Park, Chobe day trips, Victoria Falls guided tours, sunset cruises, helicopter flights and transfers.`,
+    description: `2027 prices for ${TOURS.length} Victoria Falls activities, combos and day packages: bungee, helicopter flights, rafting, Zambezi cruises, game drives, Chobe day trips, guided Falls tours and transfers.`,
     path: '/tours',
     jsonLd: [
       itemListJsonLd,
@@ -97,15 +98,15 @@ export function ToursPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-7 space-y-5">
               <span className="block text-xs uppercase tracking-[0.22em] text-[#D9C397]">
-                Tours & Prices · Victoria Falls, Chobe & Hwange
+                2027 Tours & Prices · Victoria Falls
               </span>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-normal leading-[1.08]">
-                Small-group safaris and tours, run by local guides
+                Everything to do in Victoria Falls, in one place
               </h1>
               <p className="text-base sm:text-lg text-[#F6F4ED]/80 leading-relaxed max-w-2xl">
-                4x4 game drives in Zambezi National Park, our moonlight and stargazing safari, guided
-                tours of the Falls, Chobe day trips and more. Pick a tour and book it, or message us and
-                we'll put a few together around your dates.
+                Bungee and the bridge swing, helicopter flights, rafting, Zambezi cruises, game drives
+                and Chobe day trips. Book one activity, save with a combo, or let a day package plan the
+                whole day for you.
               </p>
             </div>
             <ul className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-[#F6F4ED]/85">
@@ -122,6 +123,13 @@ export function ToursPage() {
 
       <section className="py-14 lg:py-20 bg-[#F6F4ED]">
         <div className="mx-auto max-w-[1380px] px-6 sm:px-10">
+          <div className="mb-16">
+            <CombosAndPackages />
+          </div>
+
+          <h2 id="activities" className="scroll-mt-28 font-serif text-3xl sm:text-4xl text-[#102D25] leading-tight mb-6">
+            All activities
+          </h2>
           <div className="mb-10 pb-6 border-b border-[#E7E4DA]">
             <SegmentedFilterTabs
               options={tabOptions}
@@ -139,8 +147,9 @@ export function ToursPage() {
           </div>
 
           <p className="mt-10 text-xs text-[#788078] max-w-3xl leading-relaxed">
-            Prices are in US dollars. We confirm the exact price, what's included, pick-up time and
-            availability when you enquire. Park fees and border visas may be extra, depending on the tour.
+            Prices are in US dollars. National park, government fees and fuel surcharges are payable on
+            some activities, as shown on each one. We confirm the final price, pick-up time and
+            availability when you book.
           </p>
         </div>
       </section>
@@ -153,8 +162,8 @@ export function ToursPage() {
             </h2>
             <p className="text-base text-[#26342D] leading-relaxed">
               Tell us your dates, who's travelling and what you'd love to see. We'll suggest a plan
-              that fits, whether that's one sunset drive or several days across Victoria Falls, Chobe
-              and Hwange.
+              that fits, whether that's one sunset cruise or a full day package with transfers
+              included.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">

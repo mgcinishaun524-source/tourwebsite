@@ -357,7 +357,7 @@ export function GreatFallsChapter() {
                 <EditorialSectionHeader
                   eyebrow="Why travel with us"
                   title="Safaris done the way guiding has always been done here"
-                  subtitle="We keep groups small, so you travel like a friend of ours rather than one of thirty on a bus. Every tour is run by us or by a small circle of Victoria Falls safari companies we know and trust. Go out at sunrise for the predators, take a slow afternoon in the bush, or ask for the routes most visitors never see."
+                  subtitle="We know Victoria Falls well, and we only book activities with experienced local operators we trust. Tell us how long you have and what you love, and we'll put together the right mix of adrenaline, river time and safari."
                 />
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <GlassButton to="/tours" variant="forest">
@@ -386,7 +386,7 @@ export function GreatFallsChapter() {
                     How we work
                   </span>
                   <p className="font-serif italic text-lg text-[#102D25] leading-snug">
-                    &ldquo;We don't run 30-seat buses or mass tours. More time in the bush, less time in logistics.&rdquo;
+                    &ldquo;One message to us, and your whole stay is sorted. More time at the Falls, less time on logistics.&rdquo;
                   </p>
                   <p className="text-xs text-[#788078] leading-relaxed">
                     Licensed local team in Victoria Falls. Help in English, German, Spanish and French, from your first message.

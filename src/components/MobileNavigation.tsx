@@ -15,7 +15,6 @@ interface MobileNavigationProps {
 const MOBILE_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Tours & Prices', to: '/tours' },
-  { label: 'Experiences', to: '/experiences' },
   { label: 'Packages', to: '/packages' },
   { label: 'Accommodation', to: '/accommodation' },
   { label: 'Contact', to: '/contact' },

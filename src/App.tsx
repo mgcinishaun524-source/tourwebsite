@@ -12,12 +12,6 @@ import { HomePage } from './pages/HomePage';
 import { usePageMeta } from './lib/seo';
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
-const ExperiencesPage = lazy(() =>
-  import('./pages/ExperiencesPage').then((m) => ({ default: m.ExperiencesPage })),
-);
-const ExperienceDetailPage = lazy(() =>
-  import('./pages/ExperienceDetailPage').then((m) => ({ default: m.ExperienceDetailPage })),
-);
 const ToursPage = lazy(() => import('./pages/ToursPage').then((m) => ({ default: m.ToursPage })));
 const PackagesPage = lazy(() =>
   import('./pages/PackagesPage').then((m) => ({ default: m.PackagesPage })),
@@ -98,8 +92,6 @@ export default function App() {
                   <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/about" element={<AboutPage />} />
-                    <Route path="/experiences" element={<ExperiencesPage />} />
-                    <Route path="/experiences/:slug" element={<ExperienceDetailPage />} />
                     <Route path="/tours" element={<ToursPage />} />
                     <Route path="/packages" element={<PackagesPage />} />
                     <Route path="/packages/:slug" element={<PackageDetailPage />} />

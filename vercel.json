@@ -1,12 +1,91 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/destinations", "destination": "/tours", "permanent": true },
-    { "source": "/destinations/:path*", "destination": "/tours", "permanent": true },
-    { "source": "/journal", "destination": "/", "permanent": true },
-    { "source": "/journal/:path*", "destination": "/", "permanent": true }
+    {
+      "source": "/experiences/flight-of-angels-helicopter-expedition",
+      "destination": "/tours#flight-of-angels",
+      "permanent": true
+    },
+    {
+      "source": "/experiences/helicopter-flight-over-victoria-falls",
+      "destination": "/tours#flight-of-angels",
+      "permanent": true
+    },
+    {
+      "source": "/experiences/upper-zambezi-sunset-voyage",
+      "destination": "/tours#standard-sunset-cruise",
+      "permanent": true
+    },
+    {
+      "source": "/experiences/upper-zambezi-sunset-cruise",
+      "destination": "/tours#standard-sunset-cruise",
+      "permanent": true
+    },
+    {
+      "source": "/experiences/zambezi-national-park-private-safari",
+      "destination": "/tours#game-drive-am-pm",
+      "permanent": true
+    },
+    {
+      "source": "/experiences/batoka-gorge-white-water-expedition",
+      "destination": "/tours#whitewater-rafting",
+      "permanent": true
+    },
+    {
+      "source": "/experiences/batoka-gorge-white-water-rafting",
+      "destination": "/tours#whitewater-rafting",
+      "permanent": true
+    },
+    {
+      "source": "/experiences/guided-rainforest-falls-walk",
+      "destination": "/tours#guided-tour-of-victoria-falls",
+      "permanent": true
+    },
+    {
+      "source": "/experiences/zimbabwean-heritage-village-encounter",
+      "destination": "/tours#traditional-village-tour",
+      "permanent": true
+    },
+    {
+      "source": "/experiences/livingstone-island-rim-discovery",
+      "destination": "/tours#livingstone-island-tour-green",
+      "permanent": true
+    },
+    {
+      "source": "/experiences",
+      "destination": "/tours",
+      "permanent": true
+    },
+    {
+      "source": "/experiences/:path*",
+      "destination": "/tours",
+      "permanent": true
+    },
+    {
+      "source": "/destinations",
+      "destination": "/tours",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/:path*",
+      "destination": "/tours",
+      "permanent": true
+    },
+    {
+      "source": "/journal",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/journal/:path*",
+      "destination": "/",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/((?!api/|assets/|brand/).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/|assets/|brand/).*)",
+      "destination": "/index.html"
+    }
   ]
 }

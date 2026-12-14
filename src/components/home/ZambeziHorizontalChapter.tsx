@@ -38,17 +38,17 @@ const ZAMBEZI_WHEEL_ITEMS: ZambeziWheelLandmark[] = [
   {
     title: 'Batoka Gorge',
     image: IMAGE_ASSETS.whiteWaterRafting,
-    href: '/experiences/batoka-gorge-white-water-rafting',
+    href: '/tours#whitewater-rafting',
   },
   {
     title: 'Rainforest Canopy',
     image: IMAGE_ASSETS.rainforestWalk,
-    href: '/experiences/guided-rainforest-falls-walk',
+    href: '/tours#guided-tour-of-victoria-falls',
   },
   {
     title: 'Flight of Angels',
     image: IMAGE_ASSETS.helicopterFlight,
-    href: '/experiences/helicopter-flight-over-victoria-falls',
+    href: '/tours#flight-of-angels',
   },
   {
     title: 'Zambezi Safaris',

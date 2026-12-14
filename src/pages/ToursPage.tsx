@@ -12,7 +12,7 @@ import { TOURS, TOUR_CATEGORIES, TourCategory } from '../data/tours';
 import { absoluteUrl, breadcrumbJsonLd, usePageMeta } from '../lib/seo';
 
 const FACTS = [
-  { icon: Users, text: 'Activities run by Shearwater Victoria Falls and trusted partners' },
+  { icon: Users, text: 'Every activity run by experienced local operators' },
   { icon: MapPin, text: 'Hotel transfers available across Victoria Falls and Livingstone' },
   { icon: Languages, text: 'Help in English, German, Spanish & French' },
   { icon: MessageCircle, text: 'Book with our team on WhatsApp or by email' },

@@ -357,7 +357,7 @@ export function GreatFallsChapter() {
                 <EditorialSectionHeader
                   eyebrow="Why travel with us"
                   title="Safaris done the way guiding has always been done here"
-                  subtitle="We know Victoria Falls well, and we book every activity with Shearwater Victoria Falls and a small circle of local operators we trust. Tell us how long you have and what you love, and we'll put together the right mix of adrenaline, river time and safari."
+                  subtitle="We know Victoria Falls well, and we only book activities with experienced local operators we trust. Tell us how long you have and what you love, and we'll put together the right mix of adrenaline, river time and safari."
                 />
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <GlassButton to="/tours" variant="forest">

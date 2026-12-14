@@ -9,7 +9,7 @@ import { TourCard } from '../TourCard';
 import { WhatsAppButton } from '../WhatsAppButton';
 
 const TRUST_POINTS = [
-  { icon: Users, title: 'Trusted operators', text: 'Activities run by Shearwater Victoria Falls and partners.' },
+  { icon: Users, title: 'Trusted operators', text: 'Every activity is run by experienced local operators.' },
   { icon: BadgeCheck, title: 'Licensed local team', text: 'Run by our own team, based in Victoria Falls.' },
   { icon: Languages, title: 'Four languages', text: 'Help in English, German, Spanish and French.' },
   { icon: Star, title: 'Reviewed by travellers', text: 'On SafariBookings, Viator and GetYourGuide.' },

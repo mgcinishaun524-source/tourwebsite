@@ -111,7 +111,7 @@ const DEFAULT_ITEMS: ThreeDCarouselItem[] = [
     category: 'Destination',
     image: IMAGE_ASSETS.heroFalls,
     alt: 'Victoria Falls main waterfall golden hour vista',
-    href: '/destinations/victoria-falls',
+    href: '/tours#guided-tour-of-victoria-falls',
   },
   {
     title: 'Riverfront Sanctuary',

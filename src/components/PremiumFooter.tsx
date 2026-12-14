@@ -52,11 +52,6 @@ export function PremiumFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/destinations" className="hover:text-[#D9C397] transition-colors">
-                  Destinations
-                </Link>
-              </li>
-              <li>
                 <Link to="/accommodation" className="hover:text-[#D9C397] transition-colors">
                   Accommodation
                 </Link>

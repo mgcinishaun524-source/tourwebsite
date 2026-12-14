@@ -23,17 +23,17 @@ const ZAMBEZI_WHEEL_ITEMS: ZambeziWheelLandmark[] = [
   {
     title: 'Victoria Falls',
     image: IMAGE_ASSETS.heroFalls,
-    href: '/destinations/victoria-falls',
+    href: '/tours#guided-tour-of-victoria-falls',
   },
   {
     title: 'Upper Zambezi',
     image: IMAGE_ASSETS.zambeziCruise,
-    href: '/destinations/zambezi-river',
+    href: '/tours#standard-sunset-cruise',
   },
   {
     title: 'Livingstone Rim',
     image: IMAGE_ASSETS.livingstoneIsland,
-    href: '/destinations/livingstone-and-island-rim',
+    href: '/tours#livingstone-island-tour-green',
   },
   {
     title: 'Batoka Gorge',
@@ -53,7 +53,7 @@ const ZAMBEZI_WHEEL_ITEMS: ZambeziWheelLandmark[] = [
   {
     title: 'Zambezi Safaris',
     image: IMAGE_ASSETS.safariWildlife,
-    href: '/destinations/surrounding-safari-areas',
+    href: '/tours#game-drive-am-pm',
   },
   {
     title: 'River Sanctuaries',
@@ -417,8 +417,8 @@ export function ZambeziHorizontalChapter() {
           </div>
 
           <div className="pointer-events-auto shrink-0">
-            <GlassButton to="/destinations" variant="gold-outline" className="px-4 py-2 text-xs">
-              <span>All Destinations</span>
+            <GlassButton to="/tours" variant="gold-outline" className="px-4 py-2 text-xs">
+              <span>All tours &amp; prices</span>
               <ArrowRight className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
             </GlassButton>
           </div>

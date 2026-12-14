@@ -25,7 +25,7 @@ const EXPERIENCE_HELIX_ITEMS: DitherHelixItem[] = [
     title: 'Mosi-oa-Tunya Horizon',
     category: 'Waterfall Rim',
     image: IMAGE_ASSETS.heroFalls,
-    href: '/destinations/victoria-falls',
+    href: '/tours#guided-tour-of-victoria-falls',
   },
   {
     title: 'Riverfront Sanctuary',
@@ -37,7 +37,7 @@ const EXPERIENCE_HELIX_ITEMS: DitherHelixItem[] = [
     title: 'Mist Canopy Trails',
     category: 'Rainforest Reserve',
     image: IMAGE_ASSETS.journalMistCanopy,
-    href: '/journal',
+    href: '/tours#guided-tour-of-victoria-falls',
   },
 ];
 

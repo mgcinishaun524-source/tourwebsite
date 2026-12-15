@@ -16,8 +16,9 @@ import {
   TrustStrip,
 } from '../components/home/BookingSections';
 import { SplitTextReveal } from '../components/motion/SplitTextReveal';
-import { FallsMist } from '../components/motion/FallsMist';
 import { usePageMeta } from '../lib/seo';
+
+const HERO_VIDEO_SRC = '/assets/videos/hero-victoria-falls.mp4';
 
 const HERO_SLIDES = [
   {
@@ -29,8 +30,6 @@ const HERO_SLIDES = [
     titleClass: 'font-logo text-[13.5vw] sm:text-[12vw] lg:text-[10.4vw] leading-[0.96] tracking-[0.02em]',
     caption:
       'Bungee, helicopter flights, rafting, river cruises and safaris, with combos and day packages that save you money.',
-    image: IMAGE_ASSETS.heroFalls,
-    alt: 'Victoria Falls at golden hour with mist rising over the Zambezi gorge',
     ctaLabel: 'See tours & prices',
     ctaTo: '/tours',
   },
@@ -43,8 +42,6 @@ const HERO_SLIDES = [
     titleClass: 'font-logo text-[14vw] sm:text-[12.5vw] lg:text-[10.8vw] leading-[0.96] tracking-[0.02em]',
     caption:
       'Head into the bush after dark on a night game drive, then sit down to dinner served out in the wild.',
-    image: IMAGE_ASSETS.safariWildlife,
-    alt: 'Elephants crossing savannah grass at dusk in Zambezi National Park',
     ctaLabel: 'Book the night drive',
     ctaTo: '/tours#night-game-drive-bush-dinner',
   },
@@ -57,8 +54,6 @@ const HERO_SLIDES = [
     titleClass: 'font-logo text-[15.5vw] sm:text-[13.5vw] lg:text-[11.2vw] leading-[0.96] tracking-[0.02em]',
     caption:
       'A full day across the border in Chobe National Park, Botswana, one of the best places in Africa to see elephants.',
-    image: IMAGE_ASSETS.zambeziCruise,
-    alt: 'Safari boat on the river at sunset',
     ctaLabel: 'See the Chobe day trip',
     ctaTo: '/tours#chobe-day-trip',
   },
@@ -208,26 +203,17 @@ export function HomePage() {
       >
         <div className="absolute inset-0 overflow-hidden">
           <div ref={heroBgRef} className="relative w-full h-full will-change-transform">
-            {HERO_SLIDES.map((slide, idx) => (
-              <div
-                key={slide.id}
-                className={`absolute inset-0 transition-opacity duration-700 ease-out ${
-                  idx === heroSlideIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                }`}
-              >
-                {idx === heroSlideIdx && (
-                  <ResilientImage
-                    src={slide.image}
-                    alt={slide.alt}
-                    className="w-full h-full"
-                    priority
-                  />
-                )}
-                {idx === heroSlideIdx && slide.id === 'transcend-tours' && (
-                  <FallsMist src={slide.image} aspect={1376 / 768} />
-                )}
-              </div>
-            ))}
+            <video
+              className="absolute inset-0 w-full h-full object-cover"
+              src={HERO_VIDEO_SRC}
+              poster={IMAGE_ASSETS.heroFalls}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+            />
           </div>
           <div
             aria-hidden="true"

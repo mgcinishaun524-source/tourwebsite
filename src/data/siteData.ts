@@ -82,7 +82,8 @@ export type AccommodationCategory =
   | 'Hotels'
   | 'Safari Camps'
   | 'Resorts'
-  | 'Boutique Stays';
+  | 'Boutique Stays'
+  | 'Guest Houses';
 
 export interface AccommodationItem {
   slug: string;
@@ -98,6 +99,10 @@ export interface AccommodationItem {
   pricePlaceholder: string;
   gallery: { src: string; alt: string; caption: string }[];
   featured?: boolean;
+  /** A real Transcend Tours property (not a sample listing). */
+  ours?: boolean;
+  /** Optional external listing, e.g. Booking.com. */
+  externalListing?: { label: string; url: string };
 }
 
 export interface TransportServiceItem {
@@ -829,9 +834,97 @@ export const ACCOMMODATION_CATEGORIES: AccommodationCategory[] = [
   'Safari Camps',
   'Resorts',
   'Boutique Stays',
+  'Guest Houses',
 ];
 
 export const ACCOMMODATIONS: AccommodationItem[] = [
+  {
+    slug: 'chitovas-guesthouse',
+    name: 'Chitova’s Guesthouse',
+    type: 'Guest Houses',
+    location: '1040 Aerodrome Suburb, Victoria Falls',
+    sampleNotice: '',
+    description:
+      'A four-bedroom guesthouse in Victoria Falls with a pool, garden and breakfast, about a five-minute walk from town. Sleeps up to 8.',
+    editorialOverview:
+      'Chitova’s is a modern four-bedroom, three-bathroom house in a quiet part of Aerodrome, about a five-minute walk from the shops and restaurants in town. You get the whole place: living room, dining area, full kitchen, laundry, a terrace and a garden with a pool and braai area. Breakfast is served each morning, the house has solar backup for power cuts, and it is wheelchair accessible. It suits families and small groups who want room to spread out between days at the Falls.',
+    image: '/assets/images/chitova-front-pool.jpg',
+    imageAlt: 'Chitova’s Guesthouse: the house, pool and loungers under the trees',
+    facilitiesPlaceholder: [
+      'Whole house: 4 bedrooms, 3 bathrooms, sleeps up to 8',
+      'Outdoor pool, garden, terrace and braai area',
+      'Breakfast served (continental or à la carte)',
+      'Full kitchen, laundry and washing machine',
+      'Free WiFi, free parking and solar power backup',
+      'Wheelchair accessible',
+      'Booking.com Traveller Review Award 2025: rated 8.9 out of 10',
+      'Airport shuttle available (extra charge)',
+    ],
+    pricePlaceholder: 'Rates on request',
+    gallery: [
+      {
+        src: '/assets/images/chitova-pool.jpg',
+        alt: 'Pool with rock water feature',
+        caption: 'The pool, with its rock fountain.',
+      },
+      {
+        src: '/assets/images/chitova-living-dining.jpg',
+        alt: 'Open-plan living and dining room',
+        caption: 'Open-plan living and dining room.',
+      },
+      {
+        src: '/assets/images/chitova-bedroom.jpg',
+        alt: 'Double bedroom with en-suite style finishes',
+        caption: 'One of the four bedrooms.',
+      },
+      {
+        src: '/assets/images/chitova-kitchen.jpg',
+        alt: 'Fully equipped kitchen',
+        caption: 'Full kitchen with oven, hob and fridge.',
+      },
+      {
+        src: '/assets/images/chitova-breakfast.jpg',
+        alt: 'Cooked breakfast with juice',
+        caption: 'Breakfast, served each morning.',
+      },
+      {
+        src: '/assets/images/chitova-courtyard-braai.jpg',
+        alt: 'Courtyard with outdoor dining table and braai',
+        caption: 'Courtyard dining and the braai.',
+      },
+      {
+        src: '/assets/images/chitova-entrance.jpg',
+        alt: 'Hosts at the guesthouse entrance',
+        caption: 'A welcome at the front door.',
+      },
+      {
+        src: '/assets/images/chitova-pool-loungers.jpg',
+        alt: 'Loungers and umbrellas by the pool',
+        caption: 'Loungers by the pool.',
+      },
+      {
+        src: '/assets/images/chitova-shower.jpg',
+        alt: 'Walk-in shower',
+        caption: 'One of the three bathrooms.',
+      },
+      {
+        src: '/assets/images/chitova-gate.jpg',
+        alt: 'Gate at 1040 Aerodrome Suburb',
+        caption: 'The gate at 1040 Aerodrome.',
+      },
+      {
+        src: '/assets/images/chitova-road-sign.jpg',
+        alt: 'Road sign pointing to Chitova’s Guest House',
+        caption: 'Signposted from the main road.',
+      },
+    ],
+    featured: true,
+    ours: true,
+    externalListing: {
+      label: 'See it on Booking.com',
+      url: 'https://www.booking.com/hotel/zw/chitovas-guesthouse.html',
+    },
+  },
   {
     slug: 'zambezi-riverfront-sanctuary-lodge',
     name: 'Riverfront Timber Sanctuary',

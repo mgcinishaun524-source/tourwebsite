@@ -111,12 +111,14 @@ export function AccommodationDetailPage() {
       <section className="py-16 lg:py-24 bg-[#F6F4ED]">
         <div className="mx-auto max-w-[1380px] px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-7 space-y-12">
-            <div className="py-4 border-y border-[#E7E4DA] text-xs text-[#244B3A] leading-relaxed">
-              {item.sampleNotice}
-            </div>
+            {item.sampleNotice && (
+              <div className="py-4 border-y border-[#E7E4DA] text-xs text-[#244B3A] leading-relaxed">
+                {item.sampleNotice}
+              </div>
+            )}
 
             <div className="space-y-4">
-              <EditorialSectionHeader eyebrow="Architectural Profile" title="Setting & Atmosphere" />
+              <EditorialSectionHeader eyebrow={item.ours ? 'The house' : 'Architectural Profile'} title={item.ours ? 'About the stay' : 'Setting & Atmosphere'} />
               <p className="text-base sm:text-[1.05rem] text-[#26342D] leading-[1.85] max-w-prose">
                 {item.editorialOverview}
               </p>
@@ -124,7 +126,7 @@ export function AccommodationDetailPage() {
 
             <div className="space-y-5 pt-8 border-t border-[#E7E4DA]">
               <h2 className="font-serif text-2xl sm:text-3xl text-[#102D25]">
-                Sample Facilities &amp; Amenities (Placeholder)
+                {item.ours ? 'What’s included' : 'Sample Facilities & Amenities (Placeholder)'}
               </h2>
               <ul className="divide-y divide-[#E7E4DA] border-y border-[#E7E4DA]">
                 {item.facilitiesPlaceholder.map((fac, idx) => (
@@ -164,6 +166,33 @@ export function AccommodationDetailPage() {
               </div>
             </dl>
 
+            {item.ours ? (
+              <div className="space-y-3">
+                <GlassButton
+                  to={`/book?interest=${encodeURIComponent(`Accommodation: ${item.name}`)}`}
+                  variant="forest"
+                  className="w-full"
+                >
+                  <span>Check dates &amp; book</span>
+                  <ArrowRight className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
+                </GlassButton>
+                <WhatsAppButton
+                  variant="outline"
+                  className="w-full"
+                  message={`Hello, I'd like to check availability at ${item.name}.`}
+                />
+                {item.externalListing && (
+                  <a
+                    href={item.externalListing.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-center text-xs text-[#244B3A] underline underline-offset-4 hover:text-[#102D25]"
+                  >
+                    {item.externalListing.label}
+                  </a>
+                )}
+              </div>
+            ) : (
             <div className="space-y-3">
               <GlassButton
                 to="/checkout"
@@ -187,6 +216,7 @@ export function AccommodationDetailPage() {
                 message={`Hello, I would like to enquire about ${item.type} options similar to ${item.name}.`}
               />
             </div>
+            )}
           </aside>
         </div>
       </section>

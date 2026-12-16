@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Chitova's Guesthouse, photos coming soon">
+  <rect width="1600" height="1000" fill="#102D25"/>
+  <g fill="none" stroke="#D9C397" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9">
+    <path d="M640 470 L800 350 L960 470"/>
+    <path d="M670 450 V610 H930 V450"/>
+    <path d="M770 610 V530 H830 V610"/>
+    <path d="M590 650 Q800 690 1010 650" opacity="0.6"/>
+  </g>
+  <text x="800" y="740" text-anchor="middle" fill="#F6F4ED" font-family="Georgia, 'Times New Roman', serif" font-size="56">Chitova’s Guesthouse</text>
+  <text x="800" y="800" text-anchor="middle" fill="#D9C397" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="6">PHOTOS COMING SOON</text>
+</svg>

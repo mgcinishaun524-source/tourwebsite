@@ -82,7 +82,8 @@ export type AccommodationCategory =
   | 'Hotels'
   | 'Safari Camps'
   | 'Resorts'
-  | 'Boutique Stays';
+  | 'Boutique Stays'
+  | 'Guest Houses';
 
 export interface AccommodationItem {
   slug: string;
@@ -98,6 +99,10 @@ export interface AccommodationItem {
   pricePlaceholder: string;
   gallery: { src: string; alt: string; caption: string }[];
   featured?: boolean;
+  /** A real Transcend Tours property (not a sample listing). */
+  ours?: boolean;
+  /** Optional external listing, e.g. Booking.com. */
+  externalListing?: { label: string; url: string };
 }
 
 export interface TransportServiceItem {
@@ -829,9 +834,40 @@ export const ACCOMMODATION_CATEGORIES: AccommodationCategory[] = [
   'Safari Camps',
   'Resorts',
   'Boutique Stays',
+  'Guest Houses',
 ];
 
 export const ACCOMMODATIONS: AccommodationItem[] = [
+  {
+    slug: 'chitovas-guesthouse',
+    name: 'Chitova’s Guesthouse',
+    type: 'Guest Houses',
+    location: '1040 Aerodrome Suburb, Victoria Falls',
+    sampleNotice: '',
+    description:
+      'A four-bedroom guesthouse in Victoria Falls with a pool, garden and breakfast, about a five-minute walk from town. Sleeps up to 8.',
+    editorialOverview:
+      'Chitova’s is a modern four-bedroom, three-bathroom house in a quiet part of Aerodrome, about a five-minute walk from the shops and restaurants in town. You get the whole place: living room, dining area, full kitchen, laundry, a terrace and a garden with a pool and braai area. Breakfast is served each morning, the house has solar backup for power cuts, and it is wheelchair accessible. It suits families and small groups who want room to spread out between days at the Falls.',
+    image: '/assets/images/chitova-photos-coming.svg',
+    imageAlt: 'Chitova’s Guesthouse, photos coming soon',
+    facilitiesPlaceholder: [
+      'Whole house: 4 bedrooms, 3 bathrooms, sleeps up to 8',
+      'Outdoor pool, garden, terrace and braai area',
+      'Breakfast served (continental or à la carte)',
+      'Full kitchen, laundry and washing machine',
+      'Free WiFi, free parking and solar power backup',
+      'Wheelchair accessible',
+      'Airport shuttle available (extra charge)',
+    ],
+    pricePlaceholder: 'Rates on request',
+    gallery: [],
+    featured: true,
+    ours: true,
+    externalListing: {
+      label: 'See it on Booking.com',
+      url: 'https://www.booking.com/hotel/zw/chitovas-guesthouse.html',
+    },
+  },
   {
     slug: 'zambezi-riverfront-sanctuary-lodge',
     name: 'Riverfront Timber Sanctuary',

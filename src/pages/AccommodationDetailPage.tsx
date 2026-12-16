@@ -224,7 +224,7 @@ export function AccommodationDetailPage() {
       {item.gallery.length > 0 && (
         <section className="py-16 lg:py-20 bg-[#FFFFFF] border-t border-[#E7E4DA]">
           <div className="mx-auto max-w-[1380px] px-6 sm:px-10">
-            <EditorialSectionHeader eyebrow="Gallery" title="Sample Atmosphere" className="mb-10" />
+            <EditorialSectionHeader eyebrow="Gallery" title={item.ours ? 'Around the house' : 'Sample Atmosphere'} className="mb-10" />
             <ImageGallery images={item.gallery} columns={2} />
           </div>
         </section>

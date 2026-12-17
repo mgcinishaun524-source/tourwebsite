@@ -2,6 +2,14 @@ import { IMAGE_ASSETS } from '../config/brand';
 import { TRANSPORT_SERVICES } from '../data/siteData';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
+
+const VEHICLE_GALLERY = [
+  { src: '/assets/images/vehicle-side.jpg', alt: 'Side view of the Transcend Tours vehicle', caption: 'Plenty of room for you and your bags.' },
+  { src: '/assets/images/vehicle-front-angle.jpg', alt: 'Front three-quarter view of the Transcend Tours vehicle', caption: 'Our branded Toyota Alphard.' },
+  { src: '/assets/images/vehicle-front.jpg', alt: 'Front view of the Transcend Tours vehicle', caption: 'Easy to spot at arrivals.' },
+  { src: '/assets/images/vehicle-rear-angle.jpg', alt: 'Rear three-quarter view of the Transcend Tours vehicle', caption: 'Transcend Tours livery, front to back.' },
+  { src: '/assets/images/vehicle-rear.jpg', alt: 'Rear view of the Transcend Tours vehicle', caption: 'Logo on the tailgate too.' },
+];
 import { EnquiryForm } from '../components/EnquiryForm';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { useLiveCatalog } from '../hooks/useLiveCatalog';
@@ -38,14 +46,14 @@ export function TransportPage() {
                 className="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-normal leading-[1.08]"
               />
               <p className="text-base text-[#F6F4ED]/82 leading-relaxed max-w-2xl">
-                Coordinated arrivals, private transfers, scheduled shuttles, and vehicle rental assistance arranged through vetted, licensed regional transport partners.
+                Airport pick-ups and private transfers in our own Transcend Tours vehicles, with shuttles and vehicle hire arranged through licensed local partners.
               </p>
             </div>
 
             <div className="lg:col-span-5 aspect-[16/10] overflow-hidden border border-[#FFFFFF]/14 bg-[#18392F]">
               <MaskRevealImage
-                src={IMAGE_ASSETS.luxuryTransfer}
-                alt="Dark forest green 4x4 safari cruiser waiting on a sunrise bush track"
+                src={IMAGE_ASSETS.vehicleHero}
+                alt="Transcend Tours branded Toyota Alphard in white, green and gold"
                 variant="curtain"
                 priority
                 className="w-full h-full"
@@ -74,7 +82,7 @@ export function TransportPage() {
               title="Punctual Connections Across Airfields, Lodges & Borders"
             />
             <p className="text-xs text-[#788078] max-w-md leading-relaxed">
-              Transparency notice: All transfers and vehicle hires are coordinated with licensed third-party transport operators; no fleet ownership or independent operating licences are claimed prior to formal verification.
+              Airport and private transfers run in our own branded vehicles. Shared shuttles and self-drive hire are arranged with licensed local operators.
             </p>
           </div>
 
@@ -125,6 +133,41 @@ export function TransportPage() {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our vehicles */}
+      <section className="py-16 lg:py-24 bg-[#FFFFFF] border-t border-[#E7E4DA]">
+        <div className="mx-auto max-w-[1380px] px-6 sm:px-10">
+          <EditorialSectionHeader
+            eyebrow="Our vehicles"
+            title="Look out for the Transcend Tours van"
+            subtitle="White, green and gold, with our logo on the side. This is what will be waiting for you at arrivals."
+            className="mb-10"
+          />
+          <div className="space-y-4">
+            <figure>
+              <img
+                src={VEHICLE_GALLERY[0].src}
+                alt={VEHICLE_GALLERY[0].alt}
+                loading="lazy"
+                className="w-full h-auto border border-[#E7E4DA]"
+              />
+            </figure>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {VEHICLE_GALLERY.slice(1).map((img) => (
+                <figure key={img.src} className="space-y-2">
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    loading="lazy"
+                    className="w-full aspect-[2/1] object-cover border border-[#E7E4DA]"
+                  />
+                  <figcaption className="text-xs text-[#788078]">{img.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </section>

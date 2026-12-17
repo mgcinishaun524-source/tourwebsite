@@ -467,7 +467,8 @@ export const TOURS: Tour[] = [
     priceUsd: 39,
     priceNote: 'one way',
     summary: 'Between Victoria Falls International Airport (VFA) and your hotel.',
-    ...DRIVE,
+    image: IMAGE_ASSETS.vehicleAirport2,
+    imageAlt: 'Transcend Tours vehicle outside Victoria Falls airport',
   },
   {
     slug: 'livingstone-airport-transfer',
@@ -478,7 +479,8 @@ export const TOURS: Tour[] = [
     priceUsd: 52,
     priceNote: 'one way',
     summary: 'Between Livingstone airport (LVI) and your hotel.',
-    ...DRIVE,
+    image: IMAGE_ASSETS.vehicleBushRoad2,
+    imageAlt: 'Transcend Tours vehicle on the road at sunset',
   },
   {
     slug: 'transfer-to-livingstone-island',

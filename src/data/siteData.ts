@@ -1080,11 +1080,11 @@ export const TRANSPORT_SERVICES: TransportServiceItem[] = [
     summary:
       'Seamless private transfers coordinating Victoria Falls (VFA), Livingstone (LVI), and Kasane (BBK) arrivals directly to your sanctuary.',
     details:
-      'Coordinated flight tracking, luggage assistance, chilled refreshments, and border-crossing guidance arranged through vetted regional transport partners.',
-    image: IMAGE_ASSETS.luxuryTransfer,
-    imageAlt: 'Dark forest green 4x4 safari cruiser waiting on a sunrise bush airstrip',
-    capacityPlaceholder: '1–6 Guests (Private SUV / Cruiser) or Larger Group Coaches',
-    operationalNote: 'Arranged via vetted licensed transfer operators (partner details upon confirmation).',
+      'Our driver tracks your flight, meets you at arrivals with a name board, helps with your bags and takes you straight to your hotel in a Transcend Tours vehicle.',
+    image: IMAGE_ASSETS.vehicleAirport,
+    imageAlt: 'Transcend Tours branded people carrier waiting outside the airport terminal',
+    capacityPlaceholder: 'Private vehicle for your party; larger groups on request',
+    operationalNote: 'Driven by the Transcend Tours team in our own branded vehicles.',
   },
   {
     id: 'private-transfers',
@@ -1094,8 +1094,8 @@ export const TRANSPORT_SERVICES: TransportServiceItem[] = [
       'Direct door-to-door transfers connecting lodges, helicopter pads, river jetties, and national park gates on your personal timetable.',
     details:
       'Eliminate fixed shuttle schedules with dedicated vehicles timed around dawn departures, sunset cruises, and fine-dining reservations.',
-    image: IMAGE_ASSETS.zambeziCruise,
-    imageAlt: 'Upper Zambezi river jetty departure scene at sunset',
+    image: IMAGE_ASSETS.vehicleLodge,
+    imageAlt: 'Transcend Tours vehicle with its door open outside a lodge at dusk',
     capacityPlaceholder: 'Tailored vehicle sizing per party',
     operationalNote: 'Subject to verified local operator dispatch and route confirmation.',
   },
@@ -1107,8 +1107,8 @@ export const TRANSPORT_SERVICES: TransportServiceItem[] = [
       'Coordinated shared transfers linking key Victoria Falls precincts, rainforest gates, and excursion departure hubs.',
     details:
       'An efficient, comfortable option for guests seeking reliable scheduled connectivity between central hotels and major activity meeting points.',
-    image: IMAGE_ASSETS.rainforestWalk,
-    imageAlt: 'Victoria Falls rainforest pathway',
+    image: IMAGE_ASSETS.vehicleBushRoad,
+    imageAlt: 'Transcend Tours vehicle on a bush road near Victoria Falls at sunset',
     capacityPlaceholder: 'Shared air-conditioned shuttle seating (placeholder)',
     operationalNote: 'Timetables and partner routes confirmed upon booking enquiry.',
   },
@@ -1120,8 +1120,8 @@ export const TRANSPORT_SERVICES: TransportServiceItem[] = [
       'Retain a dedicated vehicle and knowledgeable local driver-guide at your disposal for unhurried exploration.',
     details:
       'Ideal for photographers, private families, and executives requiring spontaneous stops, market visits, and flexible dining hours.',
-    image: IMAGE_ASSETS.safariWildlife,
-    imageAlt: 'Savannah wildlife corridor near Victoria Falls',
+    image: IMAGE_ASSETS.vehicleLodge2,
+    imageAlt: 'Transcend Tours driver waiting beside the vehicle at a lodge entrance',
     capacityPlaceholder: 'Private executive sedan or luxury 4x4 (placeholder)',
     operationalNote: 'Fulfilled through licensed chauffeur service providers upon confirmation.',
   },

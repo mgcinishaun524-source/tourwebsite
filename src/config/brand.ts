@@ -44,5 +44,12 @@ export const IMAGE_ASSETS = {
   safariCamp: '/assets/images/accom_safari_camp_1795523625065.jpg',
   livingstoneIsland: '/assets/images/dest_livingstone_island_1795523625695.jpg',
   luxuryTransfer: '/assets/images/transport_luxury_transfer_1795523625914.jpg',
+  vehicleHero: '/assets/images/vehicle-hero.jpg',
+  vehicleAirport: '/assets/images/vehicle-airport.jpg',
+  vehicleAirport2: '/assets/images/vehicle-airport-2.jpg',
+  vehicleBushRoad: '/assets/images/vehicle-bush-road.jpg',
+  vehicleBushRoad2: '/assets/images/vehicle-bush-road-2.jpg',
+  vehicleLodge: '/assets/images/vehicle-lodge.jpg',
+  vehicleLodge2: '/assets/images/vehicle-lodge-2.jpg',
   journalMistCanopy: '/assets/images/journal_mist_canopy_1795523627531.jpg',
 } as const;
